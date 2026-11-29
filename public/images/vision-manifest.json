@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-29T16:06:12.318Z",
+  "assets": {
+    "/images/checkpoint-queue.png": {
+      "path": "/images/checkpoint-queue.png",
+      "width": 868,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A hand holding up a dark red German passport (Reisepass) with gold eagle emblem and text, against a blurred bright window background; portrait orientation.",
+      "subjectTags": [
+        "passport",
+        "germany",
+        "travel",
+        "hand",
+        "identity",
+        "document"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T16:06:12.318Z",
+      "sourceEtag": "baf5d671655fad72406073f604e6c31d"
+    },
+    "/images/contact-journal.png": {
+      "path": "/images/contact-journal.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A hand holding a green pen writing 'Explore the world' lettering with a small globe drawing in a spiral notebook; bright, blurred indoor background.",
+      "subjectTags": [
+        "notebook",
+        "writing",
+        "hand",
+        "pen",
+        "journal",
+        "travel"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T16:06:12.318Z",
+      "sourceEtag": "cf25667575dae015111da0f0b529f3c8"
+    },
+    "/images/hero-gate.png": {
+      "path": "/images/hero-gate.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "View through a red imperial gate pavilion onto the Forbidden City complex, red columns and latticed windows framing a courtyard with a single visitor under a partly cloudy sky.",
+      "subjectTags": [
+        "china",
+        "forbidden-city",
+        "gate",
+        "architecture",
+        "beijing",
+        "landmark"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 92,
+      "suitableRoles": [
+        "hero-subject",
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T16:06:12.318Z",
+      "sourceEtag": "9d70ed986759e0c6e6323053081fe275"
+    },
+    "/images/passport-desk.png": {
+      "path": "/images/passport-desk.png",
+      "width": 1880,
+      "height": 1254,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Several passports, mostly Polish with maroon covers and gold lettering, fanned over boarding passes on a grey herringbone fabric surface; some visible text on covers and tickets.",
+      "subjectTags": [
+        "passport",
+        "travel",
+        "documents",
+        "boarding-pass",
+        "poland",
+        "flatlay"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T16:06:12.318Z",
+      "sourceEtag": "f31d67dd9c8ac34e763415609e6d8aa6"
+    },
+    "/images/planner-rail.png": {
+      "path": "/images/planner-rail.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A white high-speed train stopped at a covered station platform; overhead power lines, a green conventional train on an adjacent track, and a few travellers on the platform.",
+      "subjectTags": [
+        "train",
+        "railway",
+        "station",
+        "platform",
+        "travel",
+        "transport"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T16:06:12.318Z",
+      "sourceEtag": "3f83f3cd595366cf18fc0b0f0669cf5e"
+    },
+    "/images/shanghai-skyline.png": {
+      "path": "/images/shanghai-skyline.png",
+      "width": 975,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "River scene at dusk with a tree-lined bank and low-rise buildings; the distant Pudong skyline including the Shanghai Tower is faintly visible under a cloudy sky.",
+      "subjectTags": [
+        "shanghai",
+        "river",
+        "skyline",
+        "dusk",
+        "city",
+        "landscape"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 72,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T16:06:12.318Z",
+      "sourceEtag": "12f3f1a7d46a853ee9150ae40d0cdc13"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-29T16:06:12.318Z"
+  }
+}

@@ -1,0 +1,253 @@
+// The Visa Checker — the home page's counter window. Two selects, one
+// primary action, and the answer landing as a dated stamp inside the card.
+// Computation is in-browser against the policy engine (lib/policy-engine.mjs,
+// driven by checks/measure-policy.mjs); nothing about the inputs leaves the
+// device. The select options come from the approved ToolSpec passed down by
+// the page; every word on the surface comes from lib/ui-strings.ts.
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import type { ToolSpec } from "@/lib/site-config";
+import type { UiStrings } from "@/lib/ui-strings";
+import { formatMessage } from "@/lib/ui-strings";
+import { CHECKED_AT_DISPLAY, CHECKED_AT_ISO } from "@/lib/visa-policy";
+import { trackEvent } from "@/lib/events";
+import { openRoutes, truthfulEntry, type OpenRoute } from "./visa-answers";
+import { Stamp } from "./Stamp";
+
+type Covered = { kind: "covered"; exemption: string; days: string; note: "transit" | "hainan" | null };
+type NoRoute = { kind: "no-route"; countryLabel: string; alternatives: OpenRoute[] };
+type Missing = { kind: "missing" };
+type Outcome = Covered | NoRoute | Missing | null;
+
+export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiStrings }) {
+  const countryInput = spec.inputs.find((input) => input.id === "passport-country");
+  const modeInput = spec.inputs.find((input) => input.id === "entry-mode");
+
+  // Every input opens filled with the first acceptance sample's values, so
+  // the opening example runs on the first press; the visitor can change both.
+  const [country, setCountry] = useState(countryInput?.options?.[0]?.value ?? "");
+  const [mode, setMode] = useState(modeInput?.options?.[0]?.value ?? "direct-30");
+  const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
+  const [outcome, setOutcome] = useState<Outcome>(null);
+  const timer = useRef<number | null>(null);
+
+  useEffect(
+    () => () => {
+      if (timer.current) window.clearTimeout(timer.current);
+    },
+    [],
+  );
+
+  const countryLabel = countryInput?.options?.find((option) => option.value === country)?.label ?? country;
+  const modeLabel = modeInput?.options?.find((option) => option.value === mode)?.label ?? "";
+  const ready = country !== "" && mode !== "";
+
+  function optionLabel(inputId: string, value: string): string {
+    return spec.inputs.find((input) => input.id === inputId)?.options?.find((option) => option.value === value)?.label ?? value;
+  }
+
+  function run() {
+    if (state === "working") return;
+    const result = truthfulEntry(country, mode);
+    if (result.kind === "error") {
+      setOutcome({ kind: "missing" });
+      setState("error");
+      trackEvent("visa_check_error");
+      return;
+    }
+    if (result.kind === "not-covered") {
+      setOutcome({
+        kind: "no-route",
+        countryLabel,
+        alternatives: openRoutes(country, mode, modeInput?.options ?? []),
+      });
+      setState("success");
+      trackEvent("visa_check_no_route");
+      return;
+    }
+    setState("working");
+    trackEvent("visa_check_started");
+    timer.current = window.setTimeout(() => {
+      setOutcome({ kind: "covered", exemption: result.exemption, days: result.days, note: result.note });
+      setState("success");
+      trackEvent("visa_check_success");
+    }, 360);
+  }
+
+  const covered = state === "success" && outcome?.kind === "covered" ? outcome : null;
+  const noRoute = state === "success" && outcome?.kind === "no-route" ? outcome : null;
+  const daysNumber = covered ? (covered.days.match(/\d+/) ?? ["30"])[0] : "30";
+  const perVisit = covered ? covered.days.includes("per visit") : false;
+
+  // A null policy note means the record cites no entry condition — render no
+  // note at all. (QA D04: the old fallback stamped every unilateral 30-day
+  // answer with the mutual-agreement line.)
+  const noteText =
+    covered?.note === "transit"
+      ? t.visaTransitCondition
+      : covered?.note === "hainan"
+        ? t.visaHainanCondition
+        : "";
+
+  return (
+    <section
+      className="tool-card"
+      id="check"
+      data-capability="visa-checker"
+      data-operation="tool-spec"
+      data-state={state}
+      aria-label={spec.title}
+    >
+      <div className="tool-window-head">
+        <h2>{spec.title}</h2>
+      </div>
+      <form
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault();
+          run();
+        }}
+      >
+        <div className="tool-fields">
+          <div>
+            <label className="field-label" htmlFor="cvf-country">
+              {t.visaCountryLabel}
+            </label>
+            <div className="select-wrap">
+              <select
+                id="cvf-country"
+                data-tool-input="passport-country"
+                value={country}
+                onChange={(event) => {
+                  setCountry(event.target.value);
+                  if (state === "error") {
+                    setOutcome(null);
+                    setState("idle");
+                  }
+                }}
+              >
+                <option value="">{t.visaCountryPlaceholder}</option>
+                {(countryInput?.options ?? []).map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label className="field-label" htmlFor="cvf-mode">
+              {t.visaModeLabel}
+            </label>
+            <div className="select-wrap">
+              <select
+                id="cvf-mode"
+                data-tool-input="entry-mode"
+                value={mode}
+                onChange={(event) => setMode(event.target.value)}
+              >
+                {(modeInput?.options ?? [{ value: "direct-30", label: optionLabel("entry-mode", "direct-30") }]).map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
+        <div className="capability-actions">
+          <button
+            type="submit"
+            className="btn btn-primary"
+            data-tool-action="check-passport"
+            data-ready={ready ? "true" : "false"}
+          >
+            {ready ? t.visaCheckButton : t.visaCountryPlaceholder}
+          </button>
+        </div>
+        <p className="fine">{t.visaPrivacyLine}</p>
+      </form>
+
+      <div data-tool-output>
+        {state === "idle" ? <p className="tool-hint">{t.visaEmptyHint}</p> : null}
+        {state === "working" ? (
+          <p className="tool-progress" role="status">
+            <span className="spinner" aria-hidden="true" />
+            {t.visaWorking}
+          </p>
+        ) : null}
+        {covered ? (
+          <div className="answer">
+            <Stamp
+              verdict={daysNumber}
+              sub={perVisit ? "DAYS / VISIT" : "DAYS"}
+              rim={`CHINA VISA FREE · ${CHECKED_AT_DISPLAY.toUpperCase()}`}
+              label={`${covered.exemption}: maximum stay ${covered.days}, policy record checked ${CHECKED_AT_DISPLAY}`}
+            />
+            <div className="answer-body">
+              <p className="answer-lead">
+                {countryLabel} · {modeLabel}
+              </p>
+              <h3>{covered.exemption}</h3>
+              <dl>
+                <div>
+                  <dt>{t.visaMaxStayLabel}</dt>
+                  <dd>{covered.days}</dd>
+                </div>
+                <div>
+                  <dt>{t.visaCheckedLabel}</dt>
+                  <dd>
+                    <time dateTime={CHECKED_AT_ISO}>{CHECKED_AT_DISPLAY}</time>
+                  </dd>
+                </div>
+              </dl>
+              {noteText ? <p className="answer-note">{noteText}</p> : null}
+              <p className="fine">{t.visaConditions}</p>
+              <p className="fine">{t.visaNotice}</p>
+              <a className="btn-quiet" href={`/trip-planner/?days=${daysNumber}`}>
+                {t.visaPlannerHandOff}
+              </a>
+            </div>
+          </div>
+        ) : null}
+        {noRoute ? (
+          <div className="answer answer--no">
+            <Stamp
+              tone="ink"
+              verdict="VISA"
+              sub="REQUIRED"
+              rim={`NOT ON THE LIST · ${CHECKED_AT_DISPLAY.toUpperCase()}`}
+              label={`${noRoute.countryLabel}: no visa-free route as of ${CHECKED_AT_DISPLAY}`}
+            />
+            <div className="answer-body">
+              <h3>{t.visaNotCoveredTitle}</h3>
+              <p className="answer-note">
+                {formatMessage(t.visaNotCoveredBody, { country: noRoute.countryLabel, date: CHECKED_AT_DISPLAY })}
+              </p>
+              {noRoute.alternatives.length ? (
+                <ul className="answer-routes">
+                  {noRoute.alternatives.map((route) => (
+                    <li key={route.label}>
+                      <strong>{route.label}</strong> — {route.days}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              <p className="fine">{t.visaNotice}</p>
+            </div>
+          </div>
+        ) : null}
+        {state === "error" ? (
+          <div className="answer answer--no">
+            <div className="answer-body">
+              <p className="answer-note" role="alert">
+                {t.visaErrorMissingCountry}
+              </p>
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </section>
+  );
+}

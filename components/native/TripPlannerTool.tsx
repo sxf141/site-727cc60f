@@ -1,0 +1,206 @@
+// The Trip Planner — the planner page's counter window, the same card
+// family as the checker. One number input (the visitor's visa-free days),
+// one primary action; the day-by-day draft lands in the card with a city
+// sequence and a share link. Computation is in-browser (lib/planner-engine
+// .mjs, driven by checks/measure-planner.mjs); the share link encodes only
+// the day count.
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import type { ToolSpec } from "@/lib/site-config";
+import type { UiStrings } from "@/lib/ui-strings";
+import { draftTrip, MIN_DAYS, MAX_DAYS, type DraftResult } from "@/lib/trip-planner";
+import { trackEvent } from "@/lib/events";
+
+export function TripPlannerTool({
+  spec,
+  strings: t,
+  heading = true,
+}: {
+  spec: ToolSpec;
+  strings: UiStrings;
+  /** false when the page already shows its own heading for the card. */
+  heading?: boolean;
+}) {
+  // Opens filled with the first acceptance sample's day count; the share
+  // link (?days=30 or #days=30) restores a shared plan on load.
+  const [days, setDays] = useState("10");
+  const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
+  const [outcome, setOutcome] = useState<DraftResult | null>(null);
+  const [shareMessage, setShareMessage] = useState("");
+  const timer = useRef<number | null>(null);
+
+  useEffect(
+    () => () => {
+      if (timer.current) window.clearTimeout(timer.current);
+    },
+    [],
+  );
+
+  function run(value: string) {
+    const result = draftTrip(value);
+    if (result.status === "error") {
+      setOutcome(result);
+      setState("error");
+      trackEvent("trip_plan_error");
+      return;
+    }
+    setState("working");
+    trackEvent("trip_plan_started");
+    timer.current = window.setTimeout(() => {
+      setOutcome(result);
+      setState("success");
+      trackEvent("trip_plan_success");
+    }, 420);
+  }
+
+  // A shared link opens with its plan already drafted.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const hash = window.location.hash.match(/days=(\d+)/);
+    const shared = params.get("days") ?? (hash ? hash[1] : null);
+    if (shared && /^\d+$/.test(shared)) {
+      setDays(shared);
+      run(shared);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const valid = /^\d+$/.test(days.trim()) && Number(days) >= MIN_DAYS && Number(days) <= MAX_DAYS;
+  const draft = state === "success" && outcome?.status === "success" ? outcome : null;
+  const rangeError = state === "error" && outcome?.status === "error" && outcome.reason === "range";
+  // The share link is derived from live state on every render, never stored:
+  // on a shared-link load the restored days are already in the input, so the
+  // link under the draft carries the full path and that day count from the
+  // first paint (QA: the old stored link could read "?days=" with no days and
+  // a bare-root href), and changing the days updates the link at once.
+  const linkDays =
+    /^\d+$/.test(days.trim()) && Number(days) >= MIN_DAYS && Number(days) <= MAX_DAYS
+      ? days.trim()
+      : draft
+        ? String(draft.days)
+        : "";
+  const shareUrl =
+    linkDays && typeof window !== "undefined" ? `${window.location.origin}/trip-planner/?days=${linkDays}` : "";
+
+  async function copyShare() {
+    if (!shareUrl) return;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setShareMessage(t.plannerShareCopied);
+      trackEvent("trip_plan_shared");
+    } catch {
+      setShareMessage(t.plannerShareFailed);
+    }
+  }
+
+  return (
+    <section
+      className="tool-card"
+      id="plan"
+      data-capability="trip-planner"
+      data-operation="tool-spec"
+      data-state={state}
+      aria-label={spec.title}
+    >
+      {heading ? (
+        <div className="tool-window-head">
+          <h2>{spec.title}</h2>
+        </div>
+      ) : null}
+      <form
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault();
+          run(days);
+        }}
+      >
+        <div className="tool-fields">
+          <div>
+            <label className="field-label" htmlFor="cvf-days">
+              {t.plannerDaysLabel}
+            </label>
+            <input
+              id="cvf-days"
+              type="number"
+              inputMode="numeric"
+              min={MIN_DAYS}
+              max={MAX_DAYS}
+              step={1}
+              placeholder={t.plannerDaysPlaceholder}
+              data-tool-input="days"
+              value={days}
+              onChange={(event) => {
+                setDays(event.target.value);
+                if (state === "error") {
+                  setOutcome(null);
+                  setState("idle");
+                }
+              }}
+            />
+          </div>
+        </div>
+        <div className="capability-actions">
+          <button type="submit" className="btn btn-primary" data-tool-action="draft-trip" data-ready={valid ? "true" : "false"}>
+            {valid ? t.plannerDraftButton : t.plannerNotReady}
+          </button>
+        </div>
+        <p className="fine">{t.plannerPrivacyLine}</p>
+      </form>
+
+      <div data-tool-output>
+        {state === "idle" ? <p className="tool-hint">{t.plannerEmptyHint}</p> : null}
+        {state === "working" ? (
+          <p className="tool-progress" role="status">
+            <span className="spinner" aria-hidden="true" />
+            {t.plannerWorking}
+          </p>
+        ) : null}
+        {draft ? (
+          <div className="answer-body planner-output">
+            <h3>
+              {draft.days}-day China trip draft
+            </h3>
+            <p className="answer-lead">{t.plannerSequenceLabel}</p>
+            <ol className="route-line">
+              {draft.cities.map((city) => (
+                <li key={city.name}>
+                  {city.name} <span className="route-nights">{city.nights} {t.plannerNightsUnit}</span>
+                </li>
+              ))}
+            </ol>
+            <ol className="day-grid">
+              {draft.rows.map((row) => (
+                <li key={row.day}>
+                  <span className="day-cell">Day {row.day}</span>
+                  <span className={row.travel ? "city-cell travel-day" : "city-cell"}>{row.city}</span>
+                  <span className="text-cell">{row.text}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="share-row">
+              <button type="button" className="btn-quiet" onClick={copyShare}>
+                {t.plannerShareLink}
+              </button>
+              <span className="fine" role="status">
+                {shareMessage}
+              </span>
+            </div>
+            <p className="share-link">
+              <a href={shareUrl}>{shareUrl}</a>
+            </p>
+          </div>
+        ) : null}
+        {state === "error" ? (
+          <div className="answer answer--no">
+            <div className="answer-body">
+              <p className="answer-note" role="alert">
+                {rangeError ? t.plannerRangeError : t.plannerEmptyError}
+              </p>
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </section>
+  );
+}

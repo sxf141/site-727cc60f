@@ -1,0 +1,77 @@
+name = "shipsite-site-prj-6ac0ee85-e2f-site-727cc60f"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+# An address the site does not have gets the built 404.html with status 404,
+# not an empty body (Mashup Maker's blank 404, 2026-11-24).
+not_found_handling = "404-page"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-6ac0ee85-e2f-site-727cc60f.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+
+[env.preview]
+name = "shipsite-site-prj-6ac0ee85-e2f-site-727cc60f-preview"
+workers_dev = true
+
+[env.preview.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.preview.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-6ac0ee85-e2f-site-727cc60f.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+
+# The site's own database: contact messages + product events. Preview gets
+# its own copy so QA's test rows never reach visitors' data.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "china-visa-free-preview"
+database_id = "fdaf74bb-dbe6-44f9-a4ec-5e08b2933ef0"
+
+[env.production]
+name = "shipsite-site-prj-6ac0ee85-e2f-site-727cc60f"
+workers_dev = true
+
+[env.production.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.production.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-6ac0ee85-e2f-site-727cc60f.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+
+# The visitors' database: separate from the preview's, recorded so both
+# deploys bind the same binding name.
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "china-visa-free-production"
+database_id = "2905f3fb-3358-45c8-841d-d9ddb19203ba"

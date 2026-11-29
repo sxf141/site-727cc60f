@@ -1,0 +1,51 @@
+{
+  "title": "Privacy Policy — China Visa Free",
+  "description": "China Visa Free runs without accounts or sign-in. This page explains what the site keeps: your contact form message, and nothing else.",
+  "h1": "Privacy policy",
+  "heroText": "China Visa Free has no accounts and no sign-in. Using the eligibility checker and the trip planner sends nothing about you to a server profile: you pick a passport country and an entry mode, and the answer and your day-by-day draft are built for you on the spot.",
+  "ctas": [
+    {
+      "label": "Send a privacy request",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-keep",
+      "title": "What the site keeps",
+      "body": "The only personal data this site holds is a message you choose to send through the contact form. It is kept so the owner can read and answer it.",
+      "items": [
+        {
+          "title": "Contact form messages",
+          "body": "Your message text and reply address are kept only to answer you. Ask for deletion in the same form and the message is removed and confirmed by reply."
+        },
+        {
+          "title": "Everything else",
+          "body": "The checker and the trip planner do not ask for your name, email, passport number, or travel dates tied to you. A shared itinerary template is a plain link to the plan you built; whoever you send it to sees the draft, not anything about you."
+        }
+      ]
+    },
+    {
+      "id": "third-parties",
+      "title": "Third parties",
+      "body": "This site sells nothing, so it runs no payment processor and no advertising or analytics scripts beyond what serving the pages needs. Policy records come from published official sources; checking them sends no personal data.",
+      "items": [
+        {
+          "title": "Your travel plans stay yours",
+          "body": "We never sell, rent, or share contact messages. There is no mailing list and no newsletter to unsubscribe from, because the site never asks for an address outside the contact form."
+        }
+      ]
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If what the site keeps ever changes, this page states the new practice before it starts. The date at the top of this page shows when it was last written."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy"
+  }
+}

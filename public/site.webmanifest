@@ -1,0 +1,16 @@
+{
+  "name": "China Visa Free",
+  "short_name": "China Visa Free",
+  "description": "Pick your passport to see instantly whether you can enter China visa-free, for how many days, and when the rules were last checked against official notices.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ecf1f2",
+  "theme_color": "#ecf1f2",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

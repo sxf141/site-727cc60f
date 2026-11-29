@@ -1,0 +1,61 @@
+{
+  "title": "Terms of Use — China Visa Free",
+  "description": "Terms for using China Visa Free: the checker and trip planner are free information tools, not visa advice, and the site is independent of any government.",
+  "h1": "Terms of use",
+  "heroText": "China Visa Free is a free information tool. By using it you agree to the terms below. They are short because the tool does one thing: it reads published visa-free policy records for your passport country and entry mode, and drafts a trip around the days you get.",
+  "ctas": [
+    {
+      "label": "Use the checker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "information-not-advice",
+      "title": "Information, not visa advice",
+      "body": "The site is independent and run by its owner. It is not affiliated with any government or with the brands its pages name, and it does not process applications.",
+      "items": [
+        {
+          "title": "Verify before you travel",
+          "body": "Policy records change: a 30 day visa free entry can be extended by a new announcement, and the 240 hour transit exemption has been widened more than once. Always confirm your visa free duration and the visa free countries list with the Chinese embassy or official immigration sources before you book anything. The last-checked date on each answer shows how fresh the record behind it is."
+        },
+        {
+          "title": "No guarantee of entry",
+          "body": "Meeting a published exemption does not guarantee admission. A border officer decides your entry case by case, and this site accepts no liability for a refused entry, a fine, or an overstayed day."
+        }
+      ]
+    },
+    {
+      "id": "using-the-tools",
+      "title": "Using the tools",
+      "body": "The checker and the trip planner are free to use and you may share the plans they produce.",
+      "items": [
+        {
+          "title": "Your drafts and fair use",
+          "body": "Itineraries the trip planner produces are yours to use and share. Do not scrape, resell, or republish the site's policy records as your own database, and do not present the tool as an official Chinese government service."
+        },
+        {
+          "title": "Payments and messaging",
+          "body": "There is no paid tier, so these terms create no purchase contract. Payments you make inside China, such as a subway ride or a museum ticket paid by tourists with WeChat Pay, are between you and that merchant; the site names such options as travel information only."
+        }
+      ]
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "The site provides the tool as is. It works to keep policy records correct and dated, but it cannot promise every record matches the rule in force on your travel day.",
+      "items": [
+        {
+          "title": "If something looks wrong",
+          "body": "Tell us through the contact form and the record gets checked. Correction does not reopen a past trip or a cost you already took on."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Use"
+  }
+}

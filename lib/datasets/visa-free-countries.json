@@ -1,0 +1,101 @@
+{
+ "collection": "visa-free-countries",
+ "observedAt": "2026-11-29T16:07:35.050Z",
+ "recordCount": 8,
+ "records": [
+  {
+   "name": "China 30-Day Visa-Free Policy",
+   "fields": {
+    "stay-duration": "30 days",
+    "countries-covered": "50 countries (later notice covers 48 countries)",
+    "current-notice-expiry": "December 31, 2026",
+    "passport-type-required": "Ordinary passport only",
+    "allowed-purposes": "Tourism, business, family visits, exchange visits, or transit",
+    "purposes-still-requiring-visa": "Work, study, and news reporting",
+    "europe-countries": "35 (France, Germany, Italy, Netherlands, Spain, Switzerland, Ireland, Hungary, Austria, Belgium, Luxembourg, Poland, Slovenia, Portugal, Greece, Cyprus, Slovakia, Norway, Finland, Denmark, Iceland, Andorra, Monaco, Liechtenstein, Bulgaria, Romania, Croatia, Montenegro, North Macedonia, Malta, Estoni",
+    "asia-pacific-countries": "9 (South Korea, Japan, Saudi Arabia, Oman, Kuwait, Bahrain, Australia, New Zealand, Brunei)",
+    "americas-countries": "6 (Brazil, Argentina, Chile, Peru, Uruguay, Canada)",
+    "russia-validity": "Valid to December 31, 2027",
+    "asia-pacific-validity": "Brunei has no end date",
+    "extension-status": "No official announcement for 2027 yet; China's Foreign Ministry said it was assessing relevant policies"
+   },
+   "sourceUrl": "https://www.chinahighlights.com/travelguide/visa-application/china-visa-exemption.htm"
+  },
+  {
+   "name": "China Mutual Visa-Exemption Agreements",
+   "fields": {
+    "stay-duration": "30 days per visit",
+    "relationship-to-30-day-waiver": "Separate from the 50-country unilateral waiver list",
+    "countries-listed": "Singapore, Malaysia, Thailand, Brunei, United Arab Emirates, Maldives, Kazakhstan, Antigua and Barbuda, Albania, Barbados, Bahamas, Belarus, Bosnia and Herzegovina, Dominica, Ecuador, Fiji, Grenada, Qatar, Mauritius, Serbia, Seychelles, San Marino, Suriname, Tonga, Armenia, Georgia, Samoa, Solomon I",
+    "number-of-countries-named": "31"
+   },
+   "sourceUrl": "https://www.chinahighlights.com/travelguide/visa-application/china-visa-exemption.htm"
+  },
+  {
+   "name": "China 10-Day Visa-Free Transit Policy",
+   "fields": {
+    "stay-duration": "10 days",
+    "eligible-travelers": "Travelers from 57 countries, including the United States, Canada, and the United Kingdom",
+    "entry-points": "Any of China's 65 open ports",
+    "application-method": "Apply for a temporary entry permit at the entry airport",
+    "key-requirement": "Must be transiting via China to a third region or country",
+    "cities-that-can-be-visited": "Beijing, Shanghai, Hangzhou, Suzhou, Chengdu, Kunming, Lijiang, Dali, Zhangjiajie, Huangshan, and more",
+    "information-hotline": "24-hour National Immigration Administration hotline (Beijing 0086-10-12367, Shanghai 0086-21-12367, Guangzhou 0086-20-12367)"
+   },
+   "sourceUrl": "https://www.chinahighlights.com/travelguide/visa-application/china-visa-exemption.htm"
+  },
+  {
+   "name": "China 15-Day Visa-Free Policy for Cruise Groups",
+   "fields": {
+    "stay-duration": "15 days",
+    "valid-for": "Foreign tourist groups entering China via a cruise",
+    "entry-ports": "Shanghai, Tianjin, Dalian, Wenzhou, Zhoushan, Lianyungang, Xiamen, Qingdao, Guangzhou, Shenzhen, Beihai, Haikou, or Sanya",
+    "areas-that-can-be-visited": "Coastal municipalities (Beijing, Tianjin, Shanghai) and provinces (Liaoning, Hebei, Shandong, Jiangsu, Zhejiang, Fujian, Guangdong, Guangxi, Hainan)",
+    "requirement-same-cruise": "Must arrive and depart on the same cruise",
+    "group-size": "At least two people",
+    "requirement-travel-agent": "Must be received by a Chinese travel agent"
+   },
+   "sourceUrl": "https://www.chinahighlights.com/travelguide/visa-application/china-visa-exemption.htm"
+  },
+  {
+   "name": "Pearl River Delta 6-Day Visa Exemption",
+   "fields": {
+    "stay-duration": "6 days",
+    "valid-for": "International visitors traveling from Hong Kong and/or Macau",
+    "cities-that-can-be-visited": "Guangzhou, Shenzhen, Zhuhai, Foshan, Dongguan, Zhongshan, Jiangmen, Zhaoqing, Huizhou, Shantou",
+    "application-method": "Must go with a registered travel agency",
+    "minimum-tour-group-size": "2 people"
+   },
+   "sourceUrl": "https://www.chinahighlights.com/travelguide/visa-application/china-visa-exemption.htm"
+  },
+  {
+   "name": "Hainan 30-Day Visa-Free Access",
+   "fields": {
+    "stay-duration": "30 days",
+    "valid-for": "Ordinary passport holders from 61 countries, including the USA, the UK, Canada, and Australia",
+    "area-that-can-be-visited": "Hainan Island",
+    "growth": "Expanded to 61 countries as of August 2026"
+   },
+   "sourceUrl": "https://www.chinahighlights.com/travelguide/visa-application/china-visa-exemption.htm"
+  },
+  {
+   "name": "Hong Kong Visa-Free Entry",
+   "fields": {
+    "visa-required-for-most-visitors": "No",
+    "eligible-nationalities": "Citizens of about 160 countries",
+    "stay-duration-range": "7 days to 180 days",
+    "policy-origin": "Continues liberal entry policies established by the British government"
+   },
+   "sourceUrl": "https://www.chinahighlights.com/travelguide/visa-application/china-visa-exemption.htm"
+  },
+  {
+   "name": "Macau Visa-Free Entry",
+   "fields": {
+    "policy-comparison": "More restrictive than Hong Kong's policies",
+    "british-nationals-stay": "6 months",
+    "90-day-eligibility": "Citizens of about 38 countries including the EU, the US, Canada, Australia, New Zealand, Japan, Israel, and South Korea"
+   },
+   "sourceUrl": "https://www.chinahighlights.com/travelguide/visa-application/china-visa-exemption.htm"
+  }
+ ]
+}
