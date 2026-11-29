@@ -42,6 +42,13 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-6ac0ee85-e2f-site-727cc60f.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
+# The site's own database: contact messages + product events. Preview gets
+# its own copy so QA's test rows never reach visitors' data.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "china-visa-free-preview"
+database_id = "fdaf74bb-dbe6-44f9-a4ec-5e08b2933ef0"
+
 [env.production]
 name = "shipsite-site-prj-6ac0ee85-e2f-site-727cc60f"
 workers_dev = true
@@ -61,3 +68,10 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-6ac0ee85-e2f-site-727cc60f.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+# The visitors' database: separate from the preview's, recorded so both
+# deploys bind the same binding name.
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "china-visa-free-production"
+database_id = "2905f3fb-3358-45c8-841d-d9ddb19203ba"

@@ -1,0 +1,57 @@
+// /trip-planner/ — the planner page. Same counter-window card family as the
+// checker: the visitor's visa-free days go in, the day-by-day draft lands
+// in the card with a city sequence and a share link. The sections below
+// render from content.trip-planner.sections in array order: how the draft
+// works, the route templates, money basics with a travel photograph, and
+// the plainly-titled limits.
+import type { PageImage } from "@/lib/content";
+import { ContentSections, FaqList, renderInline } from "./ContentSections";
+import { SiteFooter, SiteHeader, chromeFontClass } from "../site/SiteChrome";
+import { uiStringsFor } from "@/lib/ui-strings";
+import type { NativeRouteProps } from "./registry";
+import { TripPlannerTool } from "./TripPlannerTool";
+
+export function TripPlannerPage({ route, content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language || "en");
+  const spec = config.toolSpecs?.find((tool) => tool.id === "trip-planner");
+
+  const media: Record<string, PageImage> = {
+    "money-basics": {
+      src: "/images/checkpoint-queue.png",
+      alt: "A hand holding up a dark red passport at a bright border window.",
+      caption: "Cash for the first hours: not every kiosk at the border takes cards yet.",
+    },
+  };
+
+  return (
+    <div className={chromeFontClass}>
+      <div className="cvf-page">
+        <a className="skip-link" href="#main">
+          {t.skipToContent}
+        </a>
+        <SiteHeader config={config} route={route.path} />
+        <main id="main">
+          <section className="container hero" aria-labelledby="page-title">
+            <div className="hero-head">
+              <h1 id="page-title">{content.h1}</h1>
+            </div>
+            <div className="hero-tool">{spec ? <TripPlannerTool spec={spec} strings={t} /> : null}</div>
+            <div className="hero-lede">
+              <p className="lede">{renderInline(content.heroText, "hero")}</p>
+              <div className="hero-ctas">
+                {content.ctas.map((cta) => (
+                  <a key={cta.href} href={cta.href}>
+                    {cta.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+          <ContentSections sections={content.sections} media={media} language={config.language} />
+          <FaqList faq={content.faq} language={config.language} />
+        </main>
+        <SiteFooter config={config} />
+      </div>
+    </div>
+  );
+}

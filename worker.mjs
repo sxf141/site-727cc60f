@@ -110,10 +110,172 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// ---------------------------------------------------------------------------
+// The site's own API.
+//
+//   POST /api/_site/contact — stores a contact message
+//                             (D1 table shipsite_contact_messages).
+//   POST /api/_site/events  — stores a product event
+//                             (D1 table shipsite_events).
+//   GET  /api/...           — a small human page. A visitor who opens a
+//                             backend address gets a page with a way home,
+//                             never raw JSON or a bare error.
+//
+// Rate limits are per visitor. On a preview the x-shipsite-qa-visit header
+// names the visit, so QA's whole suite shares one address without tripping
+// the per-address limit; everywhere else it is per connecting address.
+// ---------------------------------------------------------------------------
+
+const CONTACT_LIMIT = 5;
+const CONTACT_WINDOW_MS = 10 * 60 * 1000;
+const EVENTS_LIMIT = 120;
+const EVENTS_WINDOW_MS = 60 * 1000;
+const rateBuckets = new Map();
+
+function rateBucketKey(request, env) {
+  const visit = request.headers.get("x-shipsite-qa-visit");
+  if (visit && env.SHIPSITE_ENVIRONMENT !== "production") return `visit:${visit.slice(0, 120)}`;
+  const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
+  return `ip:${ip}`;
+}
+
+function rateLimited(key, limit, windowMs) {
+  const now = Date.now();
+  const bucket = (rateBuckets.get(key) ?? []).filter((at) => now - at < windowMs);
+  if (bucket.length >= limit) {
+    rateBuckets.set(key, bucket);
+    return true;
+  }
+  bucket.push(now);
+  rateBuckets.set(key, bucket);
+  return false;
+}
+
+function apiSecurityHeaders(preview) {
+  const headers = {
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'",
+  };
+  if (!preview) headers["X-Frame-Options"] = "DENY";
+  return headers;
+}
+
+function apiJsonResponse(body, status) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...apiSecurityHeaders(false) },
+  });
+}
+
+function apiServicePage(requestUrl, preview) {
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>China Visa Free — nothing to open here</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #ECF1F2; color: #16232B; margin: 0; min-height: 100vh; display: grid; place-items: center; }
+  main { max-width: 32rem; margin: 2rem; padding: 2rem; background: #fff; border-radius: 10px; }
+  h1 { font-size: 1.25rem; margin: 0 0 0.75rem; }
+  p { margin: 0 0 1rem; line-height: 1.55; }
+  a { color: #A82A26; }
+</style>
+</head>
+<body>
+<main>
+<h1>Nothing to open here</h1>
+<p>This address receives posts from China Visa Free's own pages — the contact form and the tools' event notes. There is nothing for a browser to show.</p>
+<p><a href="/">Back to China Visa Free</a></p>
+</main>
+</body>
+</html>`;
+  return new Response(html, {
+    status: 200,
+    headers: {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "referrer-policy": referrerPolicyFor(requestUrl),
+      ...apiSecurityHeaders(preview),
+    },
+  });
+}
+
+async function storeContact(request, env) {
+  let body;
+  try { body = await request.json(); } catch { return apiJsonResponse({ ok: false, error: "invalid_json" }, 400); }
+  const name = typeof body?.name === "string" ? body.name.trim().slice(0, 200) : "";
+  const email = typeof body?.email === "string" ? body.email.trim().slice(0, 320) : "";
+  const message = typeof body?.message === "string" ? body.message.trim() : "";
+  if (!email.includes("@") || email.length < 5) return apiJsonResponse({ ok: false, error: "invalid_email" }, 400);
+  if (message.length < 10 || message.length > 20000) return apiJsonResponse({ ok: false, error: "invalid_message" }, 400);
+  if (!env.DB) return apiJsonResponse({ ok: false, error: "storage_unavailable" }, 503);
+  try {
+    await env.DB
+      .prepare("INSERT INTO shipsite_contact_messages (name, email, message) VALUES (?1, ?2, ?3)")
+      .bind(name, email, message)
+      .run();
+    return apiJsonResponse({ ok: true }, 200);
+  } catch (error) {
+    console.error("contact-store-failed:", error?.message ?? error);
+    return apiJsonResponse({ ok: false, error: "storage_failed" }, 503);
+  }
+}
+
+async function storeEvent(request, env) {
+  let body;
+  try { body = await request.json(); } catch { return apiJsonResponse({ ok: false, error: "invalid_json" }, 400); }
+  const name = typeof body?.name === "string" ? body.name.trim().slice(0, 80) : "";
+  if (!name) return apiJsonResponse({ ok: false, error: "invalid_event" }, 400);
+  const path = typeof body?.path === "string" ? body.path.slice(0, 300) : "";
+  const rawProps = body?.props;
+  const props = rawProps && typeof rawProps === "object" && !Array.isArray(rawProps) ? rawProps : {};
+  if (!env.DB) return apiJsonResponse({ ok: false, error: "storage_unavailable" }, 503);
+  try {
+    await env.DB
+      .prepare("INSERT INTO shipsite_events (name, path, props) VALUES (?1, ?2, ?3)")
+      .bind(name, path, JSON.stringify(props))
+      .run();
+    return apiJsonResponse({ ok: true }, 200);
+  } catch (error) {
+    console.error("event-store-failed:", error?.message ?? error);
+    return apiJsonResponse({ ok: false, error: "storage_failed" }, 503);
+  }
+}
+
+async function handleApiRequest(request, env, url) {
+  const path = url.pathname.replace(/\/+$/, "") || "/api";
+  const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+  if (path === "/api/_site/contact" && request.method === "POST") {
+    if (rateLimited(`contact:${rateBucketKey(request, env)}`, CONTACT_LIMIT, CONTACT_WINDOW_MS)) {
+      return apiJsonResponse({ ok: false, error: "rate_limited" }, 429);
+    }
+    return storeContact(request, env);
+  }
+  if (path === "/api/_site/events" && request.method === "POST") {
+    if (rateLimited(`events:${rateBucketKey(request, env)}`, EVENTS_LIMIT, EVENTS_WINDOW_MS)) {
+      return apiJsonResponse({ ok: false, error: "rate_limited" }, 429);
+    }
+    return storeEvent(request, env);
+  }
+  if (request.method === "GET" || request.method === "HEAD") return apiServicePage(request.url, preview);
+  return apiJsonResponse({ ok: false, error: "method_not_allowed" }, 405);
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
-    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (secureUrl) {
+      const redirectHeaders = { Location: secureUrl, "Cache-Control": "public, max-age=3600" };
+      // A preview keeps every page and redirect out of search engines.
+      if (env.SHIPSITE_ENVIRONMENT === "preview") redirectHeaders["X-Robots-Tag"] = "noindex, nofollow";
+      return new Response(null, { status: httpsRedirectStatus(request.method), headers: redirectHeaders });
+    }
+    const url = new URL(request.url);
+    if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
+      return handleApiRequest(request, env, url);
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -132,6 +294,9 @@ export default {
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
     else headers.delete("X-Frame-Options");
+    // Search engines: a preview answers noindex on every page; production
+    // says neither.
+    if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);

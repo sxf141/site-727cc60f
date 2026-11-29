@@ -1,0 +1,297 @@
+// The shared section renderer. A page maps over content.sections in array
+// order (the owner reorders from the Studio without touching code); each
+// section is laid out by its shape — prose, steps, cards, a dated table,
+// media — never by its id. Two modes: "page" (sections of a product page)
+// and "doc" (the plain legal pages).
+import { Fragment, type ReactNode } from "react";
+import type { PageImage, PageSection, PageTable } from "@/lib/content";
+import { formatDate, uiStringsFor } from "@/lib/ui-strings";
+
+const TOOL_LINKS: Record<string, string> = {
+  "the trip planner": "/trip-planner/",
+  "the checker": "/#check",
+  "the contact form": "/contact/",
+};
+
+/** Markdown links [label](href) become anchors; where linkifyTools is set
+ * (the legal pages), the exact phrases "the checker", "the trip planner"
+ * and "the contact form" link into the tools, words unchanged. */
+export function renderInline(text: string, keyBase: string, linkifyTools = false): ReactNode {
+  const nodes: ReactNode[] = [];
+  const link = /\[([^\]]+)\]\(([^)]+)\)/g;
+  let last = 0;
+  let index = 0;
+  let match: RegExpExecArray | null;
+
+  const linkifyPlain = (segment: string, segKey: string): ReactNode => {
+    if (!linkifyTools) return segment;
+    const parts: ReactNode[] = [];
+    const pattern = /(the trip planner|the checker|the contact form)/g;
+    let cursor = 0;
+    let found: RegExpExecArray | null;
+    let j = 0;
+    while ((found = pattern.exec(segment))) {
+      if (found.index > cursor) parts.push(segment.slice(cursor, found.index));
+      parts.push(
+        <a key={`${segKey}-${j}`} href={TOOL_LINKS[found[1]]}>
+          {found[1]}
+        </a>,
+      );
+      cursor = found.index + found[0].length;
+      j += 1;
+    }
+    parts.push(segment.slice(cursor));
+    return parts;
+  };
+
+  while ((match = link.exec(text))) {
+    if (match.index > last) {
+      nodes.push(<Fragment key={`${keyBase}-t${index}`}>{linkifyPlain(text.slice(last, match.index), `${keyBase}-t${index}`)}</Fragment>);
+    }
+    nodes.push(
+      <a key={`${keyBase}-l${index}`} href={match[2]}>
+        {match[1]}
+      </a>,
+    );
+    last = match.index + match[0].length;
+    index += 1;
+  }
+  if (last < text.length) {
+    nodes.push(<Fragment key={`${keyBase}-t${index}`}>{linkifyPlain(text.slice(last), `${keyBase}-t${index}`)}</Fragment>);
+  }
+  return nodes;
+}
+
+function paragraphs(body: string, keyBase: string): ReactNode {
+  return body
+    .split(/\n\n+/)
+    .filter((part) => part.trim())
+    .map((part, i) => <p key={`${keyBase}-p${i}`}>{renderInline(part.trim(), `${keyBase}-p${i}`)}</p>);
+}
+
+export function DatedTable({ table, language }: { table: PageTable; language: string }) {
+  const checked = table.lastCheckedAt ? formatDate(table.lastCheckedAt, language) : null;
+  const captionSaysIt = Boolean(table.caption && checked && table.caption.includes(checked));
+  return (
+    <figure className="table-fig">
+      <table>
+        {table.caption ? <caption>{renderInline(table.caption, "tcap")}</caption> : null}
+        <thead>
+          <tr>
+            {table.columns.map((column) => (
+              <th key={column} scope="col">
+                {column}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row, i) => (
+            <tr key={i}>
+              {row.cells.map((cell, j) => {
+                const isStatus = j === row.cells.length - 1 && Boolean(row.status);
+                return (
+                  <td key={j} data-label={table.columns[j]}>
+                    {isStatus ? (
+                      <span className="status-cell">
+                        <span className={row.status === "working" ? "roundel" : "roundel roundel--ink"} aria-hidden="true" />
+                        <span>{renderInline(cell, `r${i}c${j}`)}</span>
+                      </span>
+                    ) : (
+                      renderInline(cell, `r${i}c${j}`)
+                    )}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {table.lastCheckedAt && !captionSaysIt ? (
+        <p className="table-checked fine">
+          Checked <time dateTime={table.lastCheckedAt}>{checked}</time>.
+        </p>
+      ) : null}
+    </figure>
+  );
+}
+
+export function MediaFigure({ image, tall = false }: { image: PageImage; tall?: boolean }) {
+  return (
+    <figure className={tall ? "media-fig media-fig--tall" : "media-fig"}>
+      <img src={image.src} alt={image.alt} loading="lazy" />
+      {image.caption ? <figcaption>{image.caption}</figcaption> : null}
+    </figure>
+  );
+}
+
+function Cards({ section, doc }: { section: PageSection; doc: boolean }) {
+  if (doc) {
+    return (
+      <div className="doc-items">
+        {section.items?.map((item, i) => (
+          <div key={i}>
+            <h3>{item.title}</h3>
+            <p>{renderInline(item.body, `${section.id}-i${i}`, true)}</p>
+          </div>
+        ))}
+      </div>
+    );
+  }
+  return (
+    <ul className={section.items?.length === 2 ? "card-grid card-grid--two" : "card-grid"}>
+      {section.items?.map((item, i) => (
+        <li className="card" key={i}>
+          <h3>{item.title}</h3>
+          <p>{renderInline(item.body, `${section.id}-i${i}`)}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Steps({ section }: { section: PageSection }) {
+  // Step rows: number, title and body on one baseline, so each item is
+  // scannable and the body runs at a reading measure instead of sitting in
+  // a third-width column.
+  return (
+    <ol className="counter-steps">
+      {section.steps?.map((step, i) => (
+        <li key={i}>
+          <span className="step-no" aria-hidden="true">
+            {i + 1}
+          </span>
+          <h3>{step.title}</h3>
+          <p>{renderInline(step.body, `${section.id}-s${i}`)}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function SectionBlock({
+  section,
+  media,
+  mode,
+  language,
+}: {
+  section: PageSection;
+  media?: PageImage;
+  mode: "page" | "doc";
+  language: string;
+}) {
+  if (mode === "doc") {
+    return (
+      <section id={section.id} className="doc-section">
+        <h2>{section.title}</h2>
+        <div className="section-body">{paragraphs(section.body, section.id)}</div>
+        {section.items?.length ? <Cards section={section} doc /> : null}
+        {section.table ? <DatedTable table={section.table} language={language} /> : null}
+      </section>
+    );
+  }
+
+  if (media) {
+    return (
+      <section id={section.id} className="page-section">
+        <div className="container split">
+          <div>
+            <h2>{section.title}</h2>
+            <div className="section-body">{paragraphs(section.body, section.id)}</div>
+            {section.items?.length ? <Cards section={section} doc={false} /> : null}
+          </div>
+          <MediaFigure image={media} tall />
+        </div>
+      </section>
+    );
+  }
+
+  if (section.table) {
+    return (
+      <div className="band">
+        <section id={section.id} className="page-section">
+          <div className="container">
+            <h2>{section.title}</h2>
+            <div className="section-body">{paragraphs(section.body, section.id)}</div>
+            {section.steps?.length ? <Steps section={section} /> : null}
+            {section.items?.length ? <Cards section={section} doc={false} /> : null}
+            <DatedTable table={section.table} language={language} />
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  return (
+    <section id={section.id} className="page-section">
+      <div className="container">
+        <h2>{section.title}</h2>
+        <div className="section-body">{paragraphs(section.body, section.id)}</div>
+        {section.steps?.length ? <Steps section={section} /> : null}
+        {section.items?.length ? <Cards section={section} doc={false} /> : null}
+        {section.image ? <MediaFigure image={section.image} /> : null}
+      </div>
+    </section>
+  );
+}
+
+export function ContentSections({
+  sections,
+  media,
+  mode = "page",
+  language = "en",
+  pairings,
+}: {
+  sections: PageSection[];
+  media?: Record<string, PageImage>;
+  mode?: "page" | "doc";
+  language?: string;
+  /** The comp may lay two neighbouring sections side by side (the counter
+   * steps beside the dated policy table). The pair keeps the array's DOM
+   * order: left column first, right column second. */
+  pairings?: [string, string][];
+}) {
+  const blocks: ReactNode[] = [];
+  let index = 0;
+  while (index < sections.length) {
+    const partnerId = pairings?.find(([first]) => first === sections[index].id)?.[1];
+    const next = sections[index + 1];
+    if (partnerId && next?.id === partnerId) {
+      blocks.push(
+        <div className="duo" key={`duo-${sections[index].id}`}>
+          <SectionBlock section={sections[index]} media={media?.[sections[index].id]} mode={mode} language={language} />
+          <SectionBlock section={next} media={media?.[next.id]} mode={mode} language={language} />
+        </div>,
+      );
+      index += 2;
+      continue;
+    }
+    blocks.push(
+      <SectionBlock key={sections[index].id} section={sections[index]} media={media?.[sections[index].id]} mode={mode} language={language} />,
+    );
+    index += 1;
+  }
+  return <>{blocks}</>;
+}
+
+export function FaqList({ faq, language = "en" }: { faq?: { question: string; answer: string }[]; language?: string }) {
+  if (!faq?.length) return null;
+  const t = uiStringsFor(language);
+  return (
+    <section className="page-section">
+      <div className="container">
+        <div className="reading-col">
+          <h2>{t.faqHeading}</h2>
+          <div className="faq-list">
+            {faq.map((item, i) => (
+              <div key={i}>
+                <h3>{item.question}</h3>
+                <p>{renderInline(item.answer, `faq-${i}`, true)}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
