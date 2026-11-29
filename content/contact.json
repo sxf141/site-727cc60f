@@ -1,0 +1,59 @@
+{
+  "title": "Contact China Visa Free",
+  "description": "Write to China Visa Free about a wrong visa-free result, a missing feature, or a privacy request. The form below reaches the owner directly.",
+  "h1": "Contact China Visa Free",
+  "heroText": "This form reaches the owner of China Visa Free directly. Tell us what you need and what you were doing when the problem came up, and you will get an answer.",
+  "ctas": [
+    {
+      "label": "Check my visa-free eligibility",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Plan my visa-free days",
+      "href": "/trip-planner/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Every message kind below needs slightly different details. Include the ones listed and the answer comes faster.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say your passport country, your entry mode, and the visa free duration the tool showed you, plus the days you expected. The policy record behind your answer carries a last-checked date, and that date tells us which record to correct."
+        },
+        {
+          "title": "A missing feature or a trip-planning gap",
+          "body": "Tell us what you were trying to plan. If the itinerary template missed a city or a day of your trip, say how many visa-free days you had and what you wanted to see."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you sent us and when. We delete contact messages on request and confirm the deletion in a reply."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help",
+      "title": "What we cannot help with",
+      "body": "China Visa Free is an independent information site run by its owner. It reads published visa-free policy records and returns what they say. It cannot decide your case.",
+      "items": [
+        {
+          "title": "Visa decisions and immigration advice",
+          "body": "We cannot tell you whether a border officer will admit you, extend a stay, or accept your documents. Only the Chinese embassy or immigration authority can decide that. Check your passport country's official advice before you fly."
+        },
+        {
+          "title": "Anything that costs money here",
+          "body": "The checker and the trip planner are free and there is no paid plan, so there is no billing question to send. Messages about payments are answered with that one line."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact China Visa Free"
+  }
+}

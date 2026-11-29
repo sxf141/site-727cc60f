@@ -1,0 +1,131 @@
+{
+  "title": "China Trip Planner: Plan Around Your Visa-Free Days",
+  "description": "A China trip planner that drafts a day-by-day itinerary from the visa-free days your passport gets. City sequence, daily plan, shareable link. Free, no sign-up.",
+  "h1": "China trip planner: use your visa-free days",
+  "heroText": "You know how many days your passport gets in China. The China trip planner turns that number into a working draft: a city sequence and a day-by-day plan matched to your visa-free duration, shown on screen and shareable as a link. It is free, needs no account, and the draft exists so you can edit it, not so it can sell you a tour. Check your days first with the [visa-free check](/) if you have not, then draft here.",
+  "ctas": [
+    {
+      "label": "Draft my itinerary",
+      "href": "#planner",
+      "primary": true
+    },
+    {
+      "label": "Check my days",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the planner works",
+      "body": "",
+      "steps": [
+        {
+          "title": "Enter your granted days",
+          "body": "Type the visa-free duration your passport check returned, from 10 transit days up to the 30-day waiver maximum."
+        },
+        {
+          "title": "Get a city sequence and daily plan",
+          "body": "The planner matches your days to a route: fewer days stay in one or two cities, longer days add stops, and each day carries one or two concrete things to do rather than a list of ten."
+        },
+        {
+          "title": "Share the draft as a link",
+          "body": "The finished draft has its own link, so you can send it to travel companions and keep planning from where you left off."
+        }
+      ]
+    },
+    {
+      "id": "templates",
+      "title": "Itinerary templates by visa-free length",
+      "body": "The planner draws on templates built for the stays China's visa-free routes actually allow. Each template is a starting sequence, not a package: the planner adapts it to your exact day count.",
+      "items": [
+        {
+          "title": "10-day transit trip",
+          "body": "For a 10-day transit visa free stay: two cities, usually Beijing and Shanghai, with one high-speed rail leg between them and no rushed day trips."
+        },
+        {
+          "title": "15-day first visit",
+          "body": "For a first trip inside a 30-day waiver, front-loaded: the classic north-to-south route through Beijing, Xi'an and Shanghai, ending with slack for travel delays."
+        },
+        {
+          "title": "30-day deep trip",
+          "body": "For the full 30-day unilateral waiver stay: the three anchor cities plus the south and the west, with multi-night stops so the trip does not turn into a moving week."
+        }
+      ]
+    },
+    {
+      "id": "money-basics",
+      "title": "Money in your pocket",
+      "body": "Two apps decide whether you can pay for anything in China, and both are set up before you fly.",
+      "items": [
+        {
+          "title": "Alipay and WeChat Pay",
+          "body": "Both let foreign visitors link an international card and pay QR codes the way locals do. Small vendors, taxis and ticket machines increasingly expect one or the other, so install both before departure."
+        },
+        {
+          "title": "Cash still works",
+          "body": "Hotels, large stores and banks take foreign cards or cash, but a backup of some physical yuan is worth carrying where mobile networks fail."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What the planner does not do",
+      "body": "The planner is a drafting tool, and its limits are worth saying plainly.",
+      "items": [
+        {
+          "title": "No bookings",
+          "body": "It plans; it does not book. Trains, hotels and show tickets are bought on the services that sell them, after the draft is settled."
+        },
+        {
+          "title": "Not official advice",
+          "body": "Stay lengths come from published policy with a checked date, but border officers decide entry case by case. Confirm your exemption with a Chinese embassy or consulate before you book flights."
+        },
+        {
+          "title": "Policy can change",
+          "body": "China's current visa policy notice runs through 31 December 2026, and a 2027 extension had not been announced as of 25 November 2026. Re-check your days if you travel near the expiry date."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the planner book hotels or trains?",
+      "answer": "No. It produces a day-by-day draft with a city sequence you can share as a link. Bookings stay on the train and hotel services themselves, so you control the money and the dates."
+    },
+    {
+      "question": "Can I use the planner without a visa-free passport?",
+      "answer": "Yes. If you hold a Chinese visa, enter the days your visa allows and the planner works the same way. The planner takes a number of days; where those days come from is up to you."
+    },
+    {
+      "question": "What if my days do not match a template?",
+      "answer": "They will not exactly, and that is the point: the planner adapts the closest template to your exact day count, so a 17-day stay gets a 17-day draft, not a 15-day one with padding."
+    },
+    {
+      "question": "Do I need to install anything to pay in China?",
+      "answer": "For most payments, yes: Alipay and WeChat Pay with an international card linked are how visitors pay day to day. Carry some cash as backup. See the money basics above for what each covers."
+    },
+    {
+      "question": "Who made this planner?",
+      "answer": "China Visa Free is an independent site run by its owner. The planner exists because the visa-free check already knows your days, so drafting the trip should cost one click more, not a tour quote. If a draft looks wrong, tell us on the contact page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "China Visa Free trip planner",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Web browser",
+        "description": "Turns a visitor's granted China visa free days into a day-by-day draft itinerary with a city sequence, shareable as a link.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+}
