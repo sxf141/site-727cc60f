@@ -23,15 +23,15 @@
       "steps": [
         {
           "title": "Pick your passport and entry mode",
-          "body": "Choose the country your passport was issued in. Then pick how you arrive: a normal entry on a 30-day unilateral waiver, or transit visa free with a confirmed onward flight."
+          "body": "Choose the country your passport was issued in from the first dropdown, then pick how you arrive in the second: a normal entry under the 30-day waiver, or transit visa free with a confirmed onward flight. The pair opens pre-filled, so the example runs on your first press."
         },
         {
-          "title": "Get your exemption and stay length",
-          "body": "The check matches your inputs against China's current visa policy. It returns the exemption that applies, the maximum stay in days, and the checked date of the record behind the answer."
+          "title": "Press check and read the stamp",
+          "body": "The check runs in your browser against a dated policy dataset — nothing about your inputs is uploaded. Covered passports get the exemption that applies, the maximum stay in days and the entry conditions, stamped with the date the record was checked. A passport with no visa-free route gets an explicit visa-required answer, never a blank."
         },
         {
           "title": "Plan the days you got",
-          "body": "Take your visa-free duration into the trip planner. It turns the number of days into a day-by-day draft you can share with the people you travel with."
+          "body": "The answer card links straight into the trip planner with your day count already filled in, so the distance between knowing your days and drafting the trip is one click."
         }
       ]
     },
@@ -115,11 +115,15 @@
     },
     {
       "question": "How do I count my visa-free days?",
-      "answer": "Count from the day you enter to the day you leave, including both days. The checker returns the maximum stay in days for your passport, and the planner drafts a trip that fits inside it."
+      "answer": "Count from the day you enter to the day you leave, including both days. The checker returns the maximum stay in days for your passport, and its answer card links into the trip planner with that number already set."
     },
     {
       "question": "Is this an official government source?",
       "answer": "No. China Visa Free is an independent site run by its owner. It tracks published visa policy and shows the date each record was checked, but it issues no visas and its answers are not legal advice; confirm with an official Chinese mission before you book."
+    },
+    {
+      "question": "Does the check send my passport details anywhere?",
+      "answer": "No. The check runs entirely in your browser, against the policy dataset the page ships with. Your inputs never leave the device, there is no account, and the only thing the answer carries is the date the record was checked."
     }
   ],
   "schema": {

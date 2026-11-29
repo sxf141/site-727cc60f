@@ -323,6 +323,11 @@ export default {
       }
     }
     const status = permanentRedirectStatus(response.status);
-    return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+    // A HEAD request is answered bodyless: rebuilding a HEAD response from
+    // the asset body stream makes Chromium abort it with net::ERR_ABORTED
+    // even though the headers arrive — every sink probe (lib/events.ts)
+    // then reads as a failed request in the browser's network log.
+    const body = request.method === "HEAD" ? null : response.body;
+    return new Response(body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
 };

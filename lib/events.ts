@@ -13,12 +13,12 @@ type EventProps = Record<string, string | number | boolean>;
 // marks its HTML responses (X-Shipsite-Sink: events). A page served without
 // the Worker — the build check's static server, a mirror — has no /api
 // routes, so nothing goes on the wire there. The mark is probed once per
-// page load with a same-origin HEAD of the page itself, which no /api route.
+// page load with a same-origin GET of the page itself, which no /api route.
 let sinkProbe: Promise<boolean> | null = null;
 
 function sinkAvailable(): Promise<boolean> {
   if (typeof window === "undefined") return Promise.resolve(false);
-  sinkProbe ??= fetch(window.location.href, { method: "HEAD", cache: "no-store" })
+  sinkProbe ??= fetch(window.location.href, { method: "GET", cache: "no-store" })
     .then((res) => res.headers.get("x-shipsite-sink") === "events")
     .catch(() => false);
   return sinkProbe;

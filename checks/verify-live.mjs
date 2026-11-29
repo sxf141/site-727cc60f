@@ -3,6 +3,7 @@
 // a visitor does and prints one VERIFY_LIVE line; it exits non-zero when any
 // check fails.
 import { chromium, webkit } from "playwright";
+import { readFileSync } from "node:fs";
 
 const base = process.env.SHIPSITE_URL;
 const browserKind = process.env.SHIPSITE_BROWSER || "chromium";
@@ -35,9 +36,23 @@ async function newPage(browser, contextOptions) {
   });
   page.on("requestfailed", (request) => {
     const url = new URL(request.url());
-    if (url.origin === baseOrigin) results.failedRequests.push(`failed ${url.pathname}`);
+    if (url.origin !== baseOrigin) return;
+    // An ERR_ABORTED while the page is closing is the browser cutting an
+    // in-flight RSC prefetch or the telemetry sink probe at teardown — the
+    // same URL served 200 earlier. Failures on a live page are all recorded.
+    if (page.__closing && request.failure()?.errorText === "net::ERR_ABORTED") return;
+    results.failedRequests.push(`failed ${url.pathname} ${request.failure()?.errorText ?? "unknown"}`);
   });
   return { context, page };
+}
+
+/** Settle every page of a context, flag it closing, then close: in-flight
+ * prefetches and the sink probe end cleanly; aborts at close are the
+ * teardown's own, not a visitor's failed request. */
+async function settleAndClose(context) {
+  await Promise.all(context.pages().map((page) => page.waitForLoadState("networkidle", { timeout: 4000 }).catch(() => {})));
+  for (const page of context.pages()) page.__closing = true;
+  await context.close();
 }
 
 const baseOrigin = new URL(base).origin;
@@ -48,8 +63,9 @@ const browser = browserKind === "webkit" ? await webkit.launch() : await chromiu
   const { context, page } = await newPage(browser, { viewport: { width: 1440, height: 900 } });
   await page.goto(`${base}/`, { waitUntil: "networkidle" });
 
+  const home = JSON.parse(readFileSync(new URL("../content/home.json", import.meta.url), "utf8"));
   const h1 = await page.locator("h1").first().textContent();
-  record("home h1", Boolean(h1 && h1.includes("China Visa Free")), (h1 ?? "").slice(0, 60));
+  record("home h1", Boolean(h1 && (h1 ?? "").trim() === home.h1), (h1 ?? "").slice(0, 60));
 
   const toolRoot = page.locator('[data-capability="visa-checker"]');
   record("checker root", (await toolRoot.count()) === 1, "data-capability=visa-checker");
@@ -83,7 +99,7 @@ const browser = browserKind === "webkit" ? await webkit.launch() : await chromiu
   await page.waitForTimeout(400);
   record("missing-country state", (await toolRoot.getAttribute("data-state")) === "error", "data-state=error");
   expectText(await output.textContent(), ["Choose your passport country"], "missing-country message");
-  await context.close();
+  await settleAndClose(context);
 }
 
 // — the trip planner —
@@ -117,7 +133,9 @@ const browser = browserKind === "webkit" ? await webkit.launch() : await chromiu
   await days.fill("");
   await draft.click();
   await page.waitForTimeout(400);
-  record("empty-days not ready", (await draft.getAttribute("aria-disabled")) === "true", "aria-disabled=true");
+  record("empty-days not ready", (await draft.getAttribute("data-ready")) === "false"
+    && ((await draft.textContent()) ?? "").includes("Enter your visa-free days")
+    && (await toolRoot.getAttribute("data-state")) === "error", "data-ready=false, not-ready label, error state");
 
   // share link restores the plan in a fresh page
   const sharePage = await (await newPage(browser, { viewport: { width: 1440, height: 900 } })).page;
@@ -125,8 +143,8 @@ const browser = browserKind === "webkit" ? await webkit.launch() : await chromiu
   await sharePage.waitForTimeout(900);
   expectText(await sharePage.locator("[data-tool-output]").textContent(), ["Xi'an", "Day 17"], "share link restores 17-day plan");
   results.share.ok = true;
-  await context.close();
-  await sharePage.context().close();
+  await settleAndClose(context);
+  await settleAndClose(sharePage.context());
 }
 
 // — the contact form —
@@ -151,7 +169,7 @@ const browser = browserKind === "webkit" ? await webkit.launch() : await chromiu
   await page.waitForTimeout(600);
   const errorText = await status.textContent();
   record("contact error line", Boolean(errorText && errorText.length > 5), (errorText ?? "").slice(0, 80));
-  await context.close();
+  await settleAndClose(context);
 }
 
 // — phone width: the loop still runs, nothing overflows —
@@ -174,7 +192,7 @@ const browser = browserKind === "webkit" ? await webkit.launch() : await chromiu
   await page.locator('[data-tool-action="check-passport"]').click();
   await page.waitForTimeout(650);
   expectText(await page.locator("[data-tool-output]").textContent(), ["240-hour visa-free transit", "10 days"], "phone checker answer");
-  await context.close();
+  await settleAndClose(context);
 }
 
 await browser.close();

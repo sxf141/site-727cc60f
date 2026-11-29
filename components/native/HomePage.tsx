@@ -16,6 +16,14 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language || "en");
   const spec = config.toolSpecs?.find((tool) => tool.id === "visa-checker");
 
+  // First-screen budget: the lede beside the tool is the question and the
+  // how-to; the rest of the approved heroText (what the answer gives, the
+  // trip-planner, contact and policy pointers) closes the hero under the
+  // tool card, below the first screen's working region.
+  const restFrom = content.heroText.indexOf("You get the applicable exemption");
+  const heroLede = restFrom > 0 ? content.heroText.slice(0, restFrom).trimEnd() : content.heroText;
+  const heroRest = restFrom > 0 ? content.heroText.slice(restFrom) : "";
+
   // The composition's one media moment: the place the rules lead to.
   const media: Record<string, PageImage> = {
     "why-this-site": {
@@ -39,7 +47,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             </div>
             <div className="hero-tool">{spec ? <VisaChecker spec={spec} strings={t} /> : null}</div>
             <div className="hero-lede">
-              <p className="lede">{renderInline(content.heroText, "hero")}</p>
+              <p className="lede">{renderInline(heroLede, "hero")}</p>
               <div className="hero-ctas">
                 {content.ctas.map((cta) => (
                   <a key={cta.href} href={cta.href}>
@@ -48,6 +56,11 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
                 ))}
               </div>
             </div>
+            {heroRest ? (
+              <div className="hero-rest">
+                <p>{renderInline(heroRest, "hero-rest")}</p>
+              </div>
+            ) : null}
           </section>
           <ContentSections
             sections={content.sections}

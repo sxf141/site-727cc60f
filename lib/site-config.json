@@ -6,567 +6,250 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "China Visa Free: Check If Your Passport Qualifies",
-    "description": "Check China visa free entry for your passport in seconds. Get your exemption type, maximum stay in days and the date the policy record was checked. Free, no sign-up.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Visa Checker",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "22d54cf32ddabc6eaa33ef62df5ab8199e351bdb2b4151f285d342d57c608d52",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:7dfe04a1ecb74b1d00b1f96ae264f5297b1fecc1dc3cb145b112ecc9b3f12053",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-29"
-  },
-  {
-    "path": "/trip-planner/",
-    "contentKey": "trip-planner",
-    "title": "China Trip Planner: Plan Around Your Visa-Free Days",
-    "description": "A China trip planner that drafts a day-by-day itinerary from the visa-free days your passport gets. City sequence, daily plan, shareable link. Free, no sign-up.",
-    "index": true,
-    "canonical": "/trip-planner/",
-    "navLabel": "Trip Planner",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/trip-planner/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "5d6d69f3c889742c4dc75aa4d478add6ea1223434b83af96f2ef9a7fece45758",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:cfed2618cf9f81941b277efa453008afca90e62515d3f9dceca1a0c28baeddee",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-29"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact China Visa Free",
-    "description": "Write to China Visa Free about a wrong visa-free result, a missing feature, or a privacy request. The form below reaches the owner directly.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "d5c5e4a52081c0cd5bed05cb17d5c98beb466ccbaedf25384047c8d3ef984c88",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:06a56e6bd6d91c67cc3c6e68c4d2442db93922e7c3caa20feafc08bbc19fd6ea",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-29"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy — China Visa Free",
-    "description": "China Visa Free runs without accounts or sign-in. This page explains what the site keeps: your contact form message, and nothing else.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "4766ea8e354eff7a1f2a54b0194dd205374b913c96328361f7abb8051fa8c3e2",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:a04bb4db04eff5f8a2c6da50be51001168c025692a344177f2de7f7c0b7cc265",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-29"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Use — China Visa Free",
-    "description": "Terms for using China Visa Free: the checker and trip planner are free information tools, not visa advice, and the site is independent of any government.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "85a1706903805a3c37bbad893b2db973bdc26325bc6aac86625d49312cbc1e5e",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:864228d6de3ef53320b6fd2d6290931f1a40623354c92509f0c9f6afe08b1859",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-29"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "China Visa Free: Check If Your Passport Qualifies",
+      "description": "Check China visa free entry for your passport in seconds. Get your exemption type, maximum stay in days and the date the policy record was checked. Free, no sign-up.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Visa Checker",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "22d54cf32ddabc6eaa33ef62df5ab8199e351bdb2b4151f285d342d57c608d52",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:7dfe04a1ecb74b1d00b1f96ae264f5297b1fecc1dc3cb145b112ecc9b3f12053",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/trip-planner/",
+      "contentKey": "trip-planner",
+      "title": "China Trip Planner: Plan Around Your Visa-Free Days",
+      "description": "A China trip planner that drafts a day-by-day itinerary from the visa-free days your passport gets. City sequence, daily plan, shareable link. Free, no sign-up.",
+      "index": true,
+      "canonical": "/trip-planner/",
+      "navLabel": "Trip Planner",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/trip-planner/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5d6d69f3c889742c4dc75aa4d478add6ea1223434b83af96f2ef9a7fece45758",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:cfed2618cf9f81941b277efa453008afca90e62515d3f9dceca1a0c28baeddee",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact China Visa Free",
+      "description": "Write to China Visa Free about a wrong visa-free result, a missing feature, or a privacy request. The form below reaches the owner directly.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d5c5e4a52081c0cd5bed05cb17d5c98beb466ccbaedf25384047c8d3ef984c88",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:06a56e6bd6d91c67cc3c6e68c4d2442db93922e7c3caa20feafc08bbc19fd6ea",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — China Visa Free",
+      "description": "China Visa Free runs without accounts or sign-in. This page explains what the site keeps: your contact form message, and nothing else.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "4766ea8e354eff7a1f2a54b0194dd205374b913c96328361f7abb8051fa8c3e2",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a04bb4db04eff5f8a2c6da50be51001168c025692a344177f2de7f7c0b7cc265",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use — China Visa Free",
+      "description": "Terms for using China Visa Free: the checker and trip planner are free information tools, not visa advice, and the site is independent of any government.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "85a1706903805a3c37bbad893b2db973bdc26325bc6aac86625d49312cbc1e5e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:864228d6de3ef53320b6fd2d6290931f1a40623354c92509f0c9f6afe08b1859",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    }
+  ],
   "nav": [
-  {
-    "label": "Visa Checker",
-    "href": "/"
-  },
-  {
-    "label": "Trip Planner",
-    "href": "/trip-planner/"
-  }
-],
+    {
+      "label": "Visa Checker",
+      "href": "/"
+    },
+    {
+      "label": "Trip Planner",
+      "href": "/trip-planner/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#ecf1f2",
-  "surface": "#ffffff",
-  "text": "#16232b",
-  "accent": "#a82a26",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "A counter window on porcelain paper: one bounded tool card s",
-  "navigationModel": "Three header entries by visitor job (Visa Checker, Trip Plan",
-  "heroComposition": "Headline asks the visitor's own question in display ink on t",
-  "radiusFamily": "One 10px family; nested corners are the outer radius minus p",
-  "buttonGeometry": "Rectangular with the inner radius, 44px tall, one solid stam",
-  "surfaceTreatment": "White surfaces sit one tone step above the porcelain ground,",
-  "backgroundTexture": "None — clean cool porcelain; the stamp motif lives in marks,",
-  "dataDisplay": "Dated tables with a status mark per row (a small stamped rou",
-  "iconLanguage": "Thin ink line icons in the stamp-and-paper world: a gate arc",
-  "sectionSequence": [
-    "tool-first-screen",
-    "dated-policy-facts",
-    "how-it-works",
-    "why-this-site",
-    "footer"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "the stamped answer arrives with one short press-in settle (s",
-    "the planner's day rows cascade in at 40ms steps, final state",
-    "hover answers with a real fill change, never a lift"
-  ],
-  "typeScale": 1.4,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#ecf1f2",
     "surface": "#ffffff",
     "text": "#16232b",
     "accent": "#a82a26",
-    "secondary": "#17685a",
-    "gradient": {
-      "angle": 195,
-      "from": "#e4d9da",
-      "to": "#d8b5b5"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "A counter window on porcelain paper: one bounded tool card s",
+    "navigationModel": "Three header entries by visitor job (Visa Checker, Trip Plan",
+    "heroComposition": "Headline asks the visitor's own question in display ink on t",
+    "radiusFamily": "One 10px family; nested corners are the outer radius minus p",
+    "buttonGeometry": "Rectangular with the inner radius, 44px tall, one solid stam",
+    "surfaceTreatment": "White surfaces sit one tone step above the porcelain ground,",
+    "backgroundTexture": "None — clean cool porcelain; the stamp motif lives in marks,",
+    "dataDisplay": "Dated tables with a status mark per row (a small stamped rou",
+    "iconLanguage": "Thin ink line icons in the stamp-and-paper world: a gate arc",
+    "sectionSequence": [
+      "tool-first-screen",
+      "dated-policy-facts",
+      "how-it-works",
+      "why-this-site",
+      "footer"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "the stamped answer arrives with one short press-in settle (s",
+      "the planner's day rows cascade in at 40ms steps, final state",
+      "hover answers with a real fill change, never a lift"
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#ecf1f2",
+      "surface": "#ffffff",
+      "text": "#16232b",
+      "accent": "#a82a26",
+      "secondary": "#17685a",
+      "gradient": {
+        "angle": 195,
+        "from": "#e4d9da",
+        "to": "#d8b5b5"
+      },
+      "font": "'Hanken Grotesk',system-ui,sans-serif",
+      "headingFont": "'Schibsted Grotesk',system-ui,sans-serif"
     },
-    "font": "'Hanken Grotesk',system-ui,sans-serif",
-    "headingFont": "'Schibsted Grotesk',system-ui,sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "One display line plus one lede, left-aligned to the containe",
-    "tool": "One bounded white card holding inputs, primary button and th",
-    "table": "Dated table, header row in ink, one stamped status roundel p",
-    "statusStrip": "Two quiet lines of smallprint carrying the check date and in"
-  },
-  "aestheticDirection": "the dated entry stamp — porcelain paper, ink type, vermilion",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1.2
+    "variantDefaults": {
+      "hero": "One display line plus one lede, left-aligned to the containe",
+      "tool": "One bounded white card holding inputs, primary button and th",
+      "table": "Dated table, header row in ink, one stamped status roundel p",
+      "statusStrip": "Two quiet lines of smallprint carrying the check date and in"
     },
-    "headingTracking": "-0.02em",
-    "displayFloorBoost": 1.1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 0.8,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "The answer first, stamped with its check date",
-    "lede": "Pick your passport and entry mode to see your exemption, your maximum days, and when the rule was last checked."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "the dated entry stamp — porcelain paper, ink type, vermilion",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.2
       },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "hero",
-                "variant": "checkpoint headline: one display line, one lede, no eyebrow,",
-                "emphasis": "lead"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "tool",
-                "variant": "counter-window card: one bounded white card, result lands in",
-                "capability": "visa-checker"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "steps",
-                "variant": "three numbered counter steps, numbers set at text size",
-                "source": "how-it-works"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "table",
-                "variant": "dated policy table: one row per entry route, checked date an",
-                "source": "policy-summary"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "prose",
-                "source": "why-this-site",
-                "emphasis": "lead"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "media",
-                "variant": "quiet destination photograph, small, proves the place the ru",
-                "source": "why-this-site"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.02em",
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/trip-planner/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "checkpoint headline naming the planner",
-                  "emphasis": "lead"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "tool",
-                  "variant": "counter-window card, same card family as the checker",
-                  "capability": "trip-planner"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "steps",
-          "variant": "three numbered counter steps",
-          "source": "how-it-works"
-        },
-        {
-          "type": "cards",
-          "variant": "three template cards, one per visa-free length, each naming",
-          "source": "templates"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "two plain cards: pay apps and cash",
-                  "source": "money-basics"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "quiet travel photograph beside the money cards",
-                  "source": "money-basics"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "variant": "three plainly-titled limit paragraphs, not warning banners",
-          "source": "limitations"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "The answer first, stamped with its check date",
+      "lede": "Pick your passport and entry mode to see your exemption, your maximum days, and when the rule was last checked."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "short headline plus lede",
-                  "emphasis": "lead"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "form",
-                  "variant": "counter-window card: three labelled fields and one primary s",
-                  "capability": "contact-message",
-                  "children": [
-                    {
-                      "type": "input",
-                      "label": "Your name",
-                      "name": "name",
-                      "required": true
-                    },
-                    {
-                      "type": "input",
-                      "label": "Your reply address",
-                      "name": "email",
-                      "required": true,
-                      "inputType": "email"
-                    },
-                    {
-                      "type": "textarea",
-                      "label": "Your message",
-                      "name": "message",
-                      "required": true
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "three plainly-titled items",
-                  "source": "what-to-write"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "two plain boundary cards",
-                  "source": "what-we-cannot-help"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "variant": "plain legal document in the site chrome",
-          "source": "what-we-keep"
-        },
-        {
-          "type": "prose",
-          "source": "third-parties"
-        },
-        {
-          "type": "prose",
-          "source": "changes"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "variant": "plain legal document in the site chrome",
-          "source": "information-not-advice"
-        },
-        {
-          "type": "prose",
-          "source": "using-the-tools"
-        },
-        {
-          "type": "prose",
-          "source": "liability"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -659,572 +342,910 @@
         }
       ]
     }
-  }
-},
-  "capabilities": [
-  {
-    "id": "contact-message",
-    "title": "Send a message to the owner",
-    "summary": "Collects the visitor's name, reply address and message, validates them in the browser, and hands the message to the site's contact handler (data-shipsite-contact) for delivery.",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "trim",
-        "collapse-whitespace"
-      ],
-      "sourceInput": "message"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The message and reply address are kept only to answer the visitor; deletion on request.",
-    "inputs": [
-      {
-        "id": "name",
-        "kind": "text",
-        "label": "Your name",
-        "required": true
-      },
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "Your reply address",
-        "required": true
-      },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "Your message",
-        "required": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "text",
-        "label": "Confirmation"
-      }
-    ],
-    "states": {
-      "idle": "Form fields empty, send button in its not-ready look naming what is missing",
-      "working": "Send button shows 'Sending…'",
-      "success": "Status line 'Message sent. We reply within a few days.' with the form cleared",
-      "error": "Status line naming the field to fix or that sending failed",
-      "empty": "No message entered yet"
-    },
-    "validation": [
-      {
-        "id": "email-shape",
-        "rule": "email must contain @",
-        "message": "Enter a reply address we can answer."
-      },
-      {
-        "id": "message-length",
-        "rule": "message at least 10 characters",
-        "message": "Tell us a little more so we can help."
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 20000,
-      "notes": "Contact form only; nothing else is stored or sent."
-    },
-    "telemetry": [
-      "contact-submit",
-      "contact-success"
-    ]
-  }
-],
-  "toolSpecs": [
-  {
-    "id": "visa-checker",
-    "title": "Visa Checker",
-    "jtbd": "Given the visitor's selected passport country and entry mode, return their China visa-free eligibility: the applicable exemption, the maximum stay in days, and the last-checked date of the policy record that produced the answer.",
-    "inputs": [
-      {
-        "id": "passport-country",
-        "kind": "select",
-        "label": "Passport country",
-        "required": true,
-        "options": [
-          {
-            "value": "united-states",
-            "label": "United States"
-          },
-          {
-            "value": "united-kingdom",
-            "label": "United Kingdom"
-          },
-          {
-            "value": "germany",
-            "label": "Germany"
-          },
-          {
-            "value": "france",
-            "label": "France"
-          },
-          {
-            "value": "canada",
-            "label": "Canada"
-          },
-          {
-            "value": "australia",
-            "label": "Australia"
-          },
-          {
-            "value": "singapore",
-            "label": "Singapore"
-          },
-          {
-            "value": "malaysia",
-            "label": "Malaysia"
-          },
-          {
-            "value": "brazil",
-            "label": "Brazil"
-          },
-          {
-            "value": "japan",
-            "label": "Japan"
-          },
-          {
-            "value": "india",
-            "label": "India"
-          },
-          {
-            "value": "thailand",
-            "label": "Thailand"
-          }
-        ]
-      },
-      {
-        "id": "entry-mode",
-        "kind": "select",
-        "label": "How you arrive",
-        "required": true,
-        "options": [
-          {
-            "value": "direct-30",
-            "label": "Direct entry (30-day waiver)"
-          },
-          {
-            "value": "transit-240",
-            "label": "240-hour visa-free transit"
-          },
-          {
-            "value": "hainan",
-            "label": "Hainan visa-free entry"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "Your visa-free answer",
-      "description": "One stamped answer card: the applicable exemption, the maximum stay in days, and the date the policy record was last checked (25 November 2026). Not covered passports get a plain honest line saying so"
-    },
-    "acceptance": [
-      {
-        "id": "us-direct",
-        "given": {
-          "passport-country": "united-states",
-          "entry-mode": "direct-30"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "30-day unilateral visa-free entry"
-          },
-          {
-            "kind": "contains",
-            "value": "30 days"
-          },
-          {
-            "kind": "contains",
-            "value": "25 November 2026"
-          }
-        ]
-      },
-      {
-        "id": "germany-transit",
-        "given": {
-          "passport-country": "germany",
-          "entry-mode": "transit-240"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "240-hour visa-free transit"
-          },
-          {
-            "kind": "contains",
-            "value": "10 days"
-          },
-          {
-            "kind": "contains",
-            "value": "25 November 2026"
-          }
-        ]
-      },
-      {
-        "id": "japan-hainan",
-        "given": {
-          "passport-country": "japan",
-          "entry-mode": "hainan"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Hainan visa-free entry"
-          },
-          {
-            "kind": "contains",
-            "value": "30 days"
-          }
-        ]
-      },
-      {
-        "id": "india-direct-honest",
-        "given": {
-          "passport-country": "india",
-          "entry-mode": "direct-30"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "not on the visa-free list"
-          },
-          {
-            "kind": "contains",
-            "value": "25 November 2026"
-          }
-        ]
-      },
-      {
-        "id": "missing-country",
-        "given": {
-          "passport-country": "",
-          "entry-mode": "direct-30"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Choose your passport country"
-          }
-        ],
-        "expectedState": "error"
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The check runs entirely in the visitor's browser against a policy dataset held on the page; nothing about the visitor's inputs leaves the device."
   },
-  {
-    "id": "trip-planner",
-    "title": "Trip Planner",
-    "jtbd": "Given the visitor's granted visa-free days, produce a day-by-day China trip draft: a city sequence and daily plan matched to those days, shown on screen and shareable as a link.",
-    "inputs": [
-      {
-        "id": "days",
-        "kind": "number",
-        "label": "Your visa-free days",
-        "required": true
+  "routeCompositions": {
+    "/trip-planner/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "checkpoint headline naming the planner",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "counter-window card, same card family as the checker",
+                    "capability": "trip-planner"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "variant": "three numbered counter steps",
+            "source": "how-it-works"
+          },
+          {
+            "type": "cards",
+            "variant": "three template cards, one per visa-free length, each naming",
+            "source": "templates"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "two plain cards: pay apps and cash",
+                    "source": "money-basics"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "quiet travel photograph beside the money cards",
+                    "source": "money-basics"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "three plainly-titled limit paragraphs, not warning banners",
+            "source": "limitations"
+          },
+          {
+            "type": "footer"
+          }
+        ]
       }
-    ],
-    "output": {
-      "label": "Your day-by-day draft",
-      "description": "A city sequence followed by a day-by-day plan fitted to the exact day count, with a shareable link to the same draft."
     },
-    "acceptance": [
-      {
-        "id": "ten-days",
-        "given": {
-          "days": "10"
-        },
-        "expect": [
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "kind": "contains",
-            "value": "Beijing"
+            "type": "nav"
           },
           {
-            "kind": "contains",
-            "value": "Shanghai"
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "short headline plus lede",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "form",
+                    "variant": "counter-window card: three labelled fields and one primary s",
+                    "capability": "contact-message",
+                    "children": [
+                      {
+                        "type": "input",
+                        "label": "Your name",
+                        "name": "name",
+                        "required": true
+                      },
+                      {
+                        "type": "input",
+                        "label": "Your reply address",
+                        "name": "email",
+                        "required": true,
+                        "inputType": "email"
+                      },
+                      {
+                        "type": "textarea",
+                        "label": "Your message",
+                        "name": "message",
+                        "required": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           },
           {
-            "kind": "contains",
-            "value": "Day 10"
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "three plainly-titled items",
+                    "source": "what-to-write"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "two plain boundary cards",
+                    "source": "what-we-cannot-help"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
           }
         ]
-      },
-      {
-        "id": "seventeen-days",
-        "given": {
-          "days": "17"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Xi'an"
-          },
-          {
-            "kind": "contains",
-            "value": "Day 17"
-          }
-        ]
-      },
-      {
-        "id": "thirty-days",
-        "given": {
-          "days": "30"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Chengdu"
-          },
-          {
-            "kind": "contains",
-            "value": "Day 30"
-          }
-        ]
-      },
-      {
-        "id": "out-of-range",
-        "given": {
-          "days": "5"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "between 10 and 30 days"
-          }
-        ],
-        "expectedState": "error"
       }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "variant": "plain legal document in the site chrome",
+            "source": "what-we-keep"
+          },
+          {
+            "type": "prose",
+            "source": "third-parties"
+          },
+          {
+            "type": "prose",
+            "source": "changes"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "variant": "plain legal document in the site chrome",
+            "source": "information-not-advice"
+          },
+          {
+            "type": "prose",
+            "source": "using-the-tools"
+          },
+          {
+            "type": "prose",
+            "source": "liability"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "checkpoint headline: one display line, one lede, no eyebrow,",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "counter-window card: one bounded white card, result lands in",
+                    "capability": "visa-checker"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "three numbered counter steps, numbers set at text size",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "dated policy table: one row per entry route, checked date an",
+                    "source": "policy-summary"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "why-this-site",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "quiet destination photograph, small, proves the place the ru",
+                    "source": "why-this-site"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "id": "contact-message",
+      "title": "Send a message to the owner",
+      "summary": "Collects the visitor's name, reply address and message, validates them in the browser, and hands the message to the site's contact handler (data-shipsite-contact) for delivery.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message and reply address are kept only to answer the visitor; deletion on request.",
+      "inputs": [
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Your name",
+          "required": true
+        },
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Your reply address",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Your message",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Confirmation"
+        }
+      ],
+      "states": {
+        "idle": "Form fields empty, send button in its not-ready look naming what is missing",
+        "working": "Send button shows 'Sending…'",
+        "success": "Status line 'Message sent. We reply within a few days.' with the form cleared",
+        "error": "Status line naming the field to fix or that sending failed",
+        "empty": "No message entered yet"
+      },
+      "validation": [
+        {
+          "id": "email-shape",
+          "rule": "email must contain @",
+          "message": "Enter a reply address we can answer."
+        },
+        {
+          "id": "message-length",
+          "rule": "message at least 10 characters",
+          "message": "Tell us a little more so we can help."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 20000,
+        "notes": "Contact form only; nothing else is stored or sent."
+      },
+      "telemetry": [
+        "contact-submit",
+        "contact-success"
+      ]
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "visa-checker",
+      "title": "Visa Checker",
+      "jtbd": "Given the visitor's selected passport country and entry mode, return their China visa-free eligibility: the applicable exemption, the maximum stay in days, and the last-checked date of the policy record that produced the answer.",
+      "inputs": [
+        {
+          "id": "passport-country",
+          "kind": "select",
+          "label": "Passport country",
+          "required": true,
+          "options": [
+            {
+              "value": "united-states",
+              "label": "United States"
+            },
+            {
+              "value": "united-kingdom",
+              "label": "United Kingdom"
+            },
+            {
+              "value": "germany",
+              "label": "Germany"
+            },
+            {
+              "value": "france",
+              "label": "France"
+            },
+            {
+              "value": "canada",
+              "label": "Canada"
+            },
+            {
+              "value": "australia",
+              "label": "Australia"
+            },
+            {
+              "value": "singapore",
+              "label": "Singapore"
+            },
+            {
+              "value": "malaysia",
+              "label": "Malaysia"
+            },
+            {
+              "value": "brazil",
+              "label": "Brazil"
+            },
+            {
+              "value": "japan",
+              "label": "Japan"
+            },
+            {
+              "value": "india",
+              "label": "India"
+            },
+            {
+              "value": "thailand",
+              "label": "Thailand"
+            }
+          ]
+        },
+        {
+          "id": "entry-mode",
+          "kind": "select",
+          "label": "How you arrive",
+          "required": true,
+          "options": [
+            {
+              "value": "direct-30",
+              "label": "Direct entry (30-day waiver)"
+            },
+            {
+              "value": "transit-240",
+              "label": "240-hour visa-free transit"
+            },
+            {
+              "value": "hainan",
+              "label": "Hainan visa-free entry"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Your visa-free answer",
+        "description": "One stamped answer card: the applicable exemption, the maximum stay in days, and the date the policy record was last checked (25 November 2026). Not covered passports get a plain honest line saying so"
+      },
+      "acceptance": [
+        {
+          "id": "us-direct",
+          "given": {
+            "passport-country": "united-states",
+            "entry-mode": "direct-30"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "30-day unilateral visa-free entry"
+            },
+            {
+              "kind": "contains",
+              "value": "30 days"
+            },
+            {
+              "kind": "contains",
+              "value": "25 November 2026"
+            }
+          ]
+        },
+        {
+          "id": "germany-transit",
+          "given": {
+            "passport-country": "germany",
+            "entry-mode": "transit-240"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "240-hour visa-free transit"
+            },
+            {
+              "kind": "contains",
+              "value": "10 days"
+            },
+            {
+              "kind": "contains",
+              "value": "25 November 2026"
+            }
+          ]
+        },
+        {
+          "id": "japan-hainan",
+          "given": {
+            "passport-country": "japan",
+            "entry-mode": "hainan"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Hainan visa-free entry"
+            },
+            {
+              "kind": "contains",
+              "value": "30 days"
+            }
+          ]
+        },
+        {
+          "id": "india-direct-honest",
+          "given": {
+            "passport-country": "india",
+            "entry-mode": "direct-30"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "not on the visa-free list"
+            },
+            {
+              "kind": "contains",
+              "value": "25 November 2026"
+            }
+          ]
+        },
+        {
+          "id": "missing-country",
+          "given": {
+            "passport-country": "",
+            "entry-mode": "direct-30"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Choose your passport country"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The check runs entirely in the visitor's browser against a policy dataset held on the page; nothing about the visitor's inputs leaves the device.",
+      "routes": [
+        "/"
+      ]
+    },
+    {
+      "id": "trip-planner",
+      "title": "Trip Planner",
+      "jtbd": "Given the visitor's granted visa-free days, produce a day-by-day China trip draft: a city sequence and daily plan matched to those days, shown on screen and shareable as a link.",
+      "inputs": [
+        {
+          "id": "days",
+          "kind": "number",
+          "label": "Your visa-free days",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Your day-by-day draft",
+        "description": "A city sequence followed by a day-by-day plan fitted to the exact day count, with a shareable link to the same draft."
+      },
+      "acceptance": [
+        {
+          "id": "ten-days",
+          "given": {
+            "days": "10"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Beijing"
+            },
+            {
+              "kind": "contains",
+              "value": "Shanghai"
+            },
+            {
+              "kind": "contains",
+              "value": "Day 10"
+            }
+          ]
+        },
+        {
+          "id": "seventeen-days",
+          "given": {
+            "days": "17"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Xi'an"
+            },
+            {
+              "kind": "contains",
+              "value": "Day 17"
+            }
+          ]
+        },
+        {
+          "id": "thirty-days",
+          "given": {
+            "days": "30"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Chengdu"
+            },
+            {
+              "kind": "contains",
+              "value": "Day 30"
+            }
+          ]
+        },
+        {
+          "id": "out-of-range",
+          "given": {
+            "days": "5"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "between 10 and 30 days"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The draft is built on the device from the day count; the share link encodes only the days and plan, nothing about the visitor.",
+      "routes": [
+        "/trip-planner/"
+      ]
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Given the visitor's selected passport country and entry mode, return their China visa-free eligibility: the applicable exemption, the maximum stay in days, and the last-checked date of the policy record that produced the answer.",
+      "Given the visitor's granted visa-free days, produce a day-by-day China trip draft: a city sequence and daily plan matched to those days, shown on screen and shareable as a link."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The draft is built on the device from the day count; the share link encodes only the days and plan, nothing about the visitor."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Given the visitor's selected passport country and entry mode, return their China visa-free eligibility: the applicable exemption, the maximum stay in days, and the last-checked date of the policy record that produced the answer.","Given the visitor's granted visa-free days, produce a day-by-day China trip draft: a city sequence and daily plan matched to those days, shown on screen and shareable as a link."],"requiresAuth":false,"requiresBilling":false},
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
   "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "05926bc1242304c451ae62e9e76f5af44c1887d1e48a287e2804963939e48f83",
   "assetPlan": [
-  {
-    "path": "/images/hero-gate.png",
-    "subject": "A wide quiet view of a monumental Chinese gate (a Forbidden City gate or Tiananmen-scale gate) under an overcast morning sky, few people",
-    "purpose": "",
-    "alt": "A large Chinese imperial gate under a soft overcast morning sky",
-    "source": "https://images.pexels.com/photos/16141675/pexels-photo-16141675.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/exit-to-buddhist-temple-courtyard-16141675/",
-    "license": "pexels-license",
-    "attribution": "zhang kaiyv via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set full-width below the tool screen as a quiet tonal band under a thin ink caption line; desaturated slightly toward the porcelain palette so it reads as the p",
-    "shape": "wide landscape band, edge to edge"
-  },
-  {
-    "path": "/images/passport-desk.png",
-    "subject": "An open passport on a wooden desk beside a boarding pass, daylight",
-    "purpose": "",
-    "alt": "An open passport and a boarding pass on a wooden desk in daylight",
-    "source": "https://images.pexels.com/photos/33497885/pexels-photo-33497885.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/polish-passports-and-travel-documents-on-a-table-33497885/",
-    "license": "pexels-license",
-    "attribution": "Jakub Zerdzicki via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "policy-summary",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "A small quiet figure beside the policy table's heading, cut square, captioned by the table's own check date"
-  },
-  {
-    "path": "/images/shanghai-skyline.png",
-    "subject": "Shanghai's Pudong skyline at dusk from across the river, calm water",
-    "purpose": "",
-    "alt": "Shanghai's Pudong skyline across the river at dusk",
-    "source": "https://images.pexels.com/photos/38777151/pexels-photo-38777151.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/shanghai-skyline-and-huangpu-river-at-dusk-38777151/",
-    "license": "pexels-license",
-    "attribution": "Anderson Wei via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "why-this-site",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set small beside the why-this-site prose, square-cut, quiet — a destination glimpse, not a hero"
-  },
-  {
-    "path": "/images/checkpoint-queue.png",
-    "subject": "A traveller at an airport passport-control counter handing over a passport, seen from behind",
-    "purpose": "",
-    "alt": "A traveller handing a passport to an officer at a passport-control counter",
-    "source": "https://images.pexels.com/photos/19671961/pexels-photo-19671961.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/hand-holding-german-passpo-19671961/",
-    "license": "pexels-license",
-    "attribution": "Omar Ramadan via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "how-it-works",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "A small quiet figure beside the steps column, square-cut"
-  },
-  {
-    "path": "/images/planner-rail.png",
-    "subject": "A Chinese high-speed train at a platform, travellers boarding with luggage",
-    "purpose": "",
-    "alt": "A high-speed train at a platform with travellers boarding",
-    "source": "https://images.pexels.com/photos/38685467/pexels-photo-38685467.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/modern-high-speed-train-at-city-station-38685467/",
-    "license": "pexels-license",
-    "attribution": "Richard L via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/trip-planner/",
-    "sectionId": "money-basics",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Small quiet figure beside the money-basics cards, square-cut, matching the site's photo treatment"
-  },
-  {
-    "path": "/images/contact-journal.png",
-    "subject": "A hand writing notes in a small travel notebook on a table, daylight",
-    "purpose": "",
-    "alt": "A hand writing notes in a travel notebook on a table",
-    "source": "https://images.pexels.com/photos/8716097/pexels-photo-8716097.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/calligraphy-on-a-white-paper-in-a-notebook-8716097/",
-    "license": "pexels-license",
-    "attribution": "Katya Wolf via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/contact/",
-    "sectionId": "what-to-write",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Small quiet figure beside the what-to-write items, square-cut"
-  },
-  {
-    "path": "/images/entities/unilateral-30d.svg",
-    "subject": "30-day unilateral visa-free entry",
-    "purpose": "",
-    "alt": "30-day unilateral visa-free entry",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "unilateral-30d",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/transit-10d.svg",
-    "subject": "10-day transit visa free",
-    "purpose": "",
-    "alt": "10-day transit visa free",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "transit-10d",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/mutual-agreements.svg",
-    "subject": "Mutual visa-exemption agreements",
-    "purpose": "",
-    "alt": "Mutual visa-exemption agreements",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "mutual-agreements",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/hero-gate.png",
+      "subject": "A wide quiet view of a monumental Chinese gate (a Forbidden City gate or Tiananmen-scale gate) under an overcast morning sky, few people",
+      "purpose": "",
+      "alt": "A large Chinese imperial gate under a soft overcast morning sky",
+      "source": "https://images.pexels.com/photos/16141675/pexels-photo-16141675.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/exit-to-buddhist-temple-courtyard-16141675/",
+      "license": "pexels-license",
+      "attribution": "zhang kaiyv via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set full-width below the tool screen as a quiet tonal band under a thin ink caption line; desaturated slightly toward the porcelain palette so it reads as the p",
+      "shape": "wide landscape band, edge to edge"
+    },
+    {
+      "path": "/images/passport-desk.png",
+      "subject": "An open passport on a wooden desk beside a boarding pass, daylight",
+      "purpose": "",
+      "alt": "An open passport and a boarding pass on a wooden desk in daylight",
+      "source": "https://images.pexels.com/photos/33497885/pexels-photo-33497885.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/polish-passports-and-travel-documents-on-a-table-33497885/",
+      "license": "pexels-license",
+      "attribution": "Jakub Zerdzicki via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "policy-summary",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "A small quiet figure beside the policy table's heading, cut square, captioned by the table's own check date"
+    },
+    {
+      "path": "/images/shanghai-skyline.png",
+      "subject": "Shanghai's Pudong skyline at dusk from across the river, calm water",
+      "purpose": "",
+      "alt": "Shanghai's Pudong skyline across the river at dusk",
+      "source": "https://images.pexels.com/photos/38777151/pexels-photo-38777151.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/shanghai-skyline-and-huangpu-river-at-dusk-38777151/",
+      "license": "pexels-license",
+      "attribution": "Anderson Wei via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "why-this-site",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set small beside the why-this-site prose, square-cut, quiet — a destination glimpse, not a hero"
+    },
+    {
+      "path": "/images/checkpoint-queue.png",
+      "subject": "A traveller at an airport passport-control counter handing over a passport, seen from behind",
+      "purpose": "",
+      "alt": "A traveller handing a passport to an officer at a passport-control counter",
+      "source": "https://images.pexels.com/photos/19671961/pexels-photo-19671961.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/hand-holding-german-passpo-19671961/",
+      "license": "pexels-license",
+      "attribution": "Omar Ramadan via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "A small quiet figure beside the steps column, square-cut"
+    },
+    {
+      "path": "/images/planner-rail.png",
+      "subject": "A Chinese high-speed train at a platform, travellers boarding with luggage",
+      "purpose": "",
+      "alt": "A high-speed train at a platform with travellers boarding",
+      "source": "https://images.pexels.com/photos/38685467/pexels-photo-38685467.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/modern-high-speed-train-at-city-station-38685467/",
+      "license": "pexels-license",
+      "attribution": "Richard L via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/trip-planner/",
+      "sectionId": "money-basics",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Small quiet figure beside the money-basics cards, square-cut, matching the site's photo treatment"
+    },
+    {
+      "path": "/images/contact-journal.png",
+      "subject": "A hand writing notes in a small travel notebook on a table, daylight",
+      "purpose": "",
+      "alt": "A hand writing notes in a travel notebook on a table",
+      "source": "https://images.pexels.com/photos/8716097/pexels-photo-8716097.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/calligraphy-on-a-white-paper-in-a-notebook-8716097/",
+      "license": "pexels-license",
+      "attribution": "Katya Wolf via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/contact/",
+      "sectionId": "what-to-write",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Small quiet figure beside the what-to-write items, square-cut"
+    },
+    {
+      "path": "/images/entities/unilateral-30d.svg",
+      "subject": "30-day unilateral visa-free entry",
+      "purpose": "",
+      "alt": "30-day unilateral visa-free entry",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "unilateral-30d",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/transit-10d.svg",
+      "subject": "10-day transit visa free",
+      "purpose": "",
+      "alt": "10-day transit visa free",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "transit-10d",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/mutual-agreements.svg",
+      "subject": "Mutual visa-exemption agreements",
+      "purpose": "",
+      "alt": "Mutual visa-exemption agreements",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "mutual-agreements",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{\n  --background:#ECF1F2; --surface:#FFFFFF; --text:#16232B;\n  --ink-soft:#3D4E58; --accent:#A82A26; --accent-deep:#8E1F1C;\n  --jade:#17685A; --line:#C6D2D6;\n  --font-display:'Schibsted Grotesk',system-ui,sans-serif;\n  --font-text:'Hanken Grotesk',system-ui,sans-serif;\n  --radius:10px; --radius-inner:6px;\n  --space-1:8px; --space-2:16px; --space-3:24px; --space-4:40px; --space-5:64px;\n}\nhtml{background:var(--background);color:var(--text);font-family:var(--font-text);font-size:17px;line-height:1.55}\nh1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-0.02em;text-wrap:balance}\n.container{max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}\n.prose-col{max-width:72ch;margin-inline:auto}\na{color:var(--accent-deep);text-decoration:underline;text-underline-offset:2px}\n \n.btn-primary{background:var(--accent);color:#fff;border:none;border-radius:var(--radius-inner);min-height:44px;padding:12px 20px;font-weight:600}\n.btn-primary:hover{background:var(--accent-deep)}\n.btn-primary:active{background:#7A1917}\n.btn-primary:focus-visible{outline:3px solid var(--jade);outline-offset:2px}\n.btn-primary[aria-disabled=true]{background:var(--accent);opacity:.45;cursor:not-allowed}\n.btn-primary:disabled{opacity:.45;cursor:not-allowed}\n \n.btn-secondary{background:var(--surface);color:var(--text);border:2px solid var(--text);border-radius:var(--radius-inner);min-height:44px;padding:12px 20px;font-weight:600}\n.btn-secondary:hover{border-color:var(--ink-soft);color:var(--ink-soft)}\n.btn-secondary:active{background:#DDE6E8}\n.btn-secondary:focus-visible{outline:3px solid var(--jade);outline-offset:2px}\n.btn-secondary:disabled{opacity:.45;cursor:not-allowed}\n \nselect,input,textarea{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius-inner);min-height:44px;padding:10px 12px;font:inherit;color:var(--text)}\nselect:hover,input:hover,textarea:hover{border-color:var(--ink-soft)}\nselect:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--jade);outline-offset:1px;border-color:var(--ink-soft)}\nselect:disabled,input:disabled{opacity:.5;cursor:not-allowed}\n \n.select-wrap{position:relative;display:block}\n.select-wrap::after{content:\"\";position:absolute;right:14px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:rotate(45deg);pointer-events:none}\n \n.upload{border:2px dashed var(--line);border-radius:var(--radius-inner);padding:var(--space-3);background:var(--surface)}\n \ninput[type=range]{appearance:none;height:44px;padding:0;border:none;background:transparent}\ninput[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--jade)}\ninput[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;margin-top:-9px;background:var(--text);border-radius:3px}\ninput[type=range]:focus-visible{outline:3px solid var(--jade);outline-offset:1px}\n \n.card{background:var(--surface);border-radius:var(--radius);padding:var(--space-3)}\n@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "contact-message",
-    "visa-checker",
-    "trip-planner"
+    "executableCapabilityIds": [
+      "contact-message",
+      "visa-checker",
+      "trip-planner"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap"],
   "ogImage": "/images/hero-gate.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tools",
-    "links": [
-      {
-        "label": "Visa Checker",
-        "href": "/"
-      },
-      {
-        "label": "Trip Planner",
-        "href": "/trip-planner/"
-      }
-    ]
-  },
-  {
-    "title": "Trust",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      }
-    ]
-  }
-],
+    {
+      "title": "Tools",
+      "links": [
+        {
+          "label": "Visa Checker",
+          "href": "/"
+        },
+        {
+          "label": "Trip Planner",
+          "href": "/trip-planner/"
+        }
+      ]
+    },
+    {
+      "title": "Trust",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
   "footerNote": "China Visa Free is an independent site run by its owner. It is not affiliated with any government, and its answers are information, not visa advice — confirm your case with a Chinese embassy or consulate before you book."
 }

@@ -23,15 +23,15 @@
       "steps": [
         {
           "title": "Enter your granted days",
-          "body": "Type the visa-free duration your passport check returned, from 10 transit days up to the 30-day waiver maximum."
+          "body": "One number field: the visa-free days your passport check returned, anywhere from 10 transit days to the 30-day waiver maximum. It opens holding 10, so a first press already drafts something you can react to."
         },
         {
           "title": "Get a city sequence and daily plan",
-          "body": "The planner matches your days to a route: fewer days stay in one or two cities, longer days add stops, and each day carries one or two concrete things to do rather than a list of ten."
+          "body": "The planner matches your exact day count to a route: shorter stays hold to one or two cities, longer ones add stops, and each row of the day grid names its city plus one or two concrete things to do — never a list of ten."
         },
         {
           "title": "Share the draft as a link",
-          "body": "The finished draft has its own link, so you can send it to travel companions and keep planning from where you left off."
+          "body": "Copy the share link and the draft travels as a URL ending in your day count. Anyone who opens it lands on the same plan, rebuilt on the spot — nothing to sign up for and nothing to install."
         }
       ]
     },
@@ -75,6 +75,10 @@
       "body": "The planner is a drafting tool, and its limits are worth saying plainly.",
       "items": [
         {
+          "title": "Ten to thirty days",
+          "body": "The planner drafts trips between 10 and 30 days, the span China's visa-free routes actually grant. A number outside that range gets an inline answer saying so, not a padded draft."
+        },
+        {
           "title": "No bookings",
           "body": "It plans; it does not book. Trains, hotels and show tickets are bought on the services that sell them, after the draft is settled."
         },
@@ -96,7 +100,7 @@
     },
     {
       "question": "Can I use the planner without a visa-free passport?",
-      "answer": "Yes. If you hold a Chinese visa, enter the days your visa allows and the planner works the same way. The planner takes a number of days; where those days come from is up to you."
+      "answer": "Yes. If you hold a Chinese visa, enter the days it allows — any whole number from 10 to 30 — and the planner works the same way. It takes a number of days; where those days come from is up to you."
     },
     {
       "question": "What if my days do not match a template?",
@@ -109,6 +113,10 @@
     {
       "question": "Who made this planner?",
       "answer": "China Visa Free is an independent site run by its owner. The planner exists because the visa-free check already knows your days, so drafting the trip should cost one click more, not a tour quote. If a draft looks wrong, tell us on the contact page."
+    },
+    {
+      "question": "What does the share link carry?",
+      "answer": "Only the day count. A link like /trip-planner/?days=17 holds no personal data — opening it rebuilds the same draft from that number. The full link is shown under the draft, so you can also copy it out by hand."
     }
   ],
   "schema": {

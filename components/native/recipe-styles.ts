@@ -168,7 +168,7 @@ select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .hero {
   display: grid; gap: var(--space-4);
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-areas: "head tool" "lede tool";
+  grid-template-areas: "head tool" "lede tool" "rest rest";
   align-items: start; align-content: start;
   padding-block: 52px 0;
 }
@@ -178,6 +178,8 @@ select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .hero-lede .lede { font-size: var(--type-lead); line-height: 1.55; color: var(--ink-soft); max-width: 60ch; margin: 0 0 var(--space-2); }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 8px var(--space-3); align-items: center; }
 .hero-ctas a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 600; }
+.hero-rest { grid-area: rest; max-width: 72ch; color: var(--ink-soft); }
+.hero-rest p { margin: 0; }
 
 /* Tool card — the counter window. One bounded white surface; the answer
    lands inside it. */
@@ -284,6 +286,9 @@ select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .table-fig caption { text-align: left; padding: var(--space-3) var(--space-3) 0; font-weight: 600; font-family: var(--font-display); }
 .table-fig th, .table-fig td { padding: 12px var(--space-3); text-align: left; vertical-align: top; }
 .table-fig thead th { font-size: var(--type-small); color: var(--text-muted); border-bottom: 2px solid var(--line); }
+@media (min-width: 1021px) {
+  .table-fig thead th { white-space: nowrap; }
+}
 .table-fig tbody td { border-bottom: 1px solid var(--line); }
 .table-fig tbody tr:last-child td { border-bottom: none; }
 .table-checked { padding: 0 var(--space-3) var(--space-3); margin: 0; }
@@ -337,7 +342,7 @@ select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 
 /* Responsive */
 @media (max-width: 1020px) {
-  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "tool" "lede"; padding-block: 40px 0; gap: var(--space-3); }
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "tool" "lede" "rest"; padding-block: 40px 0; gap: var(--space-3); }
   .split { grid-template-columns: minmax(0, 1fr); }
   .duo { grid-template-columns: minmax(0, 1fr); }
   .media-fig--tall img { aspect-ratio: 3 / 2; }
