@@ -6,7 +6,7 @@
 // the plainly-titled limits.
 import type { PageImage } from "@/lib/content";
 import { ContentSections, FaqList, renderInline } from "./ContentSections";
-import { SiteFooter, SiteHeader, chromeFontClass } from "../site/SiteChrome";
+import { SiteFooter, SiteHeader, UpdatedLine, chromeFontClass } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import { TripPlannerTool } from "./TripPlannerTool";
@@ -29,7 +29,7 @@ export function TripPlannerPage({ route, content, config }: NativeRouteProps) {
         <a className="skip-link" href="#main">
           {t.skipToContent}
         </a>
-        <SiteHeader config={config} route={route.path} />
+        <SiteHeader config={config} />
         <main id="main">
           <section className="container hero" aria-labelledby="page-title">
             <div className="hero-head">
@@ -50,6 +50,7 @@ export function TripPlannerPage({ route, content, config }: NativeRouteProps) {
           <ContentSections sections={content.sections} media={media} language={config.language} />
           <FaqList faq={content.faq} language={config.language} />
         </main>
+        <UpdatedLine config={config} />
         <SiteFooter config={config} />
       </div>
     </div>

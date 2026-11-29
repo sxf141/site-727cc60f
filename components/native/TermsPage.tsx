@@ -1,6 +1,6 @@
 // Terms of use: a plain legal document, same reading column as privacy,
 // sections in the approved order, tool names in the prose linked.
-import { SiteFooter, SiteHeader, chromeFontClass } from "../site/SiteChrome";
+import { SiteFooter, SiteHeader, UpdatedLine, chromeFontClass } from "../site/SiteChrome";
 import { ContentSections, renderInline } from "./ContentSections";
 import type { NativeRouteProps } from "./registry";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -13,7 +13,7 @@ export function TermsPage({ route, content, config }: NativeRouteProps) {
         <a className="skip-link" href="#main">
           {strings.skipToContent}
         </a>
-        <SiteHeader config={config} route={route.path} />
+        <SiteHeader config={config} />
         <main id="main">
           <div className="container doc">
             <h1 id="page-title">{content.h1}</h1>
@@ -30,6 +30,7 @@ export function TermsPage({ route, content, config }: NativeRouteProps) {
             ) : null}
           </div>
         </main>
+        <UpdatedLine config={config} />
         <SiteFooter config={config} />
       </div>
     </div>

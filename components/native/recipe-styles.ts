@@ -101,7 +101,7 @@ img { max-width: 100%; }
 .btn-primary:hover { background: var(--accent-deep); }
 .btn-primary:active { background: var(--accent-press); }
 .btn-primary:focus-visible { outline: 3px solid var(--jade); outline-offset: 2px; }
-.btn-primary[aria-disabled="true"], .btn-primary:disabled {
+.btn-primary[data-ready="false"], .btn-primary:disabled {
   background: var(--accent-soft); color: var(--accent); cursor: not-allowed;
 }
 .btn-secondary { background: var(--surface); color: var(--text); border: 2px solid var(--text); padding: 10px 18px; }
@@ -294,7 +294,7 @@ select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .roundel--ink::after { background: var(--ink-soft); }
 
 /* FAQ */
-.reading-col { max-width: 72ch; margin-inline: auto; }
+.reading-col { max-width: 72ch; }
 .contact-fine { margin: 10px 0 0; }
 .faq-list { display: grid; gap: var(--space-2); max-width: 72ch; }
 .faq-list h3 { margin-bottom: 2px; }
@@ -366,4 +366,15 @@ select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Duo pairing (home): one container edge for both columns; the paired
+   sections give up their own container padding. */
+.duo { margin-top: var(--space-section); }
+.duo .page-section { margin-top: 0; padding-block: 0; }
+.duo .page-section .container { max-width: none; padding-inline: 0; }
+.duo .band { background: none; }
+
+/* The page's freshness line (UpdatedLine) and the not-ready press. */
+.doc-updated { font-size: var(--type-small); color: var(--ink-soft); }
+.btn-primary[data-ready="false"] { cursor: pointer; }
 `;

@@ -1,7 +1,7 @@
 // The contact page. One split first screen: headline and the promise of a
 // reply on the left, the working form card on the right. Sections below are
 // the boundary cards (what to write, what we cannot help with).
-import { SiteFooter, SiteHeader, chromeFontClass } from "../site/SiteChrome";
+import { SiteFooter, SiteHeader, UpdatedLine, chromeFontClass } from "../site/SiteChrome";
 import { ContactForm } from "./ContactForm";
 import { ContentSections, renderInline } from "./ContentSections";
 import type { NativeRouteProps } from "./registry";
@@ -15,7 +15,7 @@ export function ContactPage({ route, content, config }: NativeRouteProps) {
         <a className="skip-link" href="#main">
           {strings.skipToContent}
         </a>
-        <SiteHeader config={config} route={route.path} />
+        <SiteHeader config={config} />
         <main id="main">
           <section className="container hero hero--contact">
             <div className="hero-head">
@@ -39,6 +39,7 @@ export function ContactPage({ route, content, config }: NativeRouteProps) {
           </section>
           <ContentSections sections={content.sections} language={config.language} />
         </main>
+        <UpdatedLine config={config} />
         <SiteFooter config={config} />
       </div>
     </div>

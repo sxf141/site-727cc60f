@@ -119,7 +119,7 @@ export function TripPlannerTool({ spec, strings: t }: { spec: ToolSpec; strings:
           </div>
         </div>
         <div className="capability-actions">
-          <button type="submit" className="btn btn-primary" data-tool-action="draft-trip" aria-disabled={!valid}>
+          <button type="submit" className="btn btn-primary" data-tool-action="draft-trip" data-ready={valid ? "true" : "false"}>
             {valid ? t.plannerDraftButton : t.plannerNotReady}
           </button>
         </div>

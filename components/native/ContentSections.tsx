@@ -258,7 +258,7 @@ export function ContentSections({
     const next = sections[index + 1];
     if (partnerId && next?.id === partnerId) {
       blocks.push(
-        <div className="duo" key={`duo-${sections[index].id}`}>
+        <div className="container duo" key={`duo-${sections[index].id}`}>
           <SectionBlock section={sections[index]} media={media?.[sections[index].id]} mode={mode} language={language} />
           <SectionBlock section={next} media={media?.[next.id]} mode={mode} language={language} />
         </div>,

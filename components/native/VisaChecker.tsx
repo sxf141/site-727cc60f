@@ -155,7 +155,7 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
             type="submit"
             className="btn btn-primary"
             data-tool-action="check-passport"
-            aria-disabled={!ready}
+            data-ready={ready ? "true" : "false"}
           >
             {ready ? t.visaCheckButton : t.visaCountryPlaceholder}
           </button>

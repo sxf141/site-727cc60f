@@ -5,16 +5,40 @@
 // the nav folds into one menu. The footer is the ink page edge: brand, the
 // independence note, the link groups and the dated smallprint, with the
 // seal mark.
+//
+// The header reads the live pathname itself (usePathname), so aria-current
+// is right on every page without the page passing anything; a currentPath
+// prop exists only as an override. The chrome is a client component for
+// that hook alone; everything it renders is content the server knows.
+"use client";
+
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
-import { normalizeRoutePath } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { chromeFontClass } from "./fonts";
 
 export { chromeFontClass };
 
-export function SiteHeader({ config, route }: { config: SiteConfig; route: string }) {
+/** Site-local path normalizer (kept here, not in lib/site-config, so the
+ * client chrome never imports that module). "/" keeps its own form; any
+ * other path gets its trailing slash, matching the served routes. */
+function normalizeRoutePath(path: string): string {
+  const withRoot = path.startsWith("/") ? path : `/${path}`;
+  return withRoot === "/" || withRoot === "" ? "/" : withRoot.endsWith("/") ? withRoot : `${withRoot}/`;
+}
+
+export function SiteHeader({
+  config,
+  currentPath,
+}: {
+  config: SiteConfig;
+  /** Optional override for the current path; when left out the header
+   * reads the real pathname, so aria-current never depends on the page. */
+  currentPath?: string;
+}) {
+  const pathname = usePathname();
+  const current = normalizeRoutePath(currentPath ?? pathname ?? "/");
   const t = uiStringsFor(config.language || "en");
-  const current = normalizeRoutePath(route);
   const isCurrent = (href: string) => normalizeRoutePath(href) === current;
   const links = [...(config.nav ?? []), { label: t.contactNavLink, href: "/contact/" }];
 
@@ -60,6 +84,18 @@ export function SiteHeader({ config, route }: { config: SiteConfig; route: strin
         </details>
       </div>
     </header>
+  );
+}
+
+/** The page's freshness line: "Last updated" with a machine-readable date,
+ * rendered above the footer on the content pages. The home page instead
+ * stamps its policy table with the record's own checked date. */
+export function UpdatedLine({ config }: { config: SiteConfig }) {
+  const t = uiStringsFor(config.language || "en");
+  return (
+    <p className="doc-updated">
+      {t.updatedLabel} <time dateTime={t.updatedIso}>{t.updatedDate}</time>
+    </p>
   );
 }
 

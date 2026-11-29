@@ -130,7 +130,7 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
         </div>
       </div>
       <div className="capability-actions">
-        <button type="submit" className="btn btn-primary" data-tool-action="send-message" aria-disabled={!ready}>
+        <button type="submit" className="btn btn-primary" data-tool-action="send-message" data-ready={ready ? "true" : "false"}>
           {ready ? strings.contactSendButton : strings.contactNotReady}
         </button>
       </div>

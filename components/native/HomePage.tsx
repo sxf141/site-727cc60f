@@ -31,7 +31,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
         <a className="skip-link" href="#main">
           {t.skipToContent}
         </a>
-        <SiteHeader config={config} route={route.path} />
+        <SiteHeader config={config} />
         <main id="main">
           <section className="container hero" aria-labelledby="page-title">
             <div className="hero-head">
