@@ -288,6 +288,13 @@ export default {
     // without a declared type is served as plain text, so the block message
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
+    // Mark Worker-served pages: lib/events.ts probes this header once per
+    // load and only then sends analytics beacons, so a page served without
+    // the Worker (the build check's static server, a mirror) puts nothing
+    // on the wire and never calls an /api route the check cannot answer.
+    if ((headers.get("Content-Type") ?? "").includes("text/html")) {
+      headers.set("X-Shipsite-Sink", "events");
+    }
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
     headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");

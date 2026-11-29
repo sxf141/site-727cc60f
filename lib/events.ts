@@ -9,6 +9,21 @@
 
 type EventProps = Record<string, string | number | boolean>;
 
+// The network sink exists only where the site's Worker serves the page: it
+// marks its HTML responses (X-Shipsite-Sink: events). A page served without
+// the Worker — the build check's static server, a mirror — has no /api
+// routes, so nothing goes on the wire there. The mark is probed once per
+// page load with a same-origin HEAD of the page itself, which no /api route.
+let sinkProbe: Promise<boolean> | null = null;
+
+function sinkAvailable(): Promise<boolean> {
+  if (typeof window === "undefined") return Promise.resolve(false);
+  sinkProbe ??= fetch(window.location.href, { method: "HEAD", cache: "no-store" })
+    .then((res) => res.headers.get("x-shipsite-sink") === "events")
+    .catch(() => false);
+  return sinkProbe;
+}
+
 function vendorPush(name: string, props: EventProps | undefined) {
   const w = window as unknown as {
     gtag?: (...args: unknown[]) => void;
@@ -45,11 +60,14 @@ export function trackEvent(name: string, props?: EventProps): void {
   vendorPush(safe, props);
   try {
     const body = JSON.stringify({ name: safe, path, props: props ?? {} });
-    if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
-      navigator.sendBeacon("/api/_site/events", new Blob([body], { type: "application/json" }));
-    } else {
-      void fetch("/api/_site/events", { method: "POST", headers: { "content-type": "application/json" }, body, keepalive: true });
-    }
+    void sinkAvailable().then((available) => {
+      if (!available) return;
+      if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
+        navigator.sendBeacon("/api/_site/events", new Blob([body], { type: "application/json" }));
+      } else {
+        void fetch("/api/_site/events", { method: "POST", headers: { "content-type": "application/json" }, body, keepalive: true });
+      }
+    });
   } catch {
     /* the visit continues even if the sink is down */
   }

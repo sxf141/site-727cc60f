@@ -93,7 +93,7 @@ export function SiteHeader({
 export function UpdatedLine({ config }: { config: SiteConfig }) {
   const t = uiStringsFor(config.language || "en");
   return (
-    <p className="doc-updated">
+    <p className="doc-updated container">
       {t.updatedLabel} <time dateTime={t.updatedIso}>{t.updatedDate}</time>
     </p>
   );
