@@ -305,7 +305,7 @@ select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .quick-table-filter { padding: var(--space-2) var(--space-3) 0; max-width: 320px; }
 .quick-table table { width: 100%; border-collapse: collapse; }
 .quick-table th, .quick-table td { padding: 10px var(--space-3); text-align: left; vertical-align: top; font-size: var(--type-small); }
-.quick-table thead th { color: var(--text-muted); border-bottom: 2px solid var(--line); }
+.quick-table thead th { color: var(--text-muted); border-bottom: 2px solid var(--line); white-space: nowrap; }
 .quick-table tbody td { border-bottom: 1px solid var(--line); }
 .quick-table tbody tr:last-child td { border-bottom: none; }
 .quick-table figcaption { padding: 0 var(--space-3) var(--space-3); }

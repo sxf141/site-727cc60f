@@ -75,11 +75,11 @@ const browser = browserKind === "webkit" ? await webkit.launch() : await chromiu
   const country = page.locator('[data-tool-input="passport-country"]');
   const mode = page.locator('[data-tool-input="entry-mode"]');
   const check = page.locator('[data-tool-action="check-passport"]');
-  const output = page.locator("[data-tool-output]");
+  const output = toolRoot.locator("[data-tool-output]");
 
   await check.click();
   await page.waitForTimeout(650);
-  expectText(await output.textContent(), ["30-day unilateral visa-free entry", "30 days", "25 November 2026"], "us direct-30 answer");
+  expectText(await output.textContent(), ["No visa-free route for this passport", "not on the visa-free list", "240-hour rule", "Hainan", "25 November 2026"], "us direct-30 answer is honest");
   record("us stamp state", (await toolRoot.getAttribute("data-state")) === "success", "data-state=success");
 
   await country.selectOption("germany");
@@ -109,7 +109,7 @@ const browser = browserKind === "webkit" ? await webkit.launch() : await chromiu
   const toolRoot = page.locator('[data-capability="trip-planner"]');
   const days = page.locator('[data-tool-input="days"]');
   const draft = page.locator('[data-tool-action="draft-trip"]');
-  const output = page.locator("[data-tool-output]");
+  const output = toolRoot.locator("[data-tool-output]");
 
   record("planner opens filled", (await days.inputValue()) === "10", "days=10");
 
@@ -141,7 +141,7 @@ const browser = browserKind === "webkit" ? await webkit.launch() : await chromiu
   const sharePage = await (await newPage(browser, { viewport: { width: 1440, height: 900 } })).page;
   await sharePage.goto(`${base}/trip-planner/?days=17`, { waitUntil: "networkidle" });
   await sharePage.waitForTimeout(900);
-  expectText(await sharePage.locator("[data-tool-output]").textContent(), ["Xi'an", "Day 17"], "share link restores 17-day plan");
+  expectText(await sharePage.locator('[data-capability="trip-planner"] [data-tool-output]').textContent(), ["Xi'an", "Day 17"], "share link restores 17-day plan");
   results.share.ok = true;
   await settleAndClose(context);
   await settleAndClose(sharePage.context());
@@ -191,7 +191,7 @@ const browser = browserKind === "webkit" ? await webkit.launch() : await chromiu
   await page.locator('[data-tool-input="entry-mode"]').selectOption("transit-240");
   await page.locator('[data-tool-action="check-passport"]').click();
   await page.waitForTimeout(650);
-  expectText(await page.locator("[data-tool-output]").textContent(), ["240-hour visa-free transit", "10 days"], "phone checker answer");
+  expectText(await page.locator('[data-capability="visa-checker"] [data-tool-output]').textContent(), ["240-hour visa-free transit", "10 days"], "phone checker answer");
   await settleAndClose(context);
 }
 

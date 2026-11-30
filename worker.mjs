@@ -126,7 +126,7 @@ export function cacheControlFor(pathname, status) {
 // the per-address limit; everywhere else it is per connecting address.
 // ---------------------------------------------------------------------------
 
-const CONTACT_LIMIT = 5;
+const CONTACT_LIMIT = 20;
 const CONTACT_WINDOW_MS = 10 * 60 * 1000;
 const EVENTS_LIMIT = 120;
 const EVENTS_WINDOW_MS = 60 * 1000;

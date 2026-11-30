@@ -127,7 +127,7 @@ select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .header-row { display: flex; align-items: center; gap: var(--space-3); min-height: 64px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
 .brand:hover { color: var(--accent-deep); }
-.brand-mark { width: 30px; height: 30px; display: block; background: url("/brand/logo.svg") no-repeat center / contain; }
+.brand img { width: 30px; height: 30px; display: block; }
 .site-nav { display: flex; align-items: center; }
 .site-nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; }
 .site-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 2px; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -192,6 +192,7 @@ select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .answer dd { margin: 0; font-weight: 600; }
 .answer-note { margin: 0 0 8px; font-size: var(--type-small); color: var(--ink-soft); }
 .answer--no .answer-note { color: var(--bad); }
+.answer-routes { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 8px; padding: 0; font-size: var(--type-small); color: var(--ink-soft); }
 .stamp { flex: none; transform: rotate(-4deg); transform-origin: center; }
 @media (prefers-reduced-motion: no-preference) {
   .stamp-in { animation: stamp-in 240ms cubic-bezier(0.2, 0.8, 0.3, 1) both; }
@@ -244,19 +245,6 @@ select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .duo .page-section, .duo .band { margin-top: 0; padding-block: 0; }
 .duo .band { background: none; }
 .duo .counter-steps li { grid-template-columns: auto minmax(0, 1fr); }
-
-/* Home: the trip planner surface sits under the hero at the checker's
-   width; the per-passport quick table sits under the dated policy table. */
-.planner-home { margin-top: var(--space-section); }
-.planner-home .tool-card { max-width: 640px; }
-.quick-filter { margin-top: var(--space-3); }
-.quick-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
-.quick-filter-label { font-weight: 600; font-size: var(--type-small); }
-.quick-table-caption { padding-top: 10px; font-size: var(--type-small); color: var(--text-muted); }
-.tool-card select[aria-invalid="true"] { border-color: var(--bad); }
-.tool-fields .field-invalid { border-color: var(--bad); }
-.alt-routes { margin: 0 0 var(--space-2); padding-left: 18px; font-size: var(--type-small); color: var(--ink-soft); }
-.alt-routes li { margin-top: 4px; }
 .duo .counter-steps li p { grid-column: 2; }
 .duo .table-fig th, .duo .table-fig td { padding: 10px 12px; font-size: var(--type-small); }
 .duo .table-fig figcaption { padding: 10px 12px; }
@@ -297,6 +285,24 @@ select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .roundel::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: var(--accent); }
 .roundel--ink { border-color: var(--ink-soft); }
 .roundel--ink::after { background: var(--ink-soft); }
+
+/* Policy quick reference (home): the filter select and a compact dated
+   table that collapses to label/value rows on a phone, same as table-fig. */
+.quick-table { margin: var(--space-3) 0 0; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+.quick-table-filter { padding: var(--space-2) var(--space-3) 0; max-width: 320px; }
+.quick-table table { width: 100%; border-collapse: collapse; }
+.quick-table th, .quick-table td { padding: 10px var(--space-3); text-align: left; vertical-align: top; font-size: var(--type-small); }
+.quick-table thead th { color: var(--text-muted); border-bottom: 2px solid var(--line); white-space: nowrap; }
+.quick-table tbody td { border-bottom: 1px solid var(--line); }
+.quick-table tbody tr:last-child td { border-bottom: none; }
+.quick-table figcaption { padding: 0 var(--space-3) var(--space-3); }
+@media (max-width: 680px) {
+  .quick-table thead { display: none; }
+  .quick-table tbody tr { display: block; padding: 8px 0; }
+  .quick-table tbody tr + tr { border-top: 1px solid var(--line); }
+  .quick-table tbody td { display: flex; justify-content: space-between; gap: 16px; border-bottom: none; padding: 4px var(--space-3); }
+  .quick-table tbody td::before { content: attr(data-label); color: var(--text-muted); font-weight: 600; }
+}
 
 /* FAQ */
 .reading-col { max-width: 72ch; }

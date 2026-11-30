@@ -17,7 +17,7 @@ import { Stamp } from "./Stamp";
 
 type Covered = { kind: "covered"; exemption: string; days: string; note: "transit" | "hainan" | null };
 type NoRoute = { kind: "no-route"; countryLabel: string; alternatives: OpenRoute[] };
-type Missing = { kind: "missing" };
+type Missing = { kind: "missing"; field: "country" | "mode" };
 type Outcome = Covered | NoRoute | Missing | null;
 
 export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiStrings }) {
@@ -51,7 +51,7 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
     if (state === "working") return;
     const result = truthfulEntry(country, mode);
     if (result.kind === "error") {
-      setOutcome({ kind: "missing" });
+      setOutcome({ kind: "missing", field: mode === "" ? "mode" : "country" });
       setState("error");
       trackEvent("visa_check_error");
       return;
@@ -147,6 +147,7 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
                 value={mode}
                 onChange={(event) => setMode(event.target.value)}
               >
+            <option value="">{t.visaModePlaceholder}</option>
                 {(modeInput?.options ?? [{ value: "direct-30", label: optionLabel("entry-mode", "direct-30") }]).map((option) => (
                   <option key={option.value} value={option.value}>
                     {option.label}
@@ -242,7 +243,7 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
           <div className="answer answer--no">
             <div className="answer-body">
               <p className="answer-note" role="alert">
-                {t.visaErrorMissingCountry}
+                {outcome?.kind === "missing" && outcome.field === "mode" ? t.visaErrorMissingMode : t.visaErrorMissingCountry}
               </p>
             </div>
           </div>

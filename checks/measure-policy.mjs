@@ -4,7 +4,7 @@
 import { checkVisa, CHECKED_AT_DISPLAY, CHECKED_AT_ISO } from "../lib/policy-engine.mjs";
 
 const cases = [
-  { id: "united-states", mode: "direct-30", exemption: "30-day unilateral visa-free entry", days: "30 days" },
+  { id: "united-states", mode: "direct-30", honest: "not on the visa-free list" },
   { id: "germany", mode: "transit-240", exemption: "240-hour visa-free transit", days: "10 days" },
   { id: "japan", mode: "hainan", exemption: "Hainan visa-free entry", days: "30 days" },
   { id: "singapore", mode: "direct-30", exemption: "Mutual visa-exemption agreement", days: "30 days per visit" },
@@ -15,6 +15,7 @@ const cases = [
   { id: "thailand", mode: "hainan", exemption: "Mutual visa-exemption agreement", days: "30 days per visit" },
   { id: "india", mode: "direct-30", honest: "not on the visa-free list" },
   { id: "indonesia", mode: "direct-30", honest: "not on the visa-free list" },
+  { id: "united-kingdom", mode: "direct-30", honest: "not on the visa-free list" },
   { id: "", mode: "direct-30", error: "missing-country" },
   { id: "germany", mode: "", error: "missing-mode" },
 ];

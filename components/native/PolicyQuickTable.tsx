@@ -85,7 +85,12 @@ export function PolicyQuickTable({
         </tbody>
       </table>
       <figcaption className="fine">
-        {t.visaCheckedLabel}: <time dateTime={CHECKED_AT_ISO}>{CHECKED_AT_DISPLAY}</time>.
+        {t.visaCheckedLabel}: <time dateTime={CHECKED_AT_ISO}>{CHECKED_AT_DISPLAY}</time> —{" "}
+        <a href="https://www.chinahighlights.com/travelguide/visa-application/china-visa-exemption.htm">
+          {t.visaQuickSourceGuide}
+        </a>
+        {" · "}
+        <a href="https://en.nia.gov.cn/">{t.visaQuickSourceNia}</a>.
       </figcaption>
     </figure>
   );

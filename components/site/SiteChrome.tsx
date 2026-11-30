@@ -58,7 +58,7 @@ export function SiteHeader({
     <header className="site-header">
       <div className="container header-row">
         <a className="brand" href="/">
-          <img src={config.brandLogo || "/brand/logo.svg"} alt="" width={30} height={30} />
+          <img src={config.brandLogo || "/brand/logo.svg"} alt={config.brandName} width={30} height={30} />
           <span>{config.brandName}</span>
         </a>
         <nav className="site-nav" aria-label={t.navLabel}>
@@ -106,7 +106,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
       <div className="container footer-grid">
         <div className="footer-brand">
           <a className="brand brand--footer" href="/">
-            <img src={config.brandLogo || "/brand/logo.svg"} alt="" width={30} height={30} />
+            <img src={config.brandLogo || "/brand/logo.svg"} alt={config.brandName} width={30} height={30} />
             <span>{config.brandName}</span>
             <span className="footer-seal" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 22 22">

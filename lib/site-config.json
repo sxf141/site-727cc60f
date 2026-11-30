@@ -829,11 +829,11 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "30-day unilateral visa-free entry"
+              "value": "not on the visa-free list"
             },
             {
               "kind": "contains",
-              "value": "30 days"
+              "value": "Hainan"
             },
             {
               "kind": "contains",
@@ -1020,7 +1020,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false

@@ -95,6 +95,7 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
           <input
             id="cvf-name"
             name="name"
+            data-tool-input="name"
             type="text"
             autoComplete="name"
             value={name}
@@ -108,6 +109,7 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
           <input
             id="cvf-email"
             name="email"
+            data-tool-input="email"
             type="email"
             autoComplete="email"
             required
@@ -122,6 +124,7 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
           <textarea
             id="cvf-message"
             name="message"
+            data-tool-input="message"
             rows={6}
             required
             value={message}

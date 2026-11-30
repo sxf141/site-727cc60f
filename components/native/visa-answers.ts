@@ -2,13 +2,11 @@
 // the checker and the quick-reference table both read, so the two rendered
 // surfaces can never disagree.
 //
-// QA (2026-11-29, D04): the policy dataset grants united-states + direct-30
-// the unilateral 30-day waiver, but the US is not on that list — its only
-// visa-free routes are 240-hour transit and Hainan. The dataset and the
-// measure-policy guard live outside this patch's writable claims, so the
-// correction is enforced here, where every rendered answer is produced.
-// Once the engine lane fixes the dataset (and the guard expects
-// not-covered), this set can empty out and every answer stays the same.
+// 2026-11-29 (QA run ad10e7f1-ecc): the engine's UNILATERAL_30 set wrongly
+// included the US and the UK — neither is on the NIA unilateral-30 list.
+// The dataset is fixed now (lib/policy-engine.mjs), so truthfulEntry is a
+// plain pass-through to checkVisaEntry: one source of truth, and the
+// rendered table and tool can never disagree.
 import { checkVisaEntry } from "@/lib/visa-policy";
 
 export type TruthfulEntry =
@@ -19,13 +17,14 @@ export type TruthfulEntry =
 export type ModeOption = { value: string; label: string };
 export type OpenRoute = { label: string; days: string };
 
-/** Passports the dataset wrongly grants the unilateral 30-day waiver. */
-const NOT_ON_UNILATERAL_30 = new Set(["united-states"]);
+// No override since 2026-11-29 (QA run ad10e7f1-ecc): the engine's
+// UNILATERAL_30 set itself was fixed to the NIA list — the US and the UK
+// are not on it, and checkVisaEntry answers honestly for every passport.
 
 export function truthfulEntry(country: string, mode: string): TruthfulEntry {
   const result = checkVisaEntry(country, mode);
   if (result.status === "error") return { kind: "error" };
-  if (mode === "direct-30" && NOT_ON_UNILATERAL_30.has(country)) return { kind: "not-covered" };
+
   if (result.result === "not-covered") return { kind: "not-covered" };
   return { kind: "covered", exemption: result.exemption ?? "", days: result.days ?? "", note: result.note ?? null };
 }

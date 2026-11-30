@@ -36,6 +36,8 @@ const primary = {
   updatedIso: "2026-11-29",
   visaMaxStayLabel: "Maximum stay",
   visaCheckedLabel: "Policy record checked",
+  visaQuickSourceGuide: "China visa exemption guide",
+  visaQuickSourceNia: "official NIA site",
   visaConditions: "Ordinary passports, for tourism, business, family visits, exchange or transit. Work, study and news work still need a visa.",
   visaNotice: "Notice runs through 31 December 2026.",
   visaTransitCondition: "Needs a confirmed onward ticket to a third country or region, through one of China's open ports.",
@@ -44,6 +46,8 @@ const primary = {
   visaNotCoveredTitle: "No visa-free route for this passport",
   visaNotCoveredBody: "{country} is not on the visa-free list as of {date}. Most travellers apply for an e-visa in advance, or transit under the 240-hour rule with a confirmed onward ticket.",
   visaErrorMissingCountry: "Choose your passport country to see your China visa-free answer.",
+  visaModePlaceholder: "Choose how you arrive",
+  visaErrorMissingMode: "Choose how you arrive to see your China visa-free answer.",
   visaPlannerHandOff: "Take these days to the trip planner",
 
   // Trip Planner
