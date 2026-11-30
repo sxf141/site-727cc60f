@@ -42,6 +42,7 @@ const primary = {
   visaNotice: "Notice runs through 31 December 2026.",
   visaTransitCondition: "Needs a confirmed onward ticket to a third country or region, through one of China's open ports.",
   visaHainanCondition: "Covers Hainan Island only, entered directly from abroad.",
+  visaUkTemporaryNote: "One-off measure for British citizens through 31 December 2026 — other British national passports still need a visa.",
   visaMutualNote: "Your passport enters under a bilateral agreement — no onward ticket needed.",
   visaNotCoveredTitle: "No visa-free route for this passport",
   visaNotCoveredBody: "{country} is not on the visa-free list as of {date}. Most travellers apply for an e-visa in advance, or transit under the 240-hour rule with a confirmed onward ticket.",

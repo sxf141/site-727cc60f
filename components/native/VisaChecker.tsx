@@ -15,7 +15,7 @@ import { trackEvent } from "@/lib/events";
 import { openRoutes, truthfulEntry, type OpenRoute } from "./visa-answers";
 import { Stamp } from "./Stamp";
 
-type Covered = { kind: "covered"; exemption: string; days: string; note: "transit" | "hainan" | null };
+type Covered = { kind: "covered"; exemption: string; days: string; note: "transit" | "hainan" | "uk-temporary" | null };
 type NoRoute = { kind: "no-route"; countryLabel: string; alternatives: OpenRoute[] };
 type Missing = { kind: "missing"; field: "country" | "mode" };
 type Outcome = Covered | NoRoute | Missing | null;
@@ -88,7 +88,9 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
       ? t.visaTransitCondition
       : covered?.note === "hainan"
         ? t.visaHainanCondition
-        : "";
+        : covered?.note === "uk-temporary"
+          ? t.visaUkTemporaryNote
+          : "";
 
   return (
     <section

@@ -14,8 +14,9 @@ const cases = [
   { id: "australia", mode: "direct-30", exemption: "30-day unilateral visa-free entry", days: "30 days" },
   { id: "thailand", mode: "hainan", exemption: "Mutual visa-exemption agreement", days: "30 days per visit" },
   { id: "india", mode: "direct-30", honest: "not on the visa-free list" },
+  { id: "india", mode: "transit-240", honest: "not on the visa-free list" },
   { id: "indonesia", mode: "direct-30", honest: "not on the visa-free list" },
-  { id: "united-kingdom", mode: "direct-30", honest: "not on the visa-free list" },
+  { id: "united-kingdom", mode: "direct-30", exemption: "30-day unilateral visa-free entry", days: "30 days", note: "uk-temporary" },
   { id: "", mode: "direct-30", error: "missing-country" },
   { id: "germany", mode: "", error: "missing-mode" },
 ];
@@ -37,8 +38,9 @@ for (const testCase of cases) {
     ok = result.status === "success"
       && ["unilateral30", "mutual", "transit", "hainan"].includes(result.result)
       && result.exemption === testCase.exemption
-      && result.days === testCase.days;
-    detail = `exemption=${result.exemption ?? "-"} days=${result.days ?? "-"}`;
+      && result.days === testCase.days
+      && (testCase.note ? result.note === testCase.note : true);
+    detail = `exemption=${result.exemption ?? "-"} days=${result.days ?? "-"} note=${result.note ?? "-"}`;
   }
   console.log(`MEASURE {"name":"policy ${testCase.id || "(empty)"} + ${testCase.mode || "(empty)"}","ok":${ok},"value":"${detail.replace(/"/g, "'")}","unit":"exact","detail":"acceptance + unseen inputs"}`);
   if (!ok) failed += 1;

@@ -10,7 +10,7 @@ export type VisaCheckResult = {
   result?: "unilateral30" | "mutual" | "transit" | "hainan" | "not-covered";
   exemption?: string;
   days?: string;
-  note?: "transit" | "hainan" | null;
+  note?: "transit" | "hainan" | "uk-temporary" | null;
 };
 
 export type PolicyDataset = {

@@ -53,6 +53,9 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ name, email, message }),
+        // The submit path always resolves: even a hung network turns into
+        // the error state after 15 s, never a promise a visitor waits on.
+        signal: AbortSignal.timeout(15000),
       });
       if (response.ok) {
         setSendState("success");
@@ -137,9 +140,11 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
           {ready ? strings.contactSendButton : strings.contactNotReady}
         </button>
       </div>
-      <p data-shipsite-status role="status" aria-live="polite" className="form-status">
-        {statusLine}
-      </p>
+      <div data-tool-output>
+        <p data-shipsite-status role="status" aria-live="polite" className="form-status">
+          {statusLine}
+        </p>
+      </div>
     </form>
       <p className="fine contact-fine">{strings.contactPrivacyLine}</p>
     </>

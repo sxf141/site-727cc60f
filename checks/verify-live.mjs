@@ -94,6 +94,18 @@ const browser = browserKind === "webkit" ? await webkit.launch() : await chromiu
   await page.waitForTimeout(650);
   expectText(await output.textContent(), ["not on the visa-free list", "25 November 2026"], "india honest answer");
 
+  await country.selectOption("united-kingdom");
+  await mode.selectOption("direct-30");
+  await check.click();
+  await page.waitForTimeout(650);
+  expectText(await output.textContent(), ["30-day unilateral visa-free entry", "30 days", "British citizens"], "uk direct-30 covered (temporary regime, British citizens only)");
+
+  await country.selectOption("india");
+  await mode.selectOption("transit-240");
+  await check.click();
+  await page.waitForTimeout(650);
+  expectText(await output.textContent(), ["not on the visa-free list"], "india transit-240 honest (India is on no exemption list)");
+
   await country.selectOption("");
   await check.click();
   await page.waitForTimeout(400);
@@ -142,7 +154,14 @@ const browser = browserKind === "webkit" ? await webkit.launch() : await chromiu
   await sharePage.goto(`${base}/trip-planner/?days=17`, { waitUntil: "networkidle" });
   await sharePage.waitForTimeout(900);
   expectText(await sharePage.locator('[data-capability="trip-planner"] [data-tool-output]').textContent(), ["Xi'an", "Day 17"], "share link restores 17-day plan");
-  results.share.ok = true;
+  const shareHref = await sharePage
+    .locator('[data-capability="trip-planner"] a[href*="days="]')
+    .first()
+    .getAttribute("href")
+    .catch(() => null);
+  const shareOk = Boolean(shareHref && shareHref.includes("/trip-planner/?days=17"));
+  record("share link carries the day count", shareOk, shareHref ?? "no ?days= link under the draft");
+  results.share.ok = shareOk;
   await settleAndClose(context);
   await settleAndClose(sharePage.context());
 }
