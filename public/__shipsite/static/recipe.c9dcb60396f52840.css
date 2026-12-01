@@ -61,7 +61,8 @@ img { max-width: 100%; }
 .cvf-page h3 { font-size: var(--type-heading); line-height: 1.3; }
 .cvf-page a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 2px; }
 .cvf-page a:not(.btn):hover { color: var(--accent-press); }
-.cvf-page a.btn { color: var(--on-accent); text-decoration: none; }
+.cvf-page a.btn-primary { color: var(--on-accent); text-decoration: none; }
+.cvf-page a.btn-secondary { color: var(--text); text-decoration: none; }
 .cvf-page :focus-visible { outline: 3px solid var(--jade); outline-offset: 2px; }
 .cvf-page ::selection { background: var(--accent-soft); }
 
@@ -125,7 +126,11 @@ select, input[type="text"], input[type="email"], input[type="number"], textarea 
 }
 textarea { min-height: 132px; resize: vertical; }
 select:hover, input:hover, textarea:hover { border-color: var(--ink-soft); }
-select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--jade); outline-offset: 1px; }
+select:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--jade); outline-offset: 1px;
+  border-color: var(--jade); border-width: 3px; padding-top: 9px; padding-bottom: 9px; padding-inline: 11px;
+}
+.select-wrap select:focus-visible { padding-right: 39px; }
 .select-wrap { position: relative; display: block; }
 .select-wrap select { appearance: none; padding-right: 40px; }
 .select-wrap::after {
@@ -343,7 +348,7 @@ select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 /* Figures */
 .media-fig { margin: 0; }
 .media-fig img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
-.media-fig--tall img { aspect-ratio: 16 / 11; object-fit: cover; }
+.media-fig--tall img { aspect-ratio: 2 / 1; object-fit: cover; }
 .media-fig figcaption { padding-top: 8px; font-size: var(--type-small); color: var(--text-muted); }
 
 /* Legal doc */
@@ -415,3 +420,10 @@ select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 /* The page's freshness line (UpdatedLine) and the not-ready press. */
 .doc-updated { font-size: var(--type-small); color: var(--ink-soft); }
 .btn-primary[data-ready="false"] { cursor: pointer; }
+
+/* Owner request: the home "Common questions" block reads as one centred
+   column, about 720-800px wide, instead of a left-aligned column with the
+   right half of the row empty. */
+.reading-col-faq { max-width: 48rem; text-align: left; }
+.reading-col-faq h2 { text-align: center; }
+@media (max-width: 720px) { .reading-col-faq { max-width: 100%; } }

@@ -260,10 +260,12 @@ async function handleApiRequest(request, env, url) {
     }
     return storeEvent(request, env);
   }
-  // Sign-in readiness, answered as JSON for any caller: this site sells
-  // nothing and has no account, so sign-in is simply not offered.
+  // Sign-in readiness. The one key is `sign_in_ready`: true only when this
+  // site's own Google sign-in client is configured (the id and secret the
+  // sign-in route would use). No other key is sent.
   if (path === "/api/auth/config" && request.method === "GET") {
-    return apiJsonResponse({ ok: true, enabled: false, provider: null, requiresAuth: false }, 200);
+    const signInReady = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+    return apiJsonResponse({ sign_in_ready: signInReady }, 200);
   }
   if (request.method === "GET" || request.method === "HEAD") return apiServicePage(request.url, preview);
   return apiJsonResponse({ ok: false, error: "method_not_allowed" }, 405);

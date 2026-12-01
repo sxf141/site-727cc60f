@@ -2,7 +2,7 @@
   "title": "10 Day China Itinerary: Plan Around Your Visa-Free Days",
   "description": "A 10 day China itinerary built around your visa-free days. Check your passport, see the day-by-day route, then draft your own plan with the trip planner.",
   "h1": "10 Day China Itinerary: Built Around Your Visa-Free Days",
-  "heroText": "Ten days is enough for a first China trip on either of China's visa-free routes. The route below fits both: five days in Beijing, one high-speed rail leg, five days in Shanghai, flying out on day ten. Both rules were checked against official notices on 25 November 2026, and this is unofficial guidance: border officers decide entry case by case. Check your own passport first, then use this page as the worked example.",
+  "heroText": "Ten days is enough for a first China trip on either of China's visa-free routes. Both rules were checked against official notices on 25 November 2026, and this is unofficial guidance: border officers decide entry case by case. Check your own passport first, then use this page as the worked example.",
   "ctas": [
     {
       "label": "Check my passport",
@@ -22,7 +22,7 @@
       "items": [
         {
           "title": "30-day visa-free entry",
-          "body": "Passports from the waiver countries get up to 30 days per entry, so ten days fits with twenty to spare — no onward ticket to a third country required the way transit demands. If your passport is on the list, this is the simpler route, and the check date on your own result tells you the policy stood as of the day you looked."
+          "body": "Passports from the waiver countries get up to 30 days per entry, so this length fits with twenty days to spare — no onward ticket to a third country required the way transit demands. If your passport is on the list, this is the simpler route, and the check date on your own result tells you the policy stood as of the day you looked."
         },
         {
           "title": "240-hour transit without a visa",
@@ -45,7 +45,7 @@
         },
         {
           "title": "Draft the route",
-          "body": "Take your confirmed number to the trip planner, which turns it into a day-by-day draft — city sequence, daily plan, shareable link. For ten days it drafts Beijing and Shanghai with one rail leg, the same shape as the route on this page."
+          "body": "Take your confirmed number to the trip planner, which turns it into a day-by-day draft — city sequence, daily plan, shareable link. It drafts in the same two-city shape as the route on this page."
         }
       ]
     },
@@ -60,7 +60,7 @@
         },
         {
           "title": "After: the route planned around a dated result",
-          "body": "Same traveler, check first. The tool returns ten days with the notice and check date attached, the planner drafts to that exact number — Beijing, one rail leg, Shanghai, departure on day ten — and nothing needs cutting later. The draft exists before any money moves, and the share link holds the plan while flights get booked around it."
+          "body": "Same traveler, check first. The tool returns ten days with the notice and check date attached, the planner drafts to that exact number, departure on day ten, and nothing needs cutting later. The draft exists before any money moves, and the share link holds the plan while flights get booked around it."
         }
       ]
     },
@@ -71,7 +71,7 @@
       "items": [
         {
           "title": "Days 1–2: Beijing arrival and the imperial core",
-          "body": "Land, settle, and keep day one deliberately light — jet lag is real and the transit clock, if you are on it, started at admission. Day two is the Forbidden City in the morning and the hutongs around it on foot in the afternoon."
+          "body": "Land, settle, and keep day one deliberately light — jet lag is real and the transit clock, if you are on it, started at admission. "
         },
         {
           "title": "Days 3–5: Beijing's wall and breathing room",
@@ -115,7 +115,7 @@
   "faq": [
     {
       "question": "Is 10 days enough for China?",
-      "answer": "Yes, for a two-city first visit — Beijing and Shanghai with one rail leg, as drafted above. It is not enough for the three-city classic with the wall, Xi'an and Shanghai done properly; stretching ten days over three cities is how every day ends up rushed. Match the route to the number your check returns, not the other way round."
+      "answer": "Yes, for a two-city first visit, as drafted above. It is not enough for the three-city classic with the wall, Xi'an and Shanghai done properly; stretching ten days over three cities is how every day ends up rushed. Match the route to the number your check returns, not the other way round."
     },
     {
       "question": "Does a 10-day trip fit inside the transit time limit?",
@@ -123,7 +123,7 @@
     },
     {
       "question": "What happens if my visa-free stay is shorter than 10 days?",
-      "answer": "Then the route above does not fit and should not be forced into it. Run the check to see the number your passport actually gets: if it is fewer than ten, either trim the trip to the days you are granted, or apply for a Chinese visa in advance so the duration comes from the visa instead of the waiver. The planner drafts to whatever your confirmed number is."
+      "answer": "Then the route above does not fit and should not be forced into it. Run the check to see the number your passport actually gets: if it is fewer than ten, apply for a Chinese visa in advance so the duration comes from the visa instead of the waiver. The planner drafts trips of ten days or more, so a shorter granted stay needs a route planned by hand from this page rather than a padded draft."
     }
   ]
 }

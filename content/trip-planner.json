@@ -2,7 +2,7 @@
   "title": "China Trip Planner: Plan Around Your Visa-Free Days",
   "description": "A China trip planner that drafts a day-by-day itinerary from the visa-free days your passport gets. City sequence, daily plan, shareable link. Free, no sign-up.",
   "h1": "China trip planner: use your visa-free days",
-  "heroText": "Turn the visa-free days your passport gets into a working China trip: a city sequence and a day-by-day plan you can edit and share as a link. Free, no account, drafted in your browser.",
+  "heroText": "Turn your visa-free days into a China trip: a city sequence and a day-by-day plan you can edit and share as a link. Free, no account.",
   "ctas": [
     {
       "label": "Draft my itinerary",
@@ -23,7 +23,7 @@
       "steps": [
         {
           "title": "Enter your granted days",
-          "body": "One number: the visa-free days your passport check returned, from 10 transit days up to the waiver maximum. It opens holding 10, so one press already drafts something to react to."
+          "body": "One number: the days your passport check returned. It opens holding 10, so one press drafts something to react to."
         },
         {
           "title": "Get a city sequence and daily plan",
@@ -75,8 +75,8 @@
       "body": "The planner is a drafting tool, and its limits are worth saying plainly.",
       "items": [
         {
-          "title": "Ten to thirty days",
-          "body": "Trips run 10 to 30 days, the span China's visa-free routes grant. Anything outside gets an inline answer, not a padded draft."
+          "title": "A fixed range",
+          "body": "Trips run from 10 days up to the longest stay China's visa-free routes grant. Anything outside gets an inline answer, not a padded draft."
         },
         {
           "title": "No bookings",
@@ -100,7 +100,7 @@
     },
     {
       "question": "Can I use the planner without a visa-free passport?",
-      "answer": "Yes. If you hold a Chinese visa, enter the days it allows — any whole number from 10 to 30 — and the planner works the same way. It takes a number of days; where those days come from is up to you."
+      "answer": "Yes. If you hold a Chinese visa, enter the days it allows and the planner works the same way. It takes a number of days; where those days come from is up to you."
     },
     {
       "question": "What if my days do not match a template?",

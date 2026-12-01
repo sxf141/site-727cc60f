@@ -23,15 +23,15 @@
       "steps": [
         {
           "title": "Pick your passport and entry mode",
-          "body": "Choose the country that issued your passport, then how you arrive: direct entry or transit with an onward ticket. Both open pre-filled, so one press runs the example."
+          "body": "Pick your passport country and how you arrive: direct entry or transit with an onward ticket. Both open pre-filled."
         },
         {
           "title": "Press check and read the stamp",
-          "body": "The check runs in your browser against a dated policy dataset; nothing is uploaded. Covered passports get the exemption, the maximum stay and the entry conditions; the rest get a plain visa-required answer."
+          "body": "The check runs in your browser against a dated policy dataset; nothing is uploaded. You get the exemption, the maximum stay and the entry conditions, or a plain visa-required answer."
         },
         {
           "title": "Plan the days you got",
-          "body": "The answer links to the trip planner with your day count already filled in."
+          "body": "The answer links to the trip planner with your day count filled in."
         }
       ]
     },
@@ -115,7 +115,7 @@
     },
     {
       "question": "How do I count my visa-free days?",
-      "answer": "Count from the day you enter to the day you leave, including both days. The checker returns the maximum stay in days for your passport, and its answer card links into the trip planner with that number already set."
+      "answer": "Count from the day you enter to the day you leave, including both days. The checker returns the maximum stay in days for your passport."
     },
     {
       "question": "Is this an official government source?",
@@ -123,7 +123,7 @@
     },
     {
       "question": "Does the check send my passport details anywhere?",
-      "answer": "No. The check runs entirely in your browser, against the policy dataset the page ships with. Your inputs never leave the device, there is no account, and the only thing the answer carries is the date the record was checked."
+      "answer": "No. Your inputs never leave the device and there is no account; the only thing the answer carries is the date the record was checked."
     }
   ],
   "schema": {

@@ -87,7 +87,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
               </div>
             </section>
           ) : null}
-          <FaqList faq={content.faq} language={config.language} closing={{ line: "Your visa-free days are one check away.", label: "Check my passport", href: "#check" }} />
+          <FaqList faq={content.faq} language={config.language} centred closing={{ line: "Your visa-free days are one check away.", label: "Check my passport", href: "#check" }} />
         </main>
         <SiteFooter config={config} />
       </div>

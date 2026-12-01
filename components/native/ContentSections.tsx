@@ -299,14 +299,14 @@ export function ContentSections({
   return <>{blocks}</>;
 }
 
-export function FaqList({ faq, language = "en", closing }: { faq?: { question: string; answer: string }[]; language?: string; closing?: { line: string; label: string; href: string } }) {
+export function FaqList({ faq, language = "en", closing, centred = false }: { faq?: { question: string; answer: string }[]; language?: string; closing?: { line: string; label: string; href: string }; centred?: boolean }) {
   if (!faq?.length) return null;
   const t = uiStringsFor(language);
   return (
     <>
     <section className="page-section">
       <div className="container">
-        <div className="reading-col">
+        <div className={centred ? "reading-col reading-col-faq" : "reading-col"}>
           <h2>{t.faqHeading}</h2>
           <div className="faq-list">
             {faq.map((item, i) => (

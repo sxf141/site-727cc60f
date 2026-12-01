@@ -224,7 +224,7 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
             data-tool-action="check-passport"
             data-ready={ready ? "true" : "false"}
           >
-            {ready ? t.visaCheckButton : t.visaCountryPlaceholder}
+            {t.visaCheckButton}
           </button>
         </div>
         <p className="fine">{t.visaPrivacyLine}</p>
