@@ -123,7 +123,7 @@
     },
     {
       "question": "Does the check send my passport details anywhere?",
-      "answer": "No. Your inputs never leave the device and there is no account; the only thing the answer carries is the date the record was checked."
+      "answer": "No. Your inputs never leave the device, there is no account, and nothing is stored about you: your passport country and entry mode are read once to build the answer on the spot."
     }
   ],
   "schema": {

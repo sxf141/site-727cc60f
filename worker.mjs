@@ -267,6 +267,20 @@ async function handleApiRequest(request, env, url) {
     const signInReady = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
     return apiJsonResponse({ sign_in_ready: signInReady }, 200);
   }
+  // A sign-in start route with no configured client: a script's fetch gets
+  // the 409 the page checks for, a browser is sent to a page of this site
+  // that says sign-in is not set up (never raw JSON). True for every
+  // provider's start route the Worker exposes.
+  if (/^\/api\/auth\/[^/]+\/start$/.test(path)) {
+    if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+      const wantsHtml = (request.headers.get("Accept") ?? "").includes("text/html")
+        && !(request.headers.get("Sec-Fetch-Mode") === "cors" || request.headers.get("X-Requested-With"));
+      if (wantsHtml) {
+        return Response.redirect(new URL("/privacy/", request.url).toString(), 302);
+      }
+      return apiJsonResponse({ error: "google_auth_not_configured" }, 409);
+    }
+  }
   if (request.method === "GET" || request.method === "HEAD") return apiServicePage(request.url, preview);
   return apiJsonResponse({ ok: false, error: "method_not_allowed" }, 405);
 }

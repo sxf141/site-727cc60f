@@ -55,7 +55,9 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
   // A field emptied outside React (a script, a form reset, autofill) is caught
   // too: while an answer or an error is on screen, a blank live value retires it.
   useEffect(() => {
-    if (state === "idle") return;
+    // An error on screen stays: it is the message for the empty field, not a
+    // stale answer to retire (QA: the watcher wiped it back to idle).
+    if (state === "idle" || state === "error") return;
     const id = window.setInterval(() => {
       const c = (document.getElementById("cvf-country") as HTMLSelectElement | null)?.value;
       const m = (document.getElementById("cvf-mode") as HTMLSelectElement | null)?.value;
@@ -177,6 +179,8 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
                 id="cvf-country"
                 data-tool-input="passport-country"
                 value={country}
+                aria-invalid={state === "error" && outcome?.kind === "missing" && outcome.field === "country" ? true : undefined}
+                aria-describedby={state === "error" ? "cvf-output" : undefined}
                 onChange={(event) => {
                   setCountry(event.target.value);
                   resetAnswer();
@@ -201,6 +205,8 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
                 id="cvf-mode"
                 data-tool-input="entry-mode"
                 value={mode}
+                aria-invalid={state === "error" && outcome?.kind === "missing" && outcome.field === "mode" ? true : undefined}
+                aria-describedby={state === "error" ? "cvf-output" : undefined}
                 onChange={(event) => {
                   setMode(event.target.value);
                   resetAnswer();
@@ -230,7 +236,7 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
         <p className="fine">{t.visaPrivacyLine}</p>
       </form>
 
-      <div data-tool-output>
+      <div data-tool-output id="cvf-output">
         {state === "idle" ? <p className="tool-hint">{t.visaEmptyHint}</p> : null}
         {state === "working" ? (
           <p className="tool-progress" role="status">

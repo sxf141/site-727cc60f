@@ -147,7 +147,8 @@ const browser = browserKind === "webkit" ? await webkit.launch() : await chromiu
   await page.waitForTimeout(400);
   record("empty-days not ready", (await draft.getAttribute("data-ready")) === "false"
     && ((await draft.textContent()) ?? "").includes("Enter your visa-free days")
-    && (await toolRoot.getAttribute("data-state")) === "error", "data-ready=false, not-ready label, error state");
+    && (await toolRoot.getAttribute("data-state")) === "error"
+    && (await output.textContent()).includes("Enter your visa-free days"), "data-ready=false, not-ready label, error state, message naming the missing field");
 
   // share link restores the plan in a fresh page
   const sharePage = await (await newPage(browser, { viewport: { width: 1440, height: 900 } })).page;

@@ -38,7 +38,9 @@ export function TripPlannerTool({
   );
 
   useEffect(() => {
-    if (state === "idle") return;
+    // An error on screen stays: it names the missing field (QA: the watcher
+    // wiped it back to idle while the field was still empty).
+    if (state === "idle" || state === "error") return;
     const id = window.setInterval(() => {
       const live = (document.getElementById("cvf-days") as HTMLInputElement | null)?.value ?? "";
       if (live.trim() === "") {
@@ -165,6 +167,8 @@ export function TripPlannerTool({
               placeholder={t.plannerDaysPlaceholder}
               data-tool-input="days"
               value={days}
+              aria-invalid={state === "error" ? true : undefined}
+              aria-describedby={state === "error" ? "cvf-plan-output" : undefined}
               onChange={(event) => {
                 setDays(event.target.value);
                 resetAnswer();
@@ -180,7 +184,7 @@ export function TripPlannerTool({
         <p className="fine">{t.plannerPrivacyLine}</p>
       </form>
 
-      <div data-tool-output>
+      <div data-tool-output id="cvf-plan-output">
         {state === "idle" ? <p className="tool-hint">{t.plannerEmptyHint}</p> : null}
         {state === "working" ? (
           <p className="tool-progress" role="status">

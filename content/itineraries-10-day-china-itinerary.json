@@ -10,7 +10,7 @@
       "primary": true
     },
     {
-      "label": "Draft my 10 days",
+      "label": "Draft my ten days",
       "href": "/trip-planner/"
     }
   ],
@@ -32,7 +32,7 @@
     },
     {
       "id": "three-steps",
-      "title": "Three steps to a 10-day plan that fits",
+      "title": "Three steps to a plan that fits",
       "body": "The order matters: know your days before you draft the route, not after you have booked around a guess.",
       "items": [
         {
@@ -66,8 +66,8 @@
     },
     {
       "id": "day-by-day",
-      "title": "The 10 days, day by day",
-      "body": "This is the planner's own 10-day shape: two cities, one rail leg, no rushed day trips, and day ten spent leaving rather than sightseeing. If your check returns more or fewer than ten days, the planner adapts the route to your number rather than to this page's.",
+      "title": "The route, day by day",
+      "body": "This is the planner's own ten-day shape: two cities, one rail leg, no rushed day trips, and day ten spent leaving rather than sightseeing. If your check returns more or fewer than ten days, the planner adapts the route to your number rather than to this page's.",
       "items": [
         {
           "title": "Days 1–2: Beijing arrival and the imperial core",
@@ -114,16 +114,28 @@
   ],
   "faq": [
     {
-      "question": "Is 10 days enough for China?",
+      "question": "Is ten days enough for China?",
       "answer": "Yes, for a two-city first visit, as drafted above. It is not enough for the three-city classic with the wall, Xi'an and Shanghai done properly; stretching ten days over three cities is how every day ends up rushed. Match the route to the number your check returns, not the other way round."
     },
     {
-      "question": "Does a 10-day trip fit inside the transit time limit?",
+      "question": "Does this trip fit inside the transit time limit?",
       "answer": "Only just, and only if you count hours rather than calendar days: the limit is ten days exactly, measured from your admission time to your onward departure. An itinerary of ten calendar days can tip over the limit if a late-evening arrival pairs with a late departure, so check your actual flight times against the window before booking — or travel on the entry waiver if your passport has it."
     },
     {
-      "question": "What happens if my visa-free stay is shorter than 10 days?",
+      "question": "What happens if my visa-free stay is shorter than the window?",
       "answer": "Then the route above does not fit and should not be forced into it. Run the check to see the number your passport actually gets: if it is fewer than ten, apply for a Chinese visa in advance so the duration comes from the visa instead of the waiver. The planner drafts trips of ten days or more, so a shorter granted stay needs a route planned by hand from this page rather than a padded draft."
+    },
+    {
+      "question": "How many cities fit in 10 days in China?",
+      "answer": "Two, with one rail leg between them: Beijing first, then Shanghai, as drafted above. Adding Xi'an for the three-city classic makes every day rushed at this length, which is why the planner holds two cities here on purpose. If your check returns a different number of days, the planner adapts the route to your number rather than to this page's."
+    },
+    {
+      "question": "Can I take a 10-day China trip without a visa?",
+      "answer": "Yes, if your passport qualifies for one of two routes: 30-day visa-free entry for waiver-country passports, or 240-hour transit when you enter en route to a third country and leave inside the window. Run the check with your passport and how you arrive: the result says whether you qualify, under which rule, for how many days, and shows the notice it rests on with its check date. Border officers decide entry case by case, so this is unofficial guidance."
+    },
+    {
+      "question": "What is the best 10-day China route?",
+      "answer": "Beijing for five days, one high-speed rail leg south, then Shanghai until you leave on day ten: the Great Wall as a full day trip, the Temple of Heaven and the Summer Palace without hurry, a half-open fifth day, then the Bund, the old town and the former French Concession on foot. This is the planner's own ten-day shape; your own check may return a different number of days, and the planner drafts around that number."
     }
   ]
 }
