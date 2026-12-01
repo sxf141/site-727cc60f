@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ToolSpec } from "@/lib/site-config";
 import type { UiStrings } from "@/lib/ui-strings";
 import { draftTrip, MIN_DAYS, MAX_DAYS, type DraftResult } from "@/lib/trip-planner";
-import { trackEvent, newAttemptId } from "@/lib/events";
+import { trackEvent, newAttemptId, holdToolJob, emitToolJob } from "@/lib/events";
 
 export function TripPlannerTool({
   spec,
@@ -52,6 +52,7 @@ export function TripPlannerTool({
   });
 
   function resetAnswer() {
+    emitToolJob("adjust");
     if (timer.current) {
       window.clearTimeout(timer.current);
       timer.current = null;
@@ -70,6 +71,7 @@ export function TripPlannerTool({
     if (timer.current) window.clearTimeout(timer.current);
     setOutcome(null);
     const id = newAttemptId();
+    emitToolJob("run", live);
     trackEvent("task_start", { attempt_id: id, tool: "trip-planner" });
     const result = draftTrip(live);
     if (result.status === "error") {
@@ -77,6 +79,7 @@ export function TripPlannerTool({
       setState("error");
       trackEvent("trip_plan_error");
       trackEvent("task_error", { reason: "trip_plan_invalid", attempt_id: id });
+      holdToolJob({ tool: "trip-planner", input: live, outcome: "failed", reason: "invalid_input", ms: 0 });
       return;
     }
     setState("working");
@@ -87,6 +90,7 @@ export function TripPlannerTool({
       setState("success");
       trackEvent("trip_plan_success");
       trackEvent("task_complete", { attempt_id: id, outcome: "draft" });
+      holdToolJob({ tool: "trip-planner", input: live, outcome: "completed", ms: 400, numbers: { days: Number(days) } });
     }, 420);
   }
 
@@ -122,6 +126,7 @@ export function TripPlannerTool({
   async function copyShare() {
     if (!shareUrl) return;
     try {
+      emitToolJob("download");
       await navigator.clipboard.writeText(shareUrl);
       setShareMessage(t.plannerShareCopied);
       trackEvent("trip_plan_shared");

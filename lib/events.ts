@@ -115,3 +115,45 @@ export function trackPageView(): void {
   }
   trackEvent("page_view", { entrance, ...(entrance ? { returning } : {}) });
 }
+
+// tool_job: one record per finished tool job, sent at the first thing the
+// visitor does after it ends (owner-accounts.md, Events). The job is held
+// here when it ends and reported when the next action tells us its follow-up.
+export type ToolJob = {
+  tool: string;
+  input: string;
+  outcome: "completed" | "failed";
+  reason?: string;
+  ms: number;
+  numbers?: Record<string, number>;
+};
+
+let heldToolJob: ToolJob | null = null;
+
+/** Called when a tool's job ends (result or error on screen). */
+export function holdToolJob(job: ToolJob) {
+  heldToolJob = job;
+}
+
+/**
+ * Called at the visitor's next action: "run" becomes "retry" (same input) or
+ * "another" (changed input); "adjust", "download", "leave" pass as they are.
+ */
+export function emitToolJob(next: "run" | "adjust" | "download" | "leave", input?: string) {
+  const job = heldToolJob;
+  if (!job) return;
+  heldToolJob = null;
+  const followUp = next === "run" ? (input === job.input ? "retry" : "another") : next;
+  trackEvent("tool_job", {
+    tool_id: job.tool,
+    next: followUp,
+    outcome: job.outcome,
+    ms: job.ms,
+    ...(job.reason ? { reason: job.reason } : {}),
+    ...(job.numbers ?? {}),
+  });
+}
+
+if (typeof window !== "undefined") {
+  window.addEventListener("pagehide", () => emitToolJob("leave"));
+}

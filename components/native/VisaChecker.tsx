@@ -11,7 +11,7 @@ import type { ToolSpec } from "@/lib/site-config";
 import type { UiStrings } from "@/lib/ui-strings";
 import { formatMessage } from "@/lib/ui-strings";
 import { CHECKED_AT_DISPLAY, CHECKED_AT_ISO } from "@/lib/visa-policy";
-import { trackEvent, newAttemptId } from "@/lib/events";
+import { trackEvent, newAttemptId, holdToolJob, emitToolJob } from "@/lib/events";
 import { openRoutes, truthfulEntry, type OpenRoute } from "./visa-answers";
 import { Stamp } from "./Stamp";
 
@@ -44,6 +44,7 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
   // a pending run go together, so a cleared or changed form never shows the
   // previous answer (owner: clear → press → stale "No visa-free route").
   function resetAnswer() {
+    emitToolJob("adjust");
     if (timer.current) {
       window.clearTimeout(timer.current);
       timer.current = null;
@@ -96,12 +97,14 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
     // matches what the visitor sees in the fields.
     const liveCountry = form?.querySelector<HTMLSelectElement>('[data-tool-input="passport-country"]')?.value ?? country;
     const liveMode = form?.querySelector<HTMLSelectElement>('[data-tool-input="entry-mode"]')?.value ?? mode;
+    const live = `${liveCountry}|${liveMode}`;
     if (liveCountry !== country) setCountry(liveCountry);
     if (liveMode !== mode) setMode(liveMode);
     if (timer.current) window.clearTimeout(timer.current);
     setOutcome(null);
     const id = newAttemptId();
     attempt.current = id;
+    emitToolJob("run", live);
     trackEvent("task_start", { attempt_id: id, tool: "visa-checker" });
     const result = truthfulEntry(liveCountry, liveMode);
     if (result.kind === "error") {
@@ -109,6 +112,7 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
       setState("error");
       trackEvent("visa_check_error");
       trackEvent("task_error", { reason: "visa_check_invalid", attempt_id: id });
+      holdToolJob({ tool: "visa-checker", input: live, outcome: "failed", reason: "invalid_input", ms: 0 });
       return;
     }
     if (result.kind === "not-covered") {
@@ -120,6 +124,7 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
       setState("success");
       trackEvent("visa_check_no_route");
       trackEvent("task_complete", { attempt_id: id, outcome: "visa_required" });
+      holdToolJob({ tool: "visa-checker", input: live, outcome: "completed", ms: 400 });
       return;
     }
     setState("working");
@@ -130,6 +135,7 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
       setState("success");
       trackEvent("visa_check_success");
       trackEvent("task_complete", { attempt_id: id, outcome: "visa_free" });
+      holdToolJob({ tool: "visa-checker", input: live, outcome: "completed", ms: 400, numbers: { days: Number(result.days.match(/\d+/)?.[0]) } });
     }, 360);
   }
 
