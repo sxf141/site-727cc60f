@@ -48,7 +48,7 @@ export function TripPlannerPage({ route, content, config }: NativeRouteProps) {
             </div>
           </section>
           <ContentSections sections={content.sections} media={media} language={config.language} />
-          <FaqList faq={content.faq} language={config.language} />
+          <FaqList faq={content.faq} language={config.language} closing={{ line: "Your day count is all the planner needs.", label: "Draft my itinerary", href: "#plan" }} />
         </main>
         <UpdatedLine config={config} />
         <SiteFooter config={config} />

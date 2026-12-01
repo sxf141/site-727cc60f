@@ -11,7 +11,7 @@ import type { ToolSpec } from "@/lib/site-config";
 import type { UiStrings } from "@/lib/ui-strings";
 import { formatMessage } from "@/lib/ui-strings";
 import { CHECKED_AT_DISPLAY, CHECKED_AT_ISO } from "@/lib/visa-policy";
-import { trackEvent } from "@/lib/events";
+import { trackEvent, newAttemptId } from "@/lib/events";
 import { openRoutes, truthfulEntry, type OpenRoute } from "./visa-answers";
 import { Stamp } from "./Stamp";
 
@@ -31,6 +31,7 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
   const [outcome, setOutcome] = useState<Outcome>(null);
   const timer = useRef<number | null>(null);
+  const attempt = useRef("");
 
   useEffect(
     () => () => {
@@ -38,6 +39,45 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
     },
     [],
   );
+
+  // Any change to an input retires the answer on screen: the old result and
+  // a pending run go together, so a cleared or changed form never shows the
+  // previous answer (owner: clear → press → stale "No visa-free route").
+  function resetAnswer() {
+    if (timer.current) {
+      window.clearTimeout(timer.current);
+      timer.current = null;
+    }
+    setOutcome(null);
+    setState("idle");
+  }
+
+  // A field emptied outside React (a script, a form reset, autofill) is caught
+  // too: while an answer or an error is on screen, a blank live value retires it.
+  useEffect(() => {
+    if (state === "idle") return;
+    const id = window.setInterval(() => {
+      const c = (document.getElementById("cvf-country") as HTMLSelectElement | null)?.value;
+      const m = (document.getElementById("cvf-mode") as HTMLSelectElement | null)?.value;
+      if (c === "" || m === "") {
+        setCountry(c ?? "");
+        setMode(m ?? "");
+        resetAnswer();
+      }
+    }, 400);
+    return () => window.clearInterval(id);
+  });
+
+  // Backspace or Delete on a select returns it to its placeholder option.
+  function clearSelect(clear: (value: string) => void) {
+    return (event: React.KeyboardEvent<HTMLSelectElement>) => {
+      if (event.key === "Backspace" || event.key === "Delete") {
+        event.preventDefault();
+        clear("");
+        resetAnswer();
+      }
+    };
+  }
 
   const countryLabel = countryInput?.options?.find((option) => option.value === country)?.label ?? country;
   const modeLabel = modeInput?.options?.find((option) => option.value === mode)?.label ?? "";
@@ -47,32 +87,47 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
     return spec.inputs.find((input) => input.id === inputId)?.options?.find((option) => option.value === value)?.label ?? value;
   }
 
-  function run() {
+  function run(form?: HTMLFormElement) {
     if (state === "working") return;
-    const result = truthfulEntry(country, mode);
+    // The live DOM values are the truth at submit: a value changed without
+    // React's onChange (a cleared select) is read here, so the answer always
+    // matches what the visitor sees in the fields.
+    const liveCountry = form?.querySelector<HTMLSelectElement>('[data-tool-input="passport-country"]')?.value ?? country;
+    const liveMode = form?.querySelector<HTMLSelectElement>('[data-tool-input="entry-mode"]')?.value ?? mode;
+    if (liveCountry !== country) setCountry(liveCountry);
+    if (liveMode !== mode) setMode(liveMode);
+    if (timer.current) window.clearTimeout(timer.current);
+    setOutcome(null);
+    const id = newAttemptId();
+    attempt.current = id;
+    trackEvent("task_start", { attempt_id: id, tool: "visa-checker" });
+    const result = truthfulEntry(liveCountry, liveMode);
     if (result.kind === "error") {
-      setOutcome({ kind: "missing", field: mode === "" ? "mode" : "country" });
+      setOutcome({ kind: "missing", field: liveMode === "" ? "mode" : "country" });
       setState("error");
       trackEvent("visa_check_error");
-      trackEvent("task_error", { reason: "visa_check_invalid" });
+      trackEvent("task_error", { reason: "visa_check_invalid", attempt_id: id });
       return;
     }
     if (result.kind === "not-covered") {
       setOutcome({
         kind: "no-route",
-        countryLabel,
-        alternatives: openRoutes(country, mode, modeInput?.options ?? []),
+        countryLabel: countryInput?.options?.find((option) => option.value === liveCountry)?.label ?? liveCountry,
+        alternatives: openRoutes(liveCountry, liveMode, modeInput?.options ?? []),
       });
       setState("success");
       trackEvent("visa_check_no_route");
+      trackEvent("task_complete", { attempt_id: id, outcome: "visa_required" });
       return;
     }
     setState("working");
     trackEvent("visa_check_started");
     timer.current = window.setTimeout(() => {
+      timer.current = null;
       setOutcome({ kind: "covered", exemption: result.exemption, days: result.days, note: result.note });
       setState("success");
       trackEvent("visa_check_success");
+      trackEvent("task_complete", { attempt_id: id, outcome: "visa_free" });
     }, 360);
   }
 
@@ -109,7 +164,7 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
         noValidate
         onSubmit={(event) => {
           event.preventDefault();
-          run();
+          run(event.currentTarget);
         }}
       >
         <div className="tool-fields">
@@ -124,11 +179,9 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
                 value={country}
                 onChange={(event) => {
                   setCountry(event.target.value);
-                  if (state === "error") {
-                    setOutcome(null);
-                    setState("idle");
-                  }
+                  resetAnswer();
                 }}
+                onKeyDown={clearSelect(setCountry)}
               >
                 <option value="">{t.visaCountryPlaceholder}</option>
                 {(countryInput?.options ?? []).map((option) => (
@@ -148,7 +201,11 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
                 id="cvf-mode"
                 data-tool-input="entry-mode"
                 value={mode}
-                onChange={(event) => setMode(event.target.value)}
+                onChange={(event) => {
+                  setMode(event.target.value);
+                  resetAnswer();
+                }}
+                onKeyDown={clearSelect(setMode)}
               >
             <option value="">{t.visaModePlaceholder}</option>
                 {(modeInput?.options ?? [{ value: "direct-30", label: optionLabel("entry-mode", "direct-30") }]).map((option) => (

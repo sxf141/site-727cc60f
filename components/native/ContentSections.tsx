@@ -276,7 +276,7 @@ export function ContentSections({
     const next = sections[index + 1];
     if (partnerId && next?.id === partnerId) {
       blocks.push(
-        <div className="container duo" key={`duo-${sections[index].id}`}>
+        <div className="duo" key={`duo-${sections[index].id}`}>
           <SectionBlock section={sections[index]} media={media?.[sections[index].id]} mode={mode} language={language} extra={extras?.[sections[index].id]} />
           <SectionBlock section={next} media={media?.[next.id]} mode={mode} language={language} extra={extras?.[next.id]} />
         </div>,
@@ -299,10 +299,11 @@ export function ContentSections({
   return <>{blocks}</>;
 }
 
-export function FaqList({ faq, language = "en" }: { faq?: { question: string; answer: string }[]; language?: string }) {
+export function FaqList({ faq, language = "en", closing }: { faq?: { question: string; answer: string }[]; language?: string; closing?: { line: string; label: string; href: string } }) {
   if (!faq?.length) return null;
   const t = uiStringsFor(language);
   return (
+    <>
     <section className="page-section">
       <div className="container">
         <div className="reading-col">
@@ -315,6 +316,25 @@ export function FaqList({ faq, language = "en" }: { faq?: { question: string; an
               </div>
             ))}
           </div>
+        </div>
+      </div>
+    </section>
+    {closing ? <ClosingCta {...closing} /> : null}
+    </>
+  );
+}
+
+/** The page's last block: one line and one action in the tool's own verb,
+ * back to the tool on this page. */
+export function ClosingCta({ line, label, href }: { line: string; label: string; href: string }) {
+  return (
+    <section className="page-section closing" aria-label={label}>
+      <div className="container">
+        <div className="closing-row">
+          <p>{line}</p>
+          <a className="btn btn-primary" href={href}>
+            {label}
+          </a>
         </div>
       </div>
     </section>

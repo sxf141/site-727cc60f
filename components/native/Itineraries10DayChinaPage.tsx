@@ -54,7 +54,7 @@ export function Itineraries10DayChinaPage({ content, config }: NativeRouteProps)
             </div>
           </section>
           <ContentSections sections={content.sections} media={media} language={config.language} />
-          <FaqList faq={content.faq} language={config.language} />
+          <FaqList faq={content.faq} language={config.language} closing={{ line: "Start from the days your passport really gets.", label: "Check my passport", href: "/" }} />
         </main>
         <UpdatedLine config={config} />
         <SiteFooter config={config} />

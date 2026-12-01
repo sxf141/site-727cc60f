@@ -2,11 +2,11 @@
   "title": "China Trip Planner: Plan Around Your Visa-Free Days",
   "description": "A China trip planner that drafts a day-by-day itinerary from the visa-free days your passport gets. City sequence, daily plan, shareable link. Free, no sign-up.",
   "h1": "China trip planner: use your visa-free days",
-  "heroText": "You know how many days your passport gets in China. The China trip planner turns that number into a working draft: a city sequence and a day-by-day plan matched to your visa-free duration, shown on screen and shareable as a link. It is free, needs no account, and the draft exists so you can edit it, not so it can sell you a tour. Check your days first with the [visa-free check](/) if you have not, then draft here.",
+  "heroText": "Turn the visa-free days your passport gets into a working China trip: a city sequence and a day-by-day plan you can edit and share as a link. Free, no account, drafted in your browser.",
   "ctas": [
     {
       "label": "Draft my itinerary",
-      "href": "#planner",
+      "href": "#plan",
       "primary": true
     },
     {
@@ -23,15 +23,15 @@
       "steps": [
         {
           "title": "Enter your granted days",
-          "body": "One number field: the visa-free days your passport check returned, anywhere from 10 transit days to the 30-day waiver maximum. It opens holding 10, so a first press already drafts something you can react to."
+          "body": "One number: the visa-free days your passport check returned, from 10 transit days up to the waiver maximum. It opens holding 10, so one press already drafts something to react to."
         },
         {
           "title": "Get a city sequence and daily plan",
-          "body": "The planner matches your exact day count to a route: shorter stays hold to one or two cities, longer ones add stops, and each row of the day grid names its city plus one or two concrete things to do — never a list of ten."
+          "body": "Short stays hold to one or two cities, longer ones add stops, and each day names its city and one or two concrete things to do — never ten."
         },
         {
           "title": "Share the draft as a link",
-          "body": "Copy the share link and the draft travels as a URL ending in your day count. Anyone who opens it lands on the same plan, rebuilt on the spot — nothing to sign up for and nothing to install."
+          "body": "The share link carries your day count, so anyone who opens it lands on the same plan, rebuilt on the spot."
         }
       ]
     },
@@ -42,15 +42,15 @@
       "items": [
         {
           "title": "10-day transit trip",
-          "body": "For a 10-day transit visa free stay: two cities, usually Beijing and Shanghai, with one high-speed rail leg between them and no rushed day trips. See that route written out day by day in the [10-day China itinerary](/itineraries/10-day-china-itinerary/)."
+          "body": "Two cities, Beijing and Shanghai, one high-speed rail leg. Written out in the [10-day China itinerary](/itineraries/10-day-china-itinerary/)."
         },
         {
           "title": "15-day first visit",
-          "body": "For a first trip inside a 30-day waiver, front-loaded: the classic north-to-south route through Beijing, Xi'an and Shanghai, ending with slack for travel delays."
+          "body": "Beijing, Xi'an and Shanghai, north to south, with slack for delays."
         },
         {
           "title": "30-day deep trip",
-          "body": "For the full 30-day unilateral waiver stay: the three anchor cities plus the south and the west, with multi-night stops so the trip does not turn into a moving week."
+          "body": "The three anchor cities plus the south and west, with multi-night stops."
         }
       ]
     },
@@ -61,11 +61,11 @@
       "items": [
         {
           "title": "Alipay and WeChat Pay",
-          "body": "Both let foreign visitors link an international card and pay QR codes the way locals do. Small vendors, taxis and ticket machines increasingly expect one or the other, so install both before departure."
+          "body": "Both take an international card and pay QR codes the way locals do; small vendors, taxis and ticket machines increasingly expect one or the other."
         },
         {
           "title": "Cash still works",
-          "body": "Hotels, large stores and banks take foreign cards or cash, but a backup of some physical yuan is worth carrying where mobile networks fail."
+          "body": "Hotels, large stores and banks take foreign cards, but carry some physical yuan for where mobile networks fail."
         }
       ]
     },
@@ -76,19 +76,19 @@
       "items": [
         {
           "title": "Ten to thirty days",
-          "body": "The planner drafts trips between 10 and 30 days, the span China's visa-free routes actually grant. A number outside that range gets an inline answer saying so, not a padded draft."
+          "body": "Trips run 10 to 30 days, the span China's visa-free routes grant. Anything outside gets an inline answer, not a padded draft."
         },
         {
           "title": "No bookings",
-          "body": "It plans; it does not book. Trains, hotels and show tickets are bought on the services that sell them, after the draft is settled."
+          "body": "It plans; it does not book. Trains, hotels and tickets are bought on the services that sell them."
         },
         {
           "title": "Not official advice",
-          "body": "Stay lengths come from published policy with a checked date, but border officers decide entry case by case. Confirm your exemption with a Chinese embassy or consulate before you book flights."
+          "body": "Stay lengths come from dated policy records, but border officers decide entry case by case. Confirm with a Chinese embassy or consulate before booking flights."
         },
         {
           "title": "Policy can change",
-          "body": "China's current visa policy notice runs through 31 December 2026, and a 2027 extension had not been announced as of 25 November 2026. Re-check your days if you travel near the expiry date."
+          "body": "The current notice runs through 31 December 2026; no 2027 extension was announced as of 25 November 2026. Re-check near the expiry date."
         }
       ]
     }

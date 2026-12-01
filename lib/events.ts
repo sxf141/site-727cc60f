@@ -73,6 +73,16 @@ export function trackEvent(name: string, props?: EventProps): void {
   }
 }
 
+/** One id per attempt at the core action, shared by its task_start /
+ * task_complete / task_error / export events so the funnel can be joined. */
+export function newAttemptId(): string {
+  try {
+    return crypto.randomUUID();
+  } catch {
+    return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+  }
+}
+
 /** page_view: entrance on the first view of a tab (or an outside referrer),
  * returning once this browser opened the site on an earlier day (a date in
  * localStorage — no id, nothing personal). */

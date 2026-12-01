@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ToolSpec } from "@/lib/site-config";
 import type { UiStrings } from "@/lib/ui-strings";
 import { draftTrip, MIN_DAYS, MAX_DAYS, type DraftResult } from "@/lib/trip-planner";
-import { trackEvent } from "@/lib/events";
+import { trackEvent, newAttemptId } from "@/lib/events";
 
 export function TripPlannerTool({
   spec,
@@ -37,21 +37,54 @@ export function TripPlannerTool({
     [],
   );
 
-  function run(value: string) {
-    const result = draftTrip(value);
+  useEffect(() => {
+    if (state === "idle") return;
+    const id = window.setInterval(() => {
+      const live = (document.getElementById("cvf-days") as HTMLInputElement | null)?.value ?? "";
+      if (live.trim() === "") {
+        setDays("");
+        resetAnswer();
+      }
+    }, 400);
+    return () => window.clearInterval(id);
+  });
+
+  function resetAnswer() {
+    if (timer.current) {
+      window.clearTimeout(timer.current);
+      timer.current = null;
+    }
+    setOutcome(null);
+    setShareMessage("");
+    setState("idle");
+  }
+
+  function run(value: string, form?: HTMLFormElement) {
+    if (state === "working") return;
+    // The live field is the truth at submit (a cleared or pasted value that
+    // reached the DOM without React's onChange is read here).
+    const live = form?.querySelector<HTMLInputElement>('[data-tool-input="days"]')?.value ?? value;
+    if (live !== value) setDays(live);
+    if (timer.current) window.clearTimeout(timer.current);
+    setOutcome(null);
+    const id = newAttemptId();
+    trackEvent("task_start", { attempt_id: id, tool: "trip-planner" });
+    const result = draftTrip(live);
     if (result.status === "error") {
       setOutcome(result);
       setState("error");
       trackEvent("trip_plan_error");
-      trackEvent("task_error", { reason: "trip_plan_invalid" });
+      trackEvent("task_error", { reason: "trip_plan_invalid", attempt_id: id });
       return;
     }
     setState("working");
     trackEvent("trip_plan_started");
     timer.current = window.setTimeout(() => {
+      timer.current = null;
       setOutcome(result);
       setState("success");
       trackEvent("trip_plan_success");
+      trackEvent("task_complete", { attempt_id: id, outcome: "draft" });
     }, 420);
   }
 
@@ -90,6 +123,7 @@ export function TripPlannerTool({
       await navigator.clipboard.writeText(shareUrl);
       setShareMessage(t.plannerShareCopied);
       trackEvent("trip_plan_shared");
+      trackEvent("export", { format: "share-link", ...(draft ? { days: String(draft.days) } : {}) });
     } catch {
       setShareMessage(t.plannerShareFailed);
     }
@@ -113,7 +147,7 @@ export function TripPlannerTool({
         noValidate
         onSubmit={(event) => {
           event.preventDefault();
-          run(days);
+          run(days, event.currentTarget);
         }}
       >
         <div className="tool-fields">
@@ -133,10 +167,7 @@ export function TripPlannerTool({
               value={days}
               onChange={(event) => {
                 setDays(event.target.value);
-                if (state === "error") {
-                  setOutcome(null);
-                  setState("idle");
-                }
+                resetAnswer();
               }}
             />
           </div>

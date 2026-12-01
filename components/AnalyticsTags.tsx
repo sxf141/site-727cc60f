@@ -15,6 +15,7 @@
 
 import { useEffect } from "react";
 import { isPreviewDeployment, siteConfig } from "@/lib/site-config";
+import { trackPageView } from "@/lib/events";
 
 type AnalyticsTags = {
   ga4?: string;
@@ -39,8 +40,15 @@ function appendScript(key: string, src: string, attrs: Record<string, string>, d
 }
 
 export default function AnalyticsTags() {
+  // The visit itself is recorded on every build: the page_view goes to the
+  // site's own Worker (/api/_site/events) wherever the Worker serves the page,
+  // and to the vendors only on production (where they are loaded below).
   useEffect(() => {
-    // Only the production build measures (NEXT_PUBLIC_BUILD_ENV=production).
+    trackPageView();
+  }, []);
+
+  useEffect(() => {
+    // Only the production build carries the vendor tags.
     if (isPreviewDeployment()) return;
 
     const tags = (siteConfig.analyticsTags ?? {}) as AnalyticsTags;

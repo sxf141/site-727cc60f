@@ -60,7 +60,8 @@ img { max-width: 100%; }
 .cvf-page h2 { font-size: var(--type-title); line-height: 1.2; }
 .cvf-page h3 { font-size: var(--type-heading); line-height: 1.3; }
 .cvf-page a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 2px; }
-.cvf-page a:hover { color: var(--accent-press); }
+.cvf-page a:not(.btn):hover { color: var(--accent-press); }
+.cvf-page a.btn { color: var(--on-accent); text-decoration: none; }
 .cvf-page :focus-visible { outline: 3px solid var(--jade); outline-offset: 2px; }
 .cvf-page ::selection { background: var(--accent-soft); }
 
@@ -85,14 +86,19 @@ img { max-width: 100%; }
   font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
 }
 .btn-primary { background: var(--accent); color: var(--on-accent); }
-.btn-primary:hover { background: var(--accent-deep); }
-.btn-primary:active { background: var(--accent-press); }
+.btn-primary:hover {
+  background: var(--accent-press);
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 8px 20px rgba(168, 42, 38, 0.35);
+  transform: translateY(-2px);
+}
+.btn-primary:active { background: var(--accent-press); transform: translateY(0); box-shadow: 0 0 0 2px var(--accent-press); }
+.btn-primary, .btn-secondary { transition: background-color 120ms ease, box-shadow 120ms ease, transform 120ms ease, border-color 120ms ease, color 120ms ease; }
 .btn-primary:focus-visible { outline: 3px solid var(--jade); outline-offset: 2px; }
 .btn-primary[data-ready="false"], .btn-primary:disabled {
   background: var(--accent-soft); color: var(--accent); cursor: not-allowed;
 }
 .btn-secondary { background: var(--surface); color: var(--text); border: 2px solid var(--text); padding: 10px 18px; }
-.btn-secondary:hover { border-color: var(--ink-soft); color: var(--ink-soft); }
+.btn-secondary:hover { border-color: var(--ink-soft); color: var(--ink-soft); background: var(--surface-alt); }
 .btn-secondary:active { background: var(--surface-alt); }
 .btn-quiet {
   display: inline-flex; align-items: center; min-height: 32px; padding: 6px 4px;
@@ -100,7 +106,14 @@ img { max-width: 100%; }
   font: inherit; font-weight: 600; color: var(--accent-deep);
   text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
 }
-.btn-quiet:hover { color: var(--accent-press); }
+.btn-quiet:hover {
+  color: var(--accent-press);
+  background: var(--accent-soft);
+  padding-inline: 8px;
+  margin-inline: -4px;
+  border-radius: 6px;
+  text-decoration-thickness: 2px;
+}
 
 /* Form controls — visible 2px edge at 3:1, jade focus. */
 .field-label { display: block; font-weight: 600; margin-bottom: 6px; }
@@ -241,13 +254,29 @@ select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 /* The comp's duo: the how-steps sit beside the dated policy table on the
    home. The pair keeps DOM order; each column drops the section's own
    rhythm because the duo carries it. */
-.duo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-4); align-items: start; margin-top: var(--space-section); }
-.duo .page-section, .duo .band { margin-top: 0; padding-block: 0; }
-.duo .band { background: none; }
-.duo .counter-steps li { grid-template-columns: auto minmax(0, 1fr); }
-.duo .counter-steps li p { grid-column: 2; }
-.duo .table-fig th, .duo .table-fig td { padding: 10px 12px; font-size: var(--type-small); }
-.duo .table-fig figcaption { padding: 10px 12px; }
+/* The how-steps and the dated policy table each take the full content width,
+   the short one first, so no column is left standing empty. */
+.duo { display: grid; gap: 0; }
+.duo .band { background: var(--surface); padding-block: var(--space-section) calc(var(--space-section) / 2); }
+.duo .page-section { padding-top: var(--space-section); }
+.duo + .page-section { padding-top: var(--space-section); }
+@media (min-width: 1021px) {
+  ol.counter-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  ol.counter-steps li { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; gap: 0 var(--space-3); }
+  ol.counter-steps li h3 { grid-column: 2; }
+  ol.counter-steps li p { grid-column: 1 / -1; margin-top: var(--space-2); }
+}
+/* Cards in a half-width column stack their title over their text. */
+@media (min-width: 1021px) {
+  .split .doc-items > li, .split .doc-items > div { display: block; }
+}
+.card-grid .card p { max-width: 68ch; }
+@media (min-width: 1021px) {
+  .split .media-fig { position: sticky; top: var(--space-4); }
+}
+.closing .container { max-width: calc(72ch + 64px); }
+.closing-row { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+.closing-row p { margin: 0; max-width: 52ch; }
 
 .counter-steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); margin: 0; padding: 0; }
 .counter-steps li { display: grid; grid-template-columns: auto minmax(200px, 34ch) minmax(0, 1fr); gap: var(--space-1) var(--space-3); align-items: baseline; }
@@ -305,7 +334,7 @@ select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 }
 
 /* FAQ */
-.reading-col { max-width: 72ch; }
+.reading-col { max-width: 72ch; margin-inline: auto; }
 .contact-fine { margin: 10px 0 0; }
 .faq-list { display: grid; gap: var(--space-2); max-width: 72ch; }
 .faq-list h3 { margin-bottom: 2px; }
@@ -380,10 +409,8 @@ select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 
 /* Duo pairing (home): one container edge for both columns; the paired
    sections give up their own container padding. */
-.duo { margin-top: var(--space-section); }
-.duo .page-section { margin-top: 0; padding-block: 0; }
-.duo .page-section .container { max-width: none; padding-inline: 0; }
-.duo .band { background: none; }
+
+
 
 /* The page's freshness line (UpdatedLine) and the not-ready press. */
 .doc-updated { font-size: var(--type-small); color: var(--ink-soft); }

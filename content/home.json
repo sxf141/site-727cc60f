@@ -23,15 +23,15 @@
       "steps": [
         {
           "title": "Pick your passport and entry mode",
-          "body": "Choose the country your passport was issued in from the first dropdown, then pick how you arrive in the second: a normal entry under the 30-day waiver, or transit visa free with a confirmed onward flight. The pair opens pre-filled, so the example runs on your first press."
+          "body": "Choose the country that issued your passport, then how you arrive: direct entry or transit with an onward ticket. Both open pre-filled, so one press runs the example."
         },
         {
           "title": "Press check and read the stamp",
-          "body": "The check runs in your browser against a dated policy dataset — nothing about your inputs is uploaded. Covered passports get the exemption that applies, the maximum stay in days and the entry conditions, stamped with the date the record was checked. A passport with no visa-free route gets an explicit visa-required answer, never a blank."
+          "body": "The check runs in your browser against a dated policy dataset; nothing is uploaded. Covered passports get the exemption, the maximum stay and the entry conditions; the rest get a plain visa-required answer."
         },
         {
           "title": "Plan the days you got",
-          "body": "The answer card links straight into the trip planner with your day count already filled in, so the distance between knowing your days and drafting the trip is one click."
+          "body": "The answer links to the trip planner with your day count already filled in."
         }
       ]
     },

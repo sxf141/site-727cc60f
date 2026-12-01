@@ -260,6 +260,11 @@ async function handleApiRequest(request, env, url) {
     }
     return storeEvent(request, env);
   }
+  // Sign-in readiness, answered as JSON for any caller: this site sells
+  // nothing and has no account, so sign-in is simply not offered.
+  if (path === "/api/auth/config" && request.method === "GET") {
+    return apiJsonResponse({ ok: true, enabled: false, provider: null, requiresAuth: false }, 200);
+  }
   if (request.method === "GET" || request.method === "HEAD") return apiServicePage(request.url, preview);
   return apiJsonResponse({ ok: false, error: "method_not_allowed" }, 405);
 }
