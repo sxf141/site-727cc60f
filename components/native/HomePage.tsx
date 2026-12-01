@@ -26,7 +26,7 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
   // how-to; the rest of the approved heroText (what the answer gives, the
   // trip-planner, contact and policy pointers) closes the hero under the
   // tool card, below the first screen's working region.
-  const restFrom = content.heroText.indexOf("You get the applicable exemption");
+  const restFrom = content.heroText.indexOf("Pick your passport country");
   const heroLede = restFrom > 0 ? content.heroText.slice(0, restFrom).trimEnd() : content.heroText;
   const heroRest = restFrom > 0 ? content.heroText.slice(restFrom) : "";
 

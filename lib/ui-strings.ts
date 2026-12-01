@@ -29,7 +29,7 @@ const primary = {
   visaCountryPlaceholder: "Choose your passport country",
   visaCheckButton: "Check my passport",
   visaWorking: "Checking the policy records…",
-  visaEmptyHint: "Pick your passport country and how you arrive, then check — the answer lands here as a dated stamp.",
+  visaEmptyHint: "Pick your passport country and how you arrive, then press check.",
   visaPrivacyLine: "Runs in your browser; nothing about your inputs leaves your device.",
   updatedLabel: "Last updated:",
   updatedDate: "29 November 2026",

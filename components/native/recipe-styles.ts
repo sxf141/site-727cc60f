@@ -266,8 +266,12 @@ select:focus-visible, input:focus-visible, textarea:focus-visible {
 .page-section { padding-block: var(--space-section) 0; }
 .band { background: var(--surface); padding-block: var(--space-section) 0; }
 .band .page-section { padding-block: 0; }
+
 .section-body { max-width: 72ch; }
 .section-body p { margin: 0 0 var(--space-2); }
+/* The last block of a section carries no bottom margin, so the gap to the
+   next heading is the one rhythm token, not the token plus a paragraph's. */
+.page-section .section-body > :last-child, .page-section > .container > :last-child { margin-bottom: 0; }
 
 /* The comp's duo: the how-steps sit beside the dated policy table on the
    home. The pair keeps DOM order; each column drops the section's own
@@ -275,8 +279,9 @@ select:focus-visible, input:focus-visible, textarea:focus-visible {
 /* The how-steps and the dated policy table each take the full content width,
    the short one first, so no column is left standing empty. */
 .duo { display: grid; gap: 0; }
-.duo .band { background: var(--surface); padding-block: var(--space-section) calc(var(--space-section) / 2); }
-.duo .page-section { padding-top: var(--space-section); }
+.duo .band { background: var(--surface); padding-block: 0; }
+.duo .band .page-section { padding-block: var(--space-section) 0; }
+
 .duo + .page-section { padding-top: var(--space-section); }
 @media (min-width: 1021px) {
   ol.counter-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
@@ -312,7 +317,7 @@ select:focus-visible, input:focus-visible, textarea:focus-visible {
 .card-grid h3 { margin-bottom: 6px; }
 .card-grid p { margin: 0; color: var(--ink-soft); }
 
-.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); align-items: center; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
 .split .section-body { max-width: none; }
 
 /* Dated table */
