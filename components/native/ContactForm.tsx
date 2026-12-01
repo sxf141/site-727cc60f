@@ -21,16 +21,9 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
   const emailRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
 
-  const firstMissing = !message.trim()
-    ? "message"
-    : !email.includes("@")
-      ? "email"
-      : !name.trim()
-        ? "name"
-        : message.trim().length < 10
-          ? "short"
-          : null;
-  const ready = firstMissing === null;
+  // The message is the one requirement; name and email are optional —
+  // a visitor who skips them still gets their message to the owner.
+  const ready = message.trim().length > 0;
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -39,29 +32,17 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
     // a fill that sets .value directly (assistive tech, test runners) never
     // fires onChange, and the DOM holds what the visitor actually entered.
     // A human typing gets the same values either way.
+    // The message is the one requirement; name and email are optional and
+    // stored as given.
     const entered = {
       name: nameRef.current?.value ?? "",
       email: emailRef.current?.value ?? "",
       message: messageRef.current?.value ?? "",
     };
-    const missing = !entered.message.trim()
-      ? "message"
-      : !entered.email.includes("@")
-        ? "email"
-        : !entered.name.trim()
-          ? "name"
-          : entered.message.trim().length < 10
-            ? "short"
-            : null;
+    const missing = entered.message.trim() ? null : "message";
     if (missing !== null) {
       setSendState("error");
-      setStatusLine(
-        missing === "message" || missing === "short"
-          ? strings.contactErrorShort
-          : missing === "email"
-            ? strings.contactErrorEmail
-            : strings.contactErrorName,
-      );
+      setStatusLine(strings.contactErrorShort);
       trackEvent("contact_form_invalid");
       trackEvent("task_error", { reason: "contact_invalid" });
       return;
@@ -79,7 +60,9 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
       });
       if (response.ok) {
         setSendState("success");
-        setStatusLine(strings.contactSuccess);
+        setStatusLine(
+          entered.email.trim() ? strings.contactSuccess : strings.contactSuccessNoReply,
+        );
         setName("");
         setEmail("");
         setMessage("");
@@ -138,7 +121,6 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
             data-tool-input="email"
             type="email"
             autoComplete="email"
-            required
             ref={emailRef}
             value={email}
             onChange={(event) => setEmail(event.target.value)}

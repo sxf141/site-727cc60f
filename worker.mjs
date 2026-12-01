@@ -208,8 +208,9 @@ async function storeContact(request, env) {
   const name = typeof body?.name === "string" ? body.name.trim().slice(0, 200) : "";
   const email = typeof body?.email === "string" ? body.email.trim().slice(0, 320) : "";
   const message = typeof body?.message === "string" ? body.message.trim() : "";
-  if (!email.includes("@") || email.length < 5) return apiJsonResponse({ ok: false, error: "invalid_email" }, 400);
-  if (message.length < 10 || message.length > 20000) return apiJsonResponse({ ok: false, error: "invalid_message" }, 400);
+  // The message is the one requirement; name and email are optional (a
+  // visitor may not want a reply) and stored as given. The caps bound abuse.
+  if (!message || message.length > 20000) return apiJsonResponse({ ok: false, error: "invalid_message" }, 400);
   if (!env.DB) return apiJsonResponse({ ok: false, error: "storage_unavailable" }, 503);
   try {
     await env.DB

@@ -69,7 +69,7 @@ const primary = {
 
   // Contact form
   contactNameLabel: "Your name",
-  contactEmailLabel: "Your reply address",
+  contactEmailLabel: "Your reply address (optional)",
   contactMessageLabel: "Your message",
   contactNamePlaceholder: "Who we reply to",
   contactEmailPlaceholder: "you@example.com",
@@ -78,6 +78,7 @@ const primary = {
   contactWorking: "Sending…",
   contactNotReady: "Enter your message",
   contactSuccess: "Message sent. We reply within a few days.",
+  contactSuccessNoReply: "Message sent. It is with the owner now.",
   contactPrivacyLine: "Kept only to reply to you; say the word and we delete it.",
   contactErrorName: "Add your name so we know who to reply to.",
   contactErrorEmail: "Enter a reply address we can answer.",
