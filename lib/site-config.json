@@ -155,6 +155,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/itineraries/10-day-china-itinerary/",
+      "contentKey": "itineraries-10-day-china-itinerary",
+      "role": "guide",
+      "title": "10 Day China Itinerary: Plan Around Your Visa-Free Days",
+      "description": "A 10 day China itinerary built around your visa-free days. Check your passport, see the day-by-day route, then draft your own plan with the trip planner.",
+      "index": true,
+      "navLabel": "10-Day Itinerary",
+      "lastModified": "2026-12-01",
+      "canonical": "/itineraries/10-day-china-itinerary/"
     }
   ],
   "nav": [
@@ -165,6 +176,10 @@
     {
       "label": "Trip Planner",
       "href": "/trip-planner/"
+    },
+    {
+      "label": "10-Day Itinerary",
+      "href": "/itineraries/10-day-china-itinerary/"
     }
   ],
   "navGroups": [],

@@ -1,0 +1,129 @@
+{
+  "title": "10 Day China Itinerary: Plan Around Your Visa-Free Days",
+  "description": "A 10 day China itinerary built around your visa-free days. Check your passport, see the day-by-day route, then draft your own plan with the trip planner.",
+  "h1": "10 Day China Itinerary: Built Around Your Visa-Free Days",
+  "heroText": "Ten days is enough for a first China trip, and two of China's visa-free routes can cover it: the 30-day visa-free entry waiver, with days to spare, and the 240-hour transit exemption, which is exactly ten days. The route below fits both — five days in Beijing, one morning high-speed rail leg, five days in Shanghai, flying out on day ten. Both rules were checked against official notices on 25 November 2026, and this is unofficial guidance: border officers decide entry case by case. Check your own passport first, then use this page as the worked example.",
+  "ctas": [
+    {
+      "label": "Check my passport",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Draft my 10 days",
+      "href": "/trip-planner/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "at-a-glance",
+      "title": "Which rules cover a 10-day stay",
+      "body": "Two entry routes can hold a ten-day itinerary. Either one works; which one applies to you depends on your passport and how you arrive. Both carry the same check date, 25 November 2026, and neither is official until an officer at the border says so.",
+      "items": [
+        {
+          "title": "30-day visa-free entry",
+          "body": "Passports from the waiver countries get up to 30 days per entry, so ten days fits with twenty to spare — no onward ticket to a third country required the way transit demands. If your passport is on the list, this is the simpler route for a 10-day trip, and the check date on your own result tells you the policy stood as of the day you looked."
+        },
+        {
+          "title": "240-hour transit without a visa",
+          "body": "Qualifying travelers entering China en route to a third country get a stay measured in hours, not days — 240 of them, which is ten days to the hour. A 10-day itinerary fits this window only if the hours between your admission stamp and your onward departure stay inside it, so the exact arrival and departure times matter more here than on the waiver route."
+        }
+      ]
+    },
+    {
+      "id": "three-steps",
+      "title": "Three steps to a 10-day plan that fits",
+      "body": "The order matters: know your days before you draft the route, not after you have booked around a guess.",
+      "items": [
+        {
+          "title": "Check your passport",
+          "body": "Pick your passport on the visa-free check and get a dated answer: whether it qualifies, under which rule, and for how many days. Thirty seconds, no sign-up, and the result shows the notice it rests on."
+        },
+        {
+          "title": "Confirm your days",
+          "body": "Read the number the result gives you. A passport on the 30-day waiver holds ten days easily; a passport traveling on 240-hour transit holds ten days exactly, and the check tells you which of the two you are planning around."
+        },
+        {
+          "title": "Draft the route",
+          "body": "Take your confirmed number to the trip planner, which turns it into a day-by-day draft — city sequence, daily plan, shareable link. For ten days it drafts Beijing and Shanghai with one rail leg, the same shape as the route on this page."
+        }
+      ]
+    },
+    {
+      "id": "before-after",
+      "title": "The same trip, planned two ways",
+      "body": "The difference between a 10-day itinerary that works and one that gets rebuilt mid-booking is one check. Here is the same traveler, before and after running it.",
+      "items": [
+        {
+          "title": "Before: the route drafted blind",
+          "body": "A traveler sketches a fourteen-day route — Beijing, Xi'an, Shanghai — and starts booking flights and hotels around it. Then a passport check returns the real number: ten days, on 240-hour transit. Xi'an comes out, the rail legs get redrawn, two hotel nights are written off, and the itinerary spends its life catching up to its own bookings."
+        },
+        {
+          "title": "After: the route planned around a dated result",
+          "body": "Same traveler, check first. The tool returns ten days with the notice and check date attached, the planner drafts to that exact number — Beijing, one rail leg, Shanghai, departure on day ten — and nothing needs cutting later. The draft exists before any money moves, and the share link holds the plan while flights get booked around it."
+        }
+      ]
+    },
+    {
+      "id": "day-by-day",
+      "title": "The 10 days, day by day",
+      "body": "This is the planner's own 10-day shape: two cities, one rail leg, no rushed day trips, and day ten spent leaving rather than sightseeing. If your check returns more or fewer than ten days, the planner adapts the route to your number rather than to this page's.",
+      "items": [
+        {
+          "title": "Days 1–2: Beijing arrival and the imperial core",
+          "body": "Land, settle, and keep day one deliberately light — jet lag is real and the transit clock, if you are on it, started at admission. Day two is the Forbidden City in the morning and the hutongs around it on foot in the afternoon."
+        },
+        {
+          "title": "Days 3–5: Beijing's wall and breathing room",
+          "body": "Day three goes to the Great Wall as a full day trip. Day four covers the Temple of Heaven and the Summer Palace without hurry. Day five is left half-open — a market, a park, or whatever the first four days taught you to want more of — because a 10-day route needs one unscheduled day in it."
+        },
+        {
+          "title": "Day 6: the rail leg south",
+          "body": "One morning high-speed train moves the trip from Beijing to Shanghai. No second city is added at ten days — the planner holds two cities here on purpose, so the afternoon still counts as travel time, not as a third check-in."
+        },
+        {
+          "title": "Days 7–9: Shanghai on foot",
+          "body": "The Bund and its river view first, the old town and Yu Garden after, then a day for the former French Concession's streets and coffee. Day nine stays in the city — Shanghai rewards wandering more than it rewards a rushed excursion."
+        },
+        {
+          "title": "Day 10: departure, counted as a stay day",
+          "body": "Day ten is inside your visa-free window until you are through the gate, so plan a calm morning and an airport-aligned exit. On the waiver route this costs you nothing; on 240-hour transit it is the day that decides whether you fit."
+        }
+      ]
+    },
+    {
+      "id": "window-practical",
+      "title": "Living inside the window",
+      "body": "Two practical things decide whether the ten days go smoothly: how your stay is actually counted at entry, and how you pay for everything once you are in.",
+      "items": [
+        {
+          "title": "How days are counted at entry",
+          "body": "Both the day you arrive and the day you leave count toward your stay, and on 240-hour transit the clock starts at your admission time, not the next morning — so an evening landing shortens the trip a day's worth before it begins. The check computes your window from your dates, but the officer at the border makes the final call, which is why the dated result and the entry stamp are worth comparing on arrival."
+        },
+        {
+          "title": "Paying as a tourist: Alipay and WeChat Pay",
+          "body": "Both apps let foreign visitors link an international card and pay QR codes the way locals do, and small vendors, taxis and ticket machines increasingly expect one or the other. Install and set up both before you fly, and carry some physical yuan as backup for the places where mobile networks fail."
+        }
+      ]
+    },
+    {
+      "id": "your-draft",
+      "title": "Your passport, your ten days",
+      "body": "The route above is one worked example built from the planner's own output. Your passport and your dates produce your own: run the check, take the number of days it returns to the trip planner, and the draft that comes back matches your window, not this page's. Right under that result, the planner offers a deep itinerary built out from the same draft — the details and prices show on your own result, where they belong, not here."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is 10 days enough for China?",
+      "answer": "Yes, for a two-city first visit — Beijing and Shanghai with one rail leg, as drafted above. It is not enough for the three-city classic with the wall, Xi'an and Shanghai done properly; stretching ten days over three cities is how every day ends up rushed. Match the route to the number your check returns, not the other way round."
+    },
+    {
+      "question": "Does a 10-day trip fit inside the 240-hour transit limit?",
+      "answer": "Only just, and only if you count hours rather than calendar days: 240 hours is ten days exactly, measured from your admission time to your onward departure. An itinerary of ten calendar days can tip over the limit if a late-evening arrival pairs with a late departure, so check your actual flight times against the window before booking — or travel on the 30-day waiver if your passport has it."
+    },
+    {
+      "question": "What happens if my visa-free stay is shorter than 10 days?",
+      "answer": "Then the 10-day route above does not fit and should not be forced into it. Run the check to see the number your passport actually gets: if it is fewer than ten, either trim the trip to the days you are granted, or apply for a Chinese visa in advance so the duration comes from the visa instead of the waiver. The planner drafts to whatever your confirmed number is."
+    }
+  ]
+}

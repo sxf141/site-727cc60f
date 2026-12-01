@@ -9,6 +9,7 @@ import { ContactPage } from "./ContactPage";
 import { PrivacyPage } from "./PrivacyPage";
 import { TermsPage } from "./TermsPage";
 import { TripPlannerPage } from "./TripPlannerPage";
+import { Itineraries10DayChinaPage } from "./Itineraries10DayChinaPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -26,5 +27,5 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
   "/trip-planner/": TripPlannerPage,
+  "/itineraries/10-day-china-itinerary/": Itineraries10DayChinaPage,
 };
-

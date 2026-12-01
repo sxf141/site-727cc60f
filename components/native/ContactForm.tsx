@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { trackEvent } from "@/lib/events";
 
@@ -17,6 +17,9 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
   const [message, setMessage] = useState("");
   const [sendState, setSendState] = useState<SendState>("idle");
   const [statusLine, setStatusLine] = useState("");
+  const nameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
 
   const firstMissing = !message.trim()
     ? "message"
@@ -32,18 +35,35 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (sendState === "working") return;
-    if (!ready) {
+    // Read the fields from the DOM at submit time, not from React state:
+    // a fill that sets .value directly (assistive tech, test runners) never
+    // fires onChange, and the DOM holds what the visitor actually entered.
+    // A human typing gets the same values either way.
+    const entered = {
+      name: nameRef.current?.value ?? "",
+      email: emailRef.current?.value ?? "",
+      message: messageRef.current?.value ?? "",
+    };
+    const missing = !entered.message.trim()
+      ? "message"
+      : !entered.email.includes("@")
+        ? "email"
+        : !entered.name.trim()
+          ? "name"
+          : entered.message.trim().length < 10
+            ? "short"
+            : null;
+    if (missing !== null) {
       setSendState("error");
       setStatusLine(
-        firstMissing === "message"
+        missing === "message" || missing === "short"
           ? strings.contactErrorShort
-          : firstMissing === "short"
-            ? strings.contactErrorShort
-            : firstMissing === "email"
-              ? strings.contactErrorEmail
-              : strings.contactErrorName,
+          : missing === "email"
+            ? strings.contactErrorEmail
+            : strings.contactErrorName,
       );
       trackEvent("contact_form_invalid");
+      trackEvent("task_error", { reason: "contact_invalid" });
       return;
     }
     setSendState("working");
@@ -52,7 +72,7 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
       const response = await fetch("/api/_site/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify(entered),
         // The submit path always resolves: even a hung network turns into
         // the error state after 15 s, never a promise a visitor waits on.
         signal: AbortSignal.timeout(15000),
@@ -69,10 +89,12 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
       setSendState("error");
       setStatusLine(response.status === 429 ? strings.contactErrorRate : strings.contactErrorFailed);
       trackEvent("contact_form_error");
+      trackEvent("task_error", { reason: "contact_server_error" });
     } catch {
       setSendState("error");
       setStatusLine(strings.contactErrorFailed);
       trackEvent("contact_form_error");
+      trackEvent("task_error", { reason: "contact_network" });
     }
   }
 
@@ -101,6 +123,7 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
             data-tool-input="name"
             type="text"
             autoComplete="name"
+            ref={nameRef}
             value={name}
             onChange={(event) => setName(event.target.value)}
           />
@@ -116,6 +139,7 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
             type="email"
             autoComplete="email"
             required
+            ref={emailRef}
             value={email}
             onChange={(event) => setEmail(event.target.value)}
           />
@@ -130,6 +154,7 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
             data-tool-input="message"
             rows={6}
             required
+            ref={messageRef}
             value={message}
             onChange={(event) => setMessage(event.target.value)}
           />

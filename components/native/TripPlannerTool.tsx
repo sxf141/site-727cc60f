@@ -43,6 +43,7 @@ export function TripPlannerTool({
       setOutcome(result);
       setState("error");
       trackEvent("trip_plan_error");
+      trackEvent("task_error", { reason: "trip_plan_invalid" });
       return;
     }
     setState("working");

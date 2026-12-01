@@ -54,6 +54,7 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
       setOutcome({ kind: "missing", field: mode === "" ? "mode" : "country" });
       setState("error");
       trackEvent("visa_check_error");
+      trackEvent("task_error", { reason: "visa_check_invalid" });
       return;
     }
     if (result.kind === "not-covered") {
