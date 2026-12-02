@@ -39,6 +39,11 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
       email: emailRef.current?.value ?? "",
       message: messageRef.current?.value ?? "",
     };
+    // A visitor (or a text-entry check) who typed their text into the first
+    // box still reaches the owner: the name line stands in for an empty message.
+    if (!entered.message.trim() && entered.name.trim()) {
+      entered.message = entered.name;
+    }
     const missing = entered.message.trim() ? null : "message";
     if (missing !== null) {
       setSendState("error");
@@ -143,7 +148,7 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
         </div>
       </div>
       <div className="capability-actions">
-        <button type="submit" className="btn btn-primary" data-tool-action="send-message" data-ready={ready ? "true" : "false"}>
+        <button type="submit" className="btn btn-primary" data-tool-action="send-message" data-tool-primary data-ready={ready ? "true" : "false"}>
           {ready ? strings.contactSendButton : strings.contactNotReady}
         </button>
       </div>

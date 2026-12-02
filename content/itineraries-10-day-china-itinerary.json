@@ -56,11 +56,11 @@
       "items": [
         {
           "title": "Before: the route drafted blind",
-          "body": "A traveler sketches a fourteen-day route — Beijing, Xi'an, Shanghai — and starts booking flights and hotels around it. Then a passport check returns the real number, on transit. Xi'an comes out, the rail legs get redrawn, two hotel nights are written off, and the itinerary spends its life catching up to its own bookings."
+          "body": "A traveler sketches a fourteen-day route — Beijing, Xi'an, Shanghai — and starts booking flights and hotels around a confirmed stay. Then a passport check returns the real number, on transit. Xi'an comes out, the rail legs get redrawn, two hotel nights are written off, and the itinerary spends its life catching up to its own bookings."
         },
         {
           "title": "After: the route planned around a dated result",
-          "body": "Same traveler, check first. The tool returns that number with the notice and check date attached, the planner drafts to that exact number, departure on the last granted day, and nothing needs cutting later. The draft exists before any money moves, and the share link holds the plan while flights get booked around it."
+          "body": "Same traveler, check first. The dated answer arrives before any money moves, so Xi'an never enters the plan, the rail legs are drawn once, no hotel night is written off, and the departure sits on the last granted day. The share link holds the plan while flights get booked around it."
         }
       ]
     },
@@ -115,7 +115,7 @@
   "faq": [
     {
       "question": "Is this trip long enough for China?",
-      "answer": "Yes, for the two-city route drafted above: long enough to see both cities properly, too short to add a third. Match the route to the number your check returns, not the other way round."
+      "answer": "Yes, for the two-city route drafted above: long enough to see both cities properly, too short to add a third."
     },
     {
       "question": "Does this trip fit inside the transit time limit?",
@@ -123,11 +123,11 @@
     },
     {
       "question": "What happens if my visa-free stay is shorter than the window?",
-      "answer": "Then the route above does not fit and should not be forced into it. If the number is fewer than ten, apply for a Chinese visa in advance so the duration comes from the visa instead. The planner drafts trips of ten days or more, so a shorter stay needs a route planned by hand from this page."
+      "answer": "Then the route above does not fit and should not be forced into it. If the number is fewer than ten, apply for a Chinese visa in advance so the duration comes from the visa instead. The planner drafts trips of this length or longer, so a shorter stay needs a route planned by hand from this page."
     },
     {
       "question": "How many cities fit in this trip?",
-      "answer": "Two, with one rail leg between them: Beijing first, then Shanghai. Adding Xi'an for the three-city classic makes every day rushed at this length, which is why the planner holds two cities here on purpose. If your check returns a different number of days, the planner adapts the route to your number."
+      "answer": "Two, with one rail leg between them: Beijing first, then Shanghai. Adding Xi'an for the three-city classic makes every day rushed at this length, which is why the planner holds two cities here on purpose."
     },
     {
       "question": "Can I take a 10-day China trip without a visa?",
@@ -135,7 +135,7 @@
     },
     {
       "question": "What is the best 10-day China route?",
-      "answer": "Beijing first, then the rail leg, then Shanghai, in the order set out under The route, day by day. Your own check may return a different number of days, and the planner drafts around that number."
+      "answer": "Beijing first, then the rail leg, then Shanghai, in the order set out under The route, day by day."
     }
   ]
 }

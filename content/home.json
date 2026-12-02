@@ -22,12 +22,12 @@
       "body": "One screen, one answer: pick, check, plan.",
       "steps": [
         {
-          "title": "Pick your passport and entry mode",
-          "body": "Pick your passport country and how you arrive: direct entry or transit with an onward ticket. Both open pre-filled."
+          "title": "Pick your passport",
+          "body": "Choose your passport country and how you arrive; the checker opens pre-filled."
         },
         {
-          "title": "Press check and read the stamp",
-          "body": "The check runs in your browser against a dated policy dataset; nothing is uploaded. You get the exemption, the maximum stay and the entry conditions, or a plain visa-required answer."
+          "title": "Press check",
+          "body": "Your exemption, maximum stay and entry conditions appear at once."
         },
         {
           "title": "Plan the days you got",

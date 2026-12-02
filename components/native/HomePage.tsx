@@ -76,7 +76,6 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             sections={content.sections}
             media={media}
             language={config.language}
-            pairings={[["how-it-works", "policy-summary"]]}
             extras={quickTable ? { "policy-summary": quickTable } : undefined}
           />
           {plannerSpec ? (
