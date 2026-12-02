@@ -1262,7 +1262,13 @@
     }
   ],
   "footerNote": "China Visa Free is an independent site run by its owner. It is not affiliated with any government, and its answers are information, not visa advice — confirm your case with a Chinese embassy or consulate before you book.",
+  "attribution": false,
   "analyticsTags": {
-    "ga4": "G-27SYSRB9N6"
+    "ga4": "G-27SYSRB9N6",
+    "clarity": "zmp7eenkr0",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "chinatips.app"
+    }
   }
 }
