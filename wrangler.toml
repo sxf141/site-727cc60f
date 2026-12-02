@@ -66,7 +66,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-6ac0ee85-e2f-site-727cc60f.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://chinatips.app"
 SHIPSITE_ENVIRONMENT = "production"
 
 # The visitors' database: separate from the preview's, recorded so both

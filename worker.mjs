@@ -93,6 +93,27 @@ export function httpsRedirectStatus(method) {
   return method === "GET" || method === "HEAD" ? 301 : 308;
 }
 
+// - A production Worker reached on its workers.dev host (a site that went
+//   live on its own domain) sends the visitor to the site's own origin:
+//   same path and query, 301, so search ranking and links move to the
+//   domain. No redirect when the site has no other origin configured (a
+//   workers.dev address is then its own origin) or when the request is
+//   already on that origin. Local hosts keep serving.
+export function domainRedirectFor(requestUrl, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production") return null;
+  let configured;
+  try { configured = new URL(env.NEXT_PUBLIC_SITE_URL || ""); } catch { return null; }
+  if (configured.protocol !== "https:") return null;
+  let url;
+  try { url = new URL(requestUrl); } catch { return null; }
+  const host = url.hostname.toLowerCase();
+  const targetHost = configured.hostname.toLowerCase();
+  if (host === targetHost) return null;
+  if (host === "localhost" || host.endsWith(".localhost") || /^[\d.]+$/.test(host) || host.startsWith("[")) return null;
+  const target = new URL(url.pathname + url.search, configured.origin);
+  return target.toString();
+}
+
 // - The asset layer's trailing-slash redirect (/pricing -> /pricing/) is a
 //   307, which says "temporary"; the slash URL is the canonical one for
 //   good, so the redirect says so (308 keeps the method like 307 does).
@@ -287,6 +308,10 @@ async function handleApiRequest(request, env, url) {
 
 export default {
   async fetch(request, env) {
+    const domainUrl = domainRedirectFor(request.url, env);
+    if (domainUrl) {
+      return new Response(null, { status: 301, headers: { Location: domainUrl, "Cache-Control": "public, max-age=3600" } });
+    }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) {
       const redirectHeaders = { Location: secureUrl, "Cache-Control": "public, max-age=3600" };
