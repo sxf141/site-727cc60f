@@ -23,15 +23,15 @@
       "steps": [
         {
           "title": "Enter your granted days",
-          "body": "One number: the days your passport check returned. It opens holding 10, so one press drafts something to react to."
+          "body": "The days your passport check returned; it opens holding 10, so one press drafts a plan."
         },
         {
           "title": "Get a city sequence and daily plan",
-          "body": "Short stays hold to one or two cities, longer ones add stops, and each day names its city and one or two concrete things to do — never ten."
+          "body": "Short stays hold to one or two cities; each day names its city and one or two things to do."
         },
         {
           "title": "Share the draft as a link",
-          "body": "The share link carries your day count, so anyone who opens it lands on the same plan, rebuilt on the spot."
+          "body": "The share link carries your day count, so anyone opening it lands on the same plan."
         }
       ]
     },
