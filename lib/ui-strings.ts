@@ -55,7 +55,7 @@ const primary = {
   plannerDaysLabel: "Your visa-free days",
   plannerDaysPlaceholder: "e.g. 14",
   plannerDraftButton: "Draft my itinerary",
-  plannerWorking: "Laying out the route…",
+  plannerWorking: "Drafting…",
   plannerNotReady: "Enter your visa-free days",
   plannerEmptyHint: "Type your visa-free days and press draft — the day-by-day plan lands here.",
   plannerPrivacyLine: "Drafted in your browser; the share link holds only the day count.",

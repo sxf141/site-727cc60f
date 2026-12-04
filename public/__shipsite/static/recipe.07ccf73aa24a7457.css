@@ -244,6 +244,11 @@ select[aria-invalid="true"], input[aria-invalid="true"], textarea[aria-invalid="
   animation: spin 700ms linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
+.btn-primary .spinner {
+  display: inline-block; width: 16px; height: 16px; margin-right: 8px;
+  border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.4); border-top-color: #fff;
+  vertical-align: -3px; animation: spin 700ms linear infinite;
+}
 
 /* Planner output */
 .route-line { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 var(--space-2); padding: 0; }

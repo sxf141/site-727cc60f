@@ -23,7 +23,7 @@ export function Itineraries10DayChinaPage({ content, config }: NativeRouteProps)
     "before-after": {
       src: "/images/passport-desk.png",
       alt: "Passports fanned over boarding passes on a grey fabric surface.",
-      caption: "Bookings come after the draft: flights planned around a confirmed ten days.",
+      caption: "Booking waits for the dated result: nothing is paid for before the check answers.",
     },
   };
 

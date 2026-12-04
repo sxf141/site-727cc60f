@@ -73,25 +73,32 @@ export function TripPlannerTool({
     const id = newAttemptId();
     emitToolJob("run", live);
     trackEvent("task_start", { attempt_id: id, tool: "trip-planner" });
-    const result = draftTrip(live);
-    if (result.status === "error") {
-      setOutcome(result);
-      setState("error");
-      trackEvent("trip_plan_error");
-      trackEvent("task_error", { reason: "trip_plan_invalid", attempt_id: id });
-      holdToolJob({ tool: "trip-planner", input: live, outcome: "failed", reason: "invalid_input", ms: 0 });
-      return;
-    }
+    // Busy first, compute after a yield: the synchronous draft never painted
+    // a working cue (QA orq_rim0nxu15h — the visitor could not tell the
+    // request was running). The button now shows "Drafting…" with a spinner
+    // and aria-busy before any result work starts.
     setState("working");
     trackEvent("trip_plan_started");
     timer.current = window.setTimeout(() => {
       timer.current = null;
-      setOutcome(result);
-      setState("success");
-      trackEvent("trip_plan_success");
-      trackEvent("task_complete", { attempt_id: id, outcome: "draft" });
-      holdToolJob({ tool: "trip-planner", input: live, outcome: "completed", ms: 400, numbers: { days: Number(days) } });
-    }, 420);
+      const result = draftTrip(live);
+      if (result.status === "error") {
+        setOutcome(result);
+        setState("error");
+        trackEvent("trip_plan_error");
+        trackEvent("task_error", { reason: "trip_plan_invalid", attempt_id: id });
+        holdToolJob({ tool: "trip-planner", input: live, outcome: "failed", reason: "invalid_input", ms: 0 });
+        return;
+      }
+      timer.current = window.setTimeout(() => {
+        timer.current = null;
+        setOutcome(result);
+        setState("success");
+        trackEvent("trip_plan_success");
+        trackEvent("task_complete", { attempt_id: id, outcome: "draft" });
+        holdToolJob({ tool: "trip-planner", input: live, outcome: "completed", ms: 420, numbers: { days: Number(days) } });
+      }, 420);
+    }, 0);
   }
 
   // A shared link opens with its plan already drafted.
@@ -182,14 +189,23 @@ export function TripPlannerTool({
           </div>
         </div>
         <div className="capability-actions">
-          <button type="submit" className="btn btn-primary" data-tool-action="draft-trip" data-ready={valid ? "true" : "false"} aria-busy={state === "working" ? true : undefined}>
-            {state === "working" ? t.plannerWorking : valid ? t.plannerDraftButton : t.plannerNotReady}
+          <button type="submit" className="btn btn-primary" data-tool-action="draft-trip" data-ready={valid ? "true" : "false"} aria-busy={state === "working" ? true : undefined} disabled={state === "working"}>
+            {state === "working" ? (
+              <>
+                <span className="spinner" aria-hidden="true" />
+                {t.plannerWorking}
+              </>
+            ) : valid ? (
+              t.plannerDraftButton
+            ) : (
+              t.plannerNotReady
+            )}
           </button>
         </div>
         <p className="fine">{t.plannerPrivacyLine}</p>
       </form>
 
-      <div data-tool-output id="cvf-plan-output">
+      <div data-tool-output id="cvf-plan-output" data-state={state}>
         {state === "idle" ? <p className="tool-hint">{t.plannerEmptyHint}</p> : null}
         {state === "working" ? (
           <p className="tool-progress" role="status">
