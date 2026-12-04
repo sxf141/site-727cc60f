@@ -126,7 +126,7 @@ export function DatedTable({ table, language }: { table: PageTable; language: st
 
 export function MediaFigure({ image, tall = false }: { image: PageImage; tall?: boolean }) {
   return (
-    <figure className={tall ? "media-fig media-fig--tall" : "media-fig"}>
+    <figure className={tall ? "media-fig media-fig--tall" : image.fit === "cover" ? "media-fig media-fig--cover" : "media-fig"}>
       <img src={image.src} alt={image.alt} loading="lazy" />
       {image.caption ? <figcaption>{image.caption}</figcaption> : null}
     </figure>

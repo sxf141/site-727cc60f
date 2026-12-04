@@ -39,10 +39,11 @@
         },
         {
           "title": "A privacy or deletion request",
-          "body": "Say what you sent us and when. We delete contact messages on request, as the [privacy policy](/privacy/) describes, and confirm the deletion in a reply.",
+          "body": "So we can find the message and delete it:",
           "points": [
             "What you sent and roughly when.",
-            "The email address you used, if you have it."
+            "The email address you used, if you have it.",
+            "We delete on request and confirm in a reply, as the [privacy policy](/privacy/) describes."
           ]
         }
       ]

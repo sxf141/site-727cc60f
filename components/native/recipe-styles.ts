@@ -390,6 +390,7 @@ select[aria-invalid="true"], input[aria-invalid="true"], textarea[aria-invalid="
 .media-fig { margin: 0; }
 .media-fig img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
 .media-fig--tall img { aspect-ratio: 2 / 1; object-fit: cover; }
+.media-fig--cover img { display: block; max-height: 520px; width: auto; margin-inline: auto; object-fit: cover; }
 .media-fig figcaption { padding-top: 8px; font-size: var(--type-small); color: var(--text-muted); }
 
 /* Legal doc */
@@ -416,7 +417,6 @@ select[aria-invalid="true"], input[aria-invalid="true"], textarea[aria-invalid="
   display: flex; flex-wrap: wrap; gap: 8px var(--space-4);
   justify-content: space-between; align-items: center;
   padding-block: var(--space-3) var(--space-4);
-  border-top: 1px solid rgba(236, 241, 242, 0.18);
 }
 .footer-small p { margin: 0; color: #B9C6CB; font-size: var(--type-small); }
 .footer-seal { display: inline-block; margin-left: 10px; vertical-align: middle; }
