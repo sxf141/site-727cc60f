@@ -139,6 +139,14 @@ select:focus-visible, input:focus-visible, textarea:focus-visible {
   border-right: 2px solid var(--text); border-bottom: 2px solid var(--text);
   transform: rotate(45deg);
 }
+/* Error states — red, not plain text (owner request). */
+.form-status { margin: 10px 0 0; min-height: 1.4em; }
+.form-status--error { color: var(--bad); font-weight: 600; }
+.form-status--error::before { content: "⚠ "; font-weight: 700; }
+select[aria-invalid="true"], input[aria-invalid="true"], textarea[aria-invalid="true"] {
+  border-color: var(--bad);
+  box-shadow: 0 0 0 1px var(--bad);
+}
 
 /* Header */
 .site-header { background: var(--surface); }

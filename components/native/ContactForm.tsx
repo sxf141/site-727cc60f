@@ -17,6 +17,10 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
   const [message, setMessage] = useState("");
   const [sendState, setSendState] = useState<SendState>("idle");
   const [statusLine, setStatusLine] = useState("");
+  // Which field the current error names, so the offending input is marked
+  // red (aria-invalid) until the visitor edits it (owner: the visitor had to
+  // guess which input the refusal referred to).
+  const [errorField, setErrorField] = useState<null | "message">(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
@@ -47,6 +51,7 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
     const missing = entered.message.trim() ? null : "message";
     if (missing !== null) {
       setSendState("error");
+      setErrorField("message");
       setStatusLine(strings.contactErrorShort);
       trackEvent("contact_form_invalid");
       trackEvent("task_error", { reason: "contact_invalid" });
@@ -142,8 +147,13 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
             rows={6}
             required
             ref={messageRef}
+            aria-invalid={errorField === "message" ? true : undefined}
+            aria-describedby={errorField === "message" ? "cvf-contact-status" : undefined}
             value={message}
-            onChange={(event) => setMessage(event.target.value)}
+            onChange={(event) => {
+              setMessage(event.target.value);
+              if (errorField === "message") setErrorField(null);
+            }}
           />
         </div>
       </div>
@@ -153,7 +163,7 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
         </button>
       </div>
       <div data-tool-output>
-        <p data-shipsite-status role="status" aria-live="polite" className="form-status">
+        <p id="cvf-contact-status" data-shipsite-status role="status" aria-live="polite" className={sendState === "error" ? "form-status form-status--error" : "form-status"}>
           {statusLine}
         </p>
       </div>

@@ -108,7 +108,7 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
     trackEvent("task_start", { attempt_id: id, tool: "visa-checker" });
     const result = truthfulEntry(liveCountry, liveMode);
     if (result.kind === "error") {
-      setOutcome({ kind: "missing", field: liveMode === "" ? "mode" : "country" });
+      setOutcome({ kind: "missing", field: liveCountry === "" ? "country" : "mode" });
       setState("error");
       trackEvent("visa_check_error");
       trackEvent("task_error", { reason: "visa_check_invalid", attempt_id: id });

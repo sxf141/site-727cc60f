@@ -1266,6 +1266,7 @@
   "analyticsTags": {
     "ga4": "G-27SYSRB9N6",
     "clarity": "zmp7eenkr0",
+    "cloudflare": "2d5944d553ed4a449e1a16cf6f9215af",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "chinatips.app"
