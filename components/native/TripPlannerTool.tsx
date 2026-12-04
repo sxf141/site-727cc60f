@@ -182,8 +182,8 @@ export function TripPlannerTool({
           </div>
         </div>
         <div className="capability-actions">
-          <button type="submit" className="btn btn-primary" data-tool-action="draft-trip" data-ready={valid ? "true" : "false"}>
-            {valid ? t.plannerDraftButton : t.plannerNotReady}
+          <button type="submit" className="btn btn-primary" data-tool-action="draft-trip" data-ready={valid ? "true" : "false"} aria-busy={state === "working" ? true : undefined}>
+            {state === "working" ? t.plannerWorking : valid ? t.plannerDraftButton : t.plannerNotReady}
           </button>
         </div>
         <p className="fine">{t.plannerPrivacyLine}</p>

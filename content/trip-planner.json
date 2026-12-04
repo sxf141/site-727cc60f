@@ -58,14 +58,23 @@
       "id": "money-basics",
       "title": "Money in your pocket",
       "body": "Two apps decide whether you can pay for anything in China, and both are set up before you fly.",
+      "table": {
+        "caption": "How visitors pay in China",
+        "columns": ["Method", "What it covers", "Set up"],
+        "rows": [
+          { "cells": ["Alipay / WeChat Pay", "QR codes everywhere: small vendors, taxis, ticket machines", "Link an international card before you fly"] },
+          { "cells": ["Foreign cards", "Hotels, large stores, bank counters", "Nothing; expect exceptions"] },
+          { "cells": ["Physical yuan", "Backup when mobile networks fail", "Withdraw a small amount on arrival"] }
+        ]
+      },
       "items": [
         {
           "title": "Alipay and WeChat Pay",
-          "body": "Both take an international card and pay QR codes the way locals do; small vendors, taxis and ticket machines increasingly expect one or the other."
+          "body": "Both take an international card and pay QR codes the way locals do."
         },
         {
           "title": "Cash still works",
-          "body": "Hotels, large stores and banks take foreign cards, but carry some physical yuan for where mobile networks fail."
+          "body": "Hotels, large stores and banks take foreign cards; carry some yuan for where mobile networks fail."
         }
       ]
     },

@@ -31,11 +31,10 @@ export function TripPlannerPage({ route, content, config }: NativeRouteProps) {
         </a>
         <SiteHeader config={config} />
         <main id="main">
-          <section className="container hero" aria-labelledby="page-title">
+          <section className="container hero hero--home" aria-labelledby="page-title">
             <div className="hero-head">
               <h1 id="page-title">{content.h1}</h1>
             </div>
-            <div className="hero-tool">{spec ? <TripPlannerTool spec={spec} strings={t} /> : null}</div>
             <div className="hero-lede">
               <p className="lede">{renderInline(content.heroText, "hero")}</p>
               <div className="hero-ctas">
@@ -46,6 +45,7 @@ export function TripPlannerPage({ route, content, config }: NativeRouteProps) {
                 ))}
               </div>
             </div>
+            <div className="hero-tool">{spec ? <TripPlannerTool spec={spec} strings={t} /> : null}</div>
           </section>
           <ContentSections sections={content.sections} media={media} language={config.language} />
           <FaqList faq={content.faq} language={config.language} closing={{ line: "Your day count is all the planner needs.", label: "Draft my itinerary", href: "#plan" }} />

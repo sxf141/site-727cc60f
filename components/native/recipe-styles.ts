@@ -215,7 +215,7 @@ select[aria-invalid="true"], input[aria-invalid="true"], textarea[aria-invalid="
   padding-block: 44px 0;
   gap: var(--space-3);
 }
-.hero--home .hero-rest { max-width: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px var(--space-3); }
+.hero--home .hero-rest { max-width: 68ch; display: flex; flex-wrap: wrap; align-items: center; gap: 8px var(--space-3); }
 
 /* Tool card — the counter window. One bounded white surface; the answer
    lands inside it. */
