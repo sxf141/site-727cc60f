@@ -22,11 +22,11 @@
       "items": [
         {
           "title": "30-day visa-free entry",
-          "body": "Passports from the waiver countries get up to that many days per entry, so this trip fits with twenty days to spare, and no onward ticket to a third country is required the way transit demands. If your passport is on the list, this is the simpler route."
+          "body": "Passports from the waiver countries get up to that many days per entry — this trip fits with twenty days to spare, and no onward third-country ticket. The simpler route, if your passport is on the list."
         },
         {
           "title": "240-hour transit without a visa",
-          "body": "Qualifying travelers entering China en route to a third country get a stay measured in hours, not days. This trip fits only if the hours between your admission stamp and your onward departure stay inside it, so exact arrival and departure times matter more here than on the waiver route."
+          "body": "Travelers entering China en route to a third country get a stay measured in hours, so exact arrival and departure times matter more here than on the waiver route."
         }
       ]
     },
@@ -56,11 +56,11 @@
       "items": [
         {
           "title": "Before: the route drafted blind",
-          "body": "A traveler sketches a fourteen-day route — Beijing, Xi'an, Shanghai — and starts booking flights and hotels around a confirmed stay. Then a passport check returns the real number, on transit. Xi'an comes out, the rail legs get redrawn, two hotel nights are written off, and the itinerary spends its life catching up to its own bookings."
+          "body": "A fourteen-day sketch — Beijing, Xi'an, Shanghai — booked first, then a check returns transit and 240 hours: Xi'an comes out, rail legs get redrawn, two hotel nights are written off."
         },
         {
           "title": "After: the route planned around a dated result",
-          "body": "Same traveler, check first. The dated answer arrives before any money moves, so Xi'an never enters the plan, the rail legs are drawn once, no hotel night is written off, and the departure sits on the last granted day. The share link holds the plan while flights get booked around it."
+          "body": "Same traveler, check first. No money moves until the dated answer arrives, so Xi'an never enters the plan, no hotel night is written off, and the share link holds the plan while flights get booked around it."
         }
       ]
     },
@@ -75,7 +75,7 @@
         },
         {
           "title": "Days 3–5: Beijing's wall and breathing room",
-          "body": "Day three goes to the Great Wall as a full day trip. Day four covers the Temple of Heaven and the Summer Palace without hurry. Day five is left half-open — a market, a park, or whatever the first four days taught you to want more of — because the route needs one unscheduled day in it."
+          "body": "Day three goes to the Great Wall as a full day trip; day four covers the Temple of Heaven and the Summer Palace; day five stays half-open, because the route needs one unscheduled day in it."
         },
         {
           "title": "Day 6: the rail leg south",
@@ -83,7 +83,7 @@
         },
         {
           "title": "Days 7–9: Shanghai on foot",
-          "body": "The Bund and its river view first, the old town and Yu Garden after, then a day for the former French Concession's streets and coffee. Day nine stays in the city — Shanghai rewards wandering more than it rewards a rushed excursion."
+          "body": "The Bund first, the old town and Yu Garden after, then a day for the former French Concession's streets — Shanghai rewards wandering more than a rushed excursion."
         },
         {
           "title": "Last day: departure, counted as a stay day",
@@ -94,15 +94,15 @@
     {
       "id": "window-practical",
       "title": "Living inside the window",
-      "body": "Two practical things decide whether the stay goes smoothly: how your stay is counted at entry, and how you pay for everything once you are in.",
+      "body": "Two practical things decide whether the stay goes smoothly: how your stay is counted at entry, and how you handle money once you are in. Edge cases — late-evening arrivals, stays shorter than ten days — are answered under Common questions below.",
       "items": [
         {
           "title": "How days are counted at entry",
-          "body": "Both the day you arrive and the day you leave count toward your stay, and on transit the clock starts at your admission time, not the next morning, so an evening landing shortens the trip by most of a day before it begins. The check works from your passport and how you arrive, but the officer at the border makes the final call, so compare your dated result with the entry stamp on arrival."
+          "body": "Both your arrival and departure day count toward the stay, and on transit the clock starts at your admission time, not the next morning — an evening landing costs most of a day. The border officer makes the final call, so compare your dated result with the entry stamp on arrival."
         },
         {
           "title": "Paying as a tourist: Alipay and WeChat Pay",
-          "body": "Both apps let foreign visitors link an international card and pay QR codes the way locals do, and small vendors, taxis and ticket machines increasingly expect one or the other. Install and set up both before you fly, and carry some physical yuan as backup for the places where mobile networks fail."
+          "body": "Link an international card to both apps before you fly — small vendors, taxis and ticket machines increasingly expect one or the other — and carry some physical yuan as backup."
         }
       ]
     },
