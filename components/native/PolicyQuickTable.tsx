@@ -39,7 +39,12 @@ export function PolicyQuickTable({
   const visible = picked ? rows.filter((row) => row.value === picked) : rows;
 
   return (
-    <figure className="quick-table">
+    <details className="quick-table-toggle">
+      {/* Collapsed by default: the home keeps its decision content above the
+          fold of the page's own length budget (B7); the per-passport
+          reference stays one click away, not deleted. */}
+      <summary>Browse every passport's route in the quick reference</summary>
+      <figure className="quick-table">
       <div className="quick-table-filter">
         <label className="field-label" htmlFor="cvf-quick-country">
           {t.visaCountryLabel}
@@ -92,6 +97,7 @@ export function PolicyQuickTable({
         {" · "}
         <a href="https://en.nia.gov.cn/">{t.visaQuickSourceNia}</a>.
       </figcaption>
-    </figure>
+      </figure>
+    </details>
   );
 }

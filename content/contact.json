@@ -19,24 +19,22 @@
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "Every message kind below needs slightly different details. Include the ones listed and the answer comes faster.",
+      "body": "Include the details listed under your message kind and the answer comes faster.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Include these and the answer comes faster:",
+          "body": "So we can correct the record it came from:",
           "points": [
-            "Your passport country, entry mode and the duration the tool showed.",
-            "The days you expected instead.",
-            "The record's last-checked date, printed under your result, tells us which record to correct."
+            "Your passport country, entry mode, the duration shown.",
+            "The days you expected, and the last-checked date under your result."
           ]
         },
         {
           "title": "A missing feature or a trip-planning gap",
-          "body": "Tell us what you were trying to plan:",
+          "body": "What you were trying to plan:",
           "points": [
-            "How many visa-free days you had.",
-            "What you wanted to see.",
-            "If a [trip planner](/trip-planner/) template missed a city or a day, name it."
+            "How many visa-free days you had, what you wanted to see.",
+            "A city or day a [trip planner](/trip-planner/) template missed, by name."
           ]
         },
         {

@@ -107,11 +107,7 @@
   "faq": [
     {
       "question": "Has China's visa-free entry widened recently?",
-      "answer": "Yes, every year since 2024: more passports added, stays extended, the 10-day transit route expanded to 57 countries. Foreigners made 23.72 million visa-free entries into China in January–August 2026 alone. The direction has been one-way so far."
-    },
-    {
-      "question": "What is the difference between visa-free entry and transit visa free?",
-      "answer": "The conditions differ more than the days do. Transit visa free requires a confirmed onward booking to a third country or region and set open ports of entry and exit; the 30-day route has no onward-ticket condition and allows normal travel across the country."
+      "answer": "Yes, every year since 2024: more passports added, stays extended, the 10-day transit route expanded to 57 countries. Foreigners made 23.72 million visa-free entries into China in January–August 2026 alone."
     },
     {
       "question": "How do I count my visa-free days?",
@@ -119,11 +115,7 @@
     },
     {
       "question": "Is this an official government source?",
-      "answer": "No. China Visa Free is an independent site run by its owner. It tracks published visa policy, but it issues no visas and its answers are not legal advice; confirm with an official Chinese mission before you book."
-    },
-    {
-      "question": "Does the check send my passport details anywhere?",
-      "answer": "No. Your inputs never leave the device, there is no account, and nothing is stored about you: your passport country and entry mode are read once to build the answer on the spot."
+      "answer": "No. China Visa Free is an independent site that tracks published visa policy; it issues no visas and its answers are not legal advice. The [China trip planner](/trip-planner/) answers how to turn your days into a route, and our [contact page](/contact/) takes corrections."
     }
   ],
   "schema": {
