@@ -70,7 +70,7 @@
       "copyContractRef": "copy:cfed2618cf9f81941b277efa453008afca90e62515d3f9dceca1a0c28baeddee",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-29"
+      "lastModified": "2026-12-03"
     },
     {
       "path": "/contact/",
@@ -98,7 +98,7 @@
       "copyContractRef": "copy:06a56e6bd6d91c67cc3c6e68c4d2442db93922e7c3caa20feafc08bbc19fd6ea",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-29"
+      "lastModified": "2026-12-03"
     },
     {
       "path": "/privacy/",
@@ -154,7 +154,7 @@
       "copyContractRef": "copy:864228d6de3ef53320b6fd2d6290931f1a40623354c92509f0c9f6afe08b1859",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-29"
+      "lastModified": "2026-12-03"
     },
     {
       "path": "/itineraries/10-day-china-itinerary/",
