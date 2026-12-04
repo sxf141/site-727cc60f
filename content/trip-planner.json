@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How the planner works",
-      "body": "",
+      "body": "Most planners start from the places they sell; this China trip planner starts from the entry days your passport actually gets — the stays listed in the [visa exemption guide](https://www.chinahighlights.com/travelguide/visa-application/china-visa-exemption.htm) — and fits the route to them.",
       "steps": [
         {
           "title": "Enter your granted days",
@@ -46,7 +46,7 @@
         },
         {
           "title": "15-day first visit",
-          "body": "Beijing, Xi’an and Shanghai, north to south, with slack for delays."
+          "body": "Beijing, Xi’an and Shanghai, north to south, with slack for delays. Book the intercity legs yourself on [China Railway 12306](https://www.12306.cn/en/), the official ticketing site."
         },
         {
           "title": "30-day deep trip",
@@ -88,7 +88,7 @@
         "rows": [
           { "cells": ["A fixed range", "Trips run from 10 days up to the longest stay China's visa-free routes grant. Anything outside gets an inline answer, not a padded draft."] },
           { "cells": ["No bookings", "It plans; it does not book. Trains, hotels and tickets are bought on the services that sell them."] },
-          { "cells": ["Not official advice", "Stay lengths come from dated policy records, but border officers decide entry case by case, as the [terms of use](/terms/) explain. Confirm with a Chinese embassy or consulate before booking flights."] },
+          { "cells": ["Not official advice", "Stay lengths come from dated policy records published by the [National Immigration Administration](https://en.nia.gov.cn/), but border officers decide entry case by case, as the [terms of use](/terms/) explain. Confirm with a Chinese embassy or consulate before booking flights."] },
           { "cells": ["Policy can change", "The current notice runs through 31 December 2026; no 2027 extension was announced as of 25 November 2026. Re-check near the expiry date."] }
         ]
       }

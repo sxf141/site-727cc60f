@@ -8,7 +8,7 @@
 // so a visitor can turn their stamped days into a draft without leaving /.
 import type { PageImage } from "@/lib/content";
 import { renderInline } from "./ContentSections";
-import { ContentSections, FaqList } from "./ContentSections";
+import { ContentSections, FaqList, MediaFigure } from "./ContentSections";
 import { SiteFooter, SiteHeader, chromeFontClass } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -30,13 +30,25 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
   const heroLede = restFrom > 0 ? content.heroText.slice(0, restFrom).trimEnd() : content.heroText;
   const heroRest = restFrom > 0 ? content.heroText.slice(restFrom) : "";
 
-  // The composition's one media moment: the place the rules lead to.
+  // The composition's media moments: the place the rules lead to beside the
+  // "why", the planner's rail under the planner card, and the arrivals hall
+  // as the page's full-width band.
   const media: Record<string, PageImage> = {
     "why-this-site": {
       src: "/images/shanghai-skyline.png",
       alt: "The Shanghai skyline across the river at dusk, tower lights coming on.",
       caption: "Shanghai — where most first visa-free trips finish.",
     },
+  };
+  const plannerRail: PageImage = {
+    src: "/images/planner-rail.png",
+    alt: "A high-speed train pulling out of a station platform in China.",
+    caption: "The Beijing–Shanghai leg the 10-day template rides, booked on the official site.",
+  };
+  const heroGate: PageImage = {
+    src: "/images/hero-gate.png",
+    alt: "The arrivals hall of a Chinese airport at the border-control gates.",
+    caption: "Arrivals: the entry mode you pick here is the queue you join there.",
   };
 
   // The quick reference hangs inside the policy-at-a-glance section, fed by
@@ -81,6 +93,10 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
               <div className="container">
                 <h2 id="plan-home-title">{plannerSpec.title}</h2>
                 <TripPlannerTool spec={plannerSpec} strings={t} heading={false} />
+                <div className="media-duo">
+                  <MediaFigure image={plannerRail} band />
+                  <MediaFigure image={heroGate} band />
+                </div>
               </div>
             </section>
           ) : null}
