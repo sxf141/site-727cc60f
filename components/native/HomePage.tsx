@@ -51,13 +51,15 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
         </a>
         <SiteHeader config={config} />
         <main id="main">
-          <section className="container hero" aria-labelledby="page-title">
+          <section className="container hero hero--home" aria-labelledby="page-title">
             <div className="hero-head">
               <h1 id="page-title">{content.h1}</h1>
             </div>
-            <div className="hero-tool">{spec ? <VisaChecker spec={spec} strings={t} /> : null}</div>
             <div className="hero-lede">
               <p className="lede">{renderInline(heroLede, "hero")}</p>
+            </div>
+            <div className="hero-tool">{spec ? <VisaChecker spec={spec} strings={t} /> : null}</div>
+            <div className="hero-rest">
               <div className="hero-ctas">
                 {content.ctas.map((cta) => (
                   <a key={cta.href} href={cta.href}>
@@ -65,12 +67,8 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
                   </a>
                 ))}
               </div>
+              {heroRest ? <p>{renderInline(heroRest, "hero-rest")}</p> : null}
             </div>
-            {heroRest ? (
-              <div className="hero-rest">
-                <p>{renderInline(heroRest, "hero-rest")}</p>
-              </div>
-            ) : null}
           </section>
           <ContentSections
             sections={content.sections}

@@ -206,6 +206,16 @@ select[aria-invalid="true"], input[aria-invalid="true"], textarea[aria-invalid="
 .hero-ctas a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 600; }
 .hero-rest { grid-area: rest; max-width: 72ch; color: var(--ink-soft); }
 .hero-rest p { margin: 0; }
+/* Home hero — the checker is the subject of the first screen: two-line
+   headline, one sentence, then the full-width tool; badges and the rest of
+   the lead move below it (owner request). */
+.hero--home {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "lede" "tool" "rest";
+  padding-block: 44px 0;
+  gap: var(--space-3);
+}
+.hero--home .hero-rest { max-width: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px var(--space-3); }
 
 /* Tool card — the counter window. One bounded white surface; the answer
    lands inside it. */
