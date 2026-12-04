@@ -452,6 +452,8 @@ select[aria-invalid="true"], input[aria-invalid="true"], textarea[aria-invalid="
 /* Owner request: the home "Common questions" block reads as one centred
    column, about 720-800px wide, instead of a left-aligned column with the
    right half of the row empty. */
+.card-points { margin: 0.35rem 0 0; padding-left: 1.1rem; }
+.card-points li { margin-top: 0.3rem; }
 .reading-col-faq { max-width: 48rem; text-align: left; }
 .reading-col-faq h2 { text-align: center; }
 @media (max-width: 720px) { .reading-col-faq { max-width: 100%; } }

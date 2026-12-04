@@ -152,6 +152,13 @@ function Cards({ section, doc }: { section: PageSection; doc: boolean }) {
         <li className="card" key={i}>
           <h3>{item.title}</h3>
           <p>{renderInline(item.body, `${section.id}-i${i}`)}</p>
+          {item.points?.length ? (
+            <ul className="card-points">
+              {item.points.map((point, j) => (
+                <li key={j}>{renderInline(point, `${section.id}-i${i}-p${j}`)}</li>
+              ))}
+            </ul>
+          ) : null}
         </li>
       ))}
     </ul>

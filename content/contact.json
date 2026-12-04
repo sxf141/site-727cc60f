@@ -23,15 +23,29 @@
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Say your passport country, your entry mode, and the visa free duration the tool showed you, plus the days you expected. The policy record behind your answer carries a last-checked date, and that date tells us which record to correct."
+          "body": "Include these and the answer comes faster:",
+          "points": [
+            "Your passport country, entry mode and the duration the tool showed.",
+            "The days you expected instead.",
+            "The record's last-checked date, printed under your result, tells us which record to correct."
+          ]
         },
         {
           "title": "A missing feature or a trip-planning gap",
-          "body": "Tell us what you were trying to plan. If the [trip planner](/trip-planner/) template missed a city or a day of your trip, say how many visa-free days you had and what you wanted to see."
+          "body": "Tell us what you were trying to plan:",
+          "points": [
+            "How many visa-free days you had.",
+            "What you wanted to see.",
+            "If a [trip planner](/trip-planner/) template missed a city or a day, name it."
+          ]
         },
         {
           "title": "A privacy or deletion request",
-          "body": "Say what you sent us and when. We delete contact messages on request, as the [privacy policy](/privacy/) describes, and confirm the deletion in a reply."
+          "body": "Say what you sent us and when. We delete contact messages on request, as the [privacy policy](/privacy/) describes, and confirm the deletion in a reply.",
+          "points": [
+            "What you sent and roughly when.",
+            "The email address you used, if you have it."
+          ]
         }
       ]
     },
