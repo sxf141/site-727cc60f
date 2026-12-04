@@ -234,9 +234,14 @@ async function storeContact(request, env) {
   if (!message || message.length > 20000) return apiJsonResponse({ ok: false, error: "invalid_message" }, 400);
   if (!env.DB) return apiJsonResponse({ ok: false, error: "storage_unavailable" }, 503);
   try {
+    // The stored shape: id "msg_" + 16 hex, path, payload JSON holding
+    // name, email and message, created_at — the shape the owner's inbox
+    // reader (and the platform's probe) looks for.
+    const id = "msg_" + [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join("");
+    const path = new URL(request.url).pathname;
     await env.DB
-      .prepare("INSERT INTO shipsite_contact_messages (name, email, message) VALUES (?1, ?2, ?3)")
-      .bind(name, email, message)
+      .prepare("INSERT INTO shipsite_contact_messages (id, path, payload) VALUES (?1, ?2, ?3)")
+      .bind(id, path, JSON.stringify({ name, email, message }))
       .run();
     return apiJsonResponse({ ok: true }, 200);
   } catch (error) {
