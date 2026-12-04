@@ -64,6 +64,8 @@ const primary = {
   plannerSequenceLabel: "City sequence",
   plannerNightsUnit: "nights",
   plannerShareLink: "Copy share link",
+  plannerDownload: "Download draft (.txt)",
+  plannerDownloaded: "Draft saved to your downloads.",
   plannerShareCopied: "Share link copied — paste it to your travel companions.",
   plannerShareFailed: "Could not copy automatically — select the link text and copy it.",
 

@@ -150,6 +150,32 @@ export function TripPlannerTool({
     }
   }
 
+  // The draft leaves the tool as a real file: a plain-text itinerary the
+  // visitor can keep offline. The browser builds the file from live state —
+  // nothing is fetched from a server — and the export is recorded like any
+  // other download.
+  function downloadDraft() {
+    if (!draft) return;
+    const lines: string[] = [
+      `${draft.days}-day China trip draft`,
+      ...draft.cities.map((c) => `${c.name} — ${c.nights} nights`),
+      "",
+      ...draft.rows.map((r) => `Day ${r.day} — ${r.city}: ${r.text}`),
+    ];
+    const blob = new Blob([lines.join("\n") + "\n"], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `china-trip-draft-${draft.days}d.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    emitToolJob("download");
+    setShareMessage(t.plannerDownloaded);
+    trackEvent("export", { format: "txt", days: String(draft.days) });
+  }
+
   return (
     <section
       className="tool-card"
@@ -243,6 +269,9 @@ export function TripPlannerTool({
               ))}
             </ol>
             <div className="share-row">
+              <button type="button" className="btn-quiet" data-tool-action="download-plan" onClick={downloadDraft} disabled={!draft}>
+                {t.plannerDownload}
+              </button>
               <button type="button" className="btn-quiet" onClick={copyShare}>
                 {t.plannerShareLink}
               </button>
