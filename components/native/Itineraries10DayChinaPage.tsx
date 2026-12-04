@@ -23,7 +23,7 @@ export function Itineraries10DayChinaPage({ content, config }: NativeRouteProps)
     "before-after": {
       src: "/images/passport-desk.png",
       alt: "Passports fanned over boarding passes on a grey fabric surface.",
-      caption: "Bookings come after the draft: flights planned around a confirmed ten days.",
+      caption: "Booking waits for the dated result: nothing is paid for before the check answers.",
     },
   };
 
@@ -54,7 +54,7 @@ export function Itineraries10DayChinaPage({ content, config }: NativeRouteProps)
             </div>
           </section>
           <ContentSections sections={content.sections} media={media} language={config.language} />
-          <FaqList faq={content.faq} language={config.language} closing={{ line: "Start from the days your passport really gets.", label: "Check my passport", href: "/" }} />
+          <FaqList faq={content.faq} language={config.language} centred closing={{ line: "Start from the days your passport really gets.", label: "Check my passport", href: "/" }} />
         </main>
         <UpdatedLine config={config} />
         <SiteFooter config={config} />

@@ -215,7 +215,7 @@ select[aria-invalid="true"], input[aria-invalid="true"], textarea[aria-invalid="
   padding-block: 44px 0;
   gap: var(--space-3);
 }
-.hero--home .hero-rest { max-width: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px var(--space-3); }
+.hero--home .hero-rest { max-width: 68ch; display: flex; flex-wrap: wrap; align-items: center; gap: 8px var(--space-3); }
 
 /* Tool card — the counter window. One bounded white surface; the answer
    lands inside it. */
@@ -257,6 +257,11 @@ select[aria-invalid="true"], input[aria-invalid="true"], textarea[aria-invalid="
   animation: spin 700ms linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
+.btn-primary .spinner {
+  display: inline-block; width: 16px; height: 16px; margin-right: 8px;
+  border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.4); border-top-color: #fff;
+  vertical-align: -3px; animation: spin 700ms linear infinite;
+}
 
 /* Planner output */
 .route-line { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 var(--space-2); padding: 0; }
@@ -460,6 +465,8 @@ select[aria-invalid="true"], input[aria-invalid="true"], textarea[aria-invalid="
 /* Owner request: the home "Common questions" block reads as one centred
    column, about 720-800px wide, instead of a left-aligned column with the
    right half of the row empty. */
+.card-points { margin: 0.35rem 0 0; padding-left: 1.1rem; }
+.card-points li { margin-top: 0.3rem; }
 .reading-col-faq { max-width: 48rem; text-align: left; }
 .reading-col-faq h2 { text-align: center; }
 @media (max-width: 720px) { .reading-col-faq { max-width: 100%; } }
