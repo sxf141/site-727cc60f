@@ -62,7 +62,7 @@ export function TripPlannerTool({
     setState("idle");
   }
 
-  function run(value: string, form?: HTMLFormElement) {
+  function run(value: string, form?: HTMLFormElement, emit = true) {
     if (state === "working") return;
     // The live field is the truth at submit (a cleared or pasted value that
     // reached the DOM without React's onChange is read here).
@@ -70,46 +70,53 @@ export function TripPlannerTool({
     if (live !== value) setDays(live);
     if (timer.current) window.clearTimeout(timer.current);
     setOutcome(null);
-    const id = newAttemptId();
-    emitToolJob("run", live);
-    trackEvent("task_start", { attempt_id: id, tool: "trip-planner" });
+    const id = emit ? newAttemptId() : "";
+    if (emit) emitToolJob("run", live);
+    if (emit) trackEvent("task_start", { attempt_id: id, tool: "trip-planner" });
     // Busy first, compute after a yield: the synchronous draft never painted
     // a working cue (QA orq_rim0nxu15h — the visitor could not tell the
     // request was running). The button now shows "Drafting…" with a spinner
     // and aria-busy before any result work starts.
     setState("working");
-    trackEvent("trip_plan_started");
+    if (emit) trackEvent("trip_plan_started");
     timer.current = window.setTimeout(() => {
       timer.current = null;
       const result = draftTrip(live);
       if (result.status === "error") {
         setOutcome(result);
         setState("error");
-        trackEvent("trip_plan_error");
-        trackEvent("task_error", { reason: "trip_plan_invalid", attempt_id: id });
-        holdToolJob({ tool: "trip-planner", input: live, outcome: "failed", reason: "invalid_input", ms: 0 });
+        if (emit) {
+          trackEvent("trip_plan_error");
+          trackEvent("task_error", { reason: "trip_plan_invalid", attempt_id: id });
+          holdToolJob({ tool: "trip-planner", input: live, outcome: "failed", reason: "invalid_input", ms: 0 });
+        }
         return;
       }
       timer.current = window.setTimeout(() => {
         timer.current = null;
         setOutcome(result);
         setState("success");
-        trackEvent("trip_plan_success");
-        trackEvent("task_complete", { attempt_id: id, outcome: "draft" });
-        holdToolJob({ tool: "trip-planner", input: live, outcome: "completed", ms: 420, numbers: { days: Number(days) } });
+        if (emit) {
+          trackEvent("trip_plan_success");
+          trackEvent("task_complete", { attempt_id: id, outcome: "draft" });
+          holdToolJob({ tool: "trip-planner", input: live, outcome: "completed", ms: 420, numbers: { days: Number(days) } });
+        }
       }, 420);
     }, 0);
   }
 
-  // A shared link opens with its plan already drafted.
+  // The page opens with a real draft on screen: the visible default (10 days)
+  // is computed on load so the first screen shows the result, not an empty
+  // hint (QA tool-no-answer-on-arrival). A shared link's day count takes its
+  // place. The automatic first draft is not a visitor action, so it emits no
+  // analytics events.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const hash = window.location.hash.match(/days=(\d+)/);
     const shared = params.get("days") ?? (hash ? hash[1] : null);
-    if (shared && /^\d+$/.test(shared)) {
-      setDays(shared);
-      run(shared);
-    }
+    const initial = shared && /^\d+$/.test(shared) ? shared : "10";
+    setDays(initial);
+    run(initial, undefined, false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

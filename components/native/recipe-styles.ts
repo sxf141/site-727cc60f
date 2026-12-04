@@ -416,7 +416,6 @@ select[aria-invalid="true"], input[aria-invalid="true"], textarea[aria-invalid="
   display: flex; flex-wrap: wrap; gap: 8px var(--space-4);
   justify-content: space-between; align-items: center;
   padding-block: var(--space-3) var(--space-4);
-  border-top: 1px solid rgba(236, 241, 242, 0.18);
 }
 .footer-small p { margin: 0; color: #B9C6CB; font-size: var(--type-small); }
 .footer-seal { display: inline-block; margin-left: 10px; vertical-align: middle; }
