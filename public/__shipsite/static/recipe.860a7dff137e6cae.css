@@ -377,6 +377,7 @@ select[aria-invalid="true"], input[aria-invalid="true"], textarea[aria-invalid="
 .media-fig { margin: 0; }
 .media-fig img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
 .media-fig--tall img { aspect-ratio: 2 / 1; object-fit: cover; }
+.media-fig--cover img { display: block; max-height: 520px; width: auto; margin-inline: auto; object-fit: cover; }
 .media-fig figcaption { padding-top: 8px; font-size: var(--type-small); color: var(--text-muted); }
 
 /* Legal doc */

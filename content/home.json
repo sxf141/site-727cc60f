@@ -23,15 +23,15 @@
       "steps": [
         {
           "title": "Pick your passport",
-          "body": "Choose your passport country and how you arrive; the checker opens pre-filled."
+          "body": "Passport country and arrival mode, opened pre-filled."
         },
         {
           "title": "Press check",
-          "body": "Your exemption, maximum stay and entry conditions appear at once."
+          "body": "Exemption, maximum stay, entry conditions — at once."
         },
         {
           "title": "Plan the days you got",
-          "body": "The answer links to the trip planner with your day count filled in."
+          "body": "One link carries your day count into the planner."
         }
       ]
     },

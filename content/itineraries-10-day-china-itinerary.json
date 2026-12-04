@@ -68,32 +68,57 @@
       "id": "day-by-day",
       "title": "The route, day by day",
       "body": "This is the planner's own shape for this length: two cities, one rail leg, no rushed day trips, and the last day spent leaving rather than sightseeing.",
-      "items": [
-        {
-          "title": "Days 1–2: Beijing arrival and the imperial core",
-          "body": "Land, settle, and keep day one deliberately light, because jet lag is real. Day two takes in the imperial core around the Forbidden City, with a hotel close enough to walk back to."
-        },
-        {
-          "title": "Days 3–5: Beijing's wall and breathing room",
-          "body": "Day three goes to the Great Wall as a full day trip; day four covers the Temple of Heaven and the Summer Palace; day five stays half-open, because the route needs one unscheduled day in it."
-        },
-        {
-          "title": "Day 6: the rail leg south",
-          "body": "One morning high-speed train moves the trip from Beijing to Shanghai. The afternoon stays travel time, not a third check-in."
-        },
-        {
-          "title": "Days 7–9: Shanghai on foot",
-          "body": "The Bund first, the old town and Yu Garden after, then a day for the former French Concession's streets — Shanghai rewards wandering more than a rushed excursion."
-        },
-        {
-          "title": "Last day: departure, counted as a stay day",
-          "body": "Your last day is inside your visa-free window until you are through the gate, so plan a calm morning and an airport-aligned exit."
-        }
-      ]
+      "table": {
+        "caption": "The 10-day route: two cities, one rail leg",
+        "columns": ["Days", "City", "The plan"],
+        "rows": [
+          {
+            "cells": [
+              "Days 1–2",
+              "Beijing",
+              "Land and settle — day one stays deliberately light, because jet lag is real. Day two takes in the imperial core around the Forbidden City, with a hotel close enough to walk back to."
+            ]
+          },
+          {
+            "cells": [
+              "Days 3–5",
+              "Beijing",
+              "The Great Wall as a full day trip; the Temple of Heaven and the Summer Palace; day five stays half-open, because the route needs one unscheduled day in it."
+            ]
+          },
+          {
+            "cells": [
+              "Day 6",
+              "Beijing → Shanghai",
+              "One morning high-speed train south. The afternoon stays travel time, not a third check-in."
+            ]
+          },
+          {
+            "cells": [
+              "Days 7–9",
+              "Shanghai",
+              "The Bund first, the old town and Yu Garden after, then a day for the former French Concession's streets — wandering rewards more than a rushed excursion."
+            ]
+          },
+          {
+            "cells": [
+              "Last day",
+              "Departure",
+              "Your last day is inside your visa-free window until you are through the gate: a calm morning and an airport-aligned exit."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "window-practical",
       "title": "Living inside the window",
+      "image": {
+        "src": "/images/checkpoint-queue.png",
+        "fit": "cover",
+        "alt": "Travelers in a queue at a Chinese border control checkpoint.",
+        "caption": "The border officer makes the final call: your entry stamp starts the count."
+      },
       "body": "Two practical things decide whether the stay goes smoothly: how your stay is counted at entry, and how you handle money once you are in. Edge cases — late-evening arrivals, stays shorter than the window — are answered under Common questions below.",
       "items": [
         {
