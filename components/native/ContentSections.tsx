@@ -166,16 +166,12 @@ function Cards({ section, doc }: { section: PageSection; doc: boolean }) {
 }
 
 function Steps({ section }: { section: PageSection }) {
-  // Step rows: number, title and body on one baseline, so each item is
-  // scannable and the body runs at a reading measure instead of sitting in
-  // a third-width column.
+  // A real <ol> carries the order semantically; the rendered page lets
+  // hierarchy and rhythm carry it (no visible 01/02/03 counter labels).
   return (
-    <ol className="counter-steps">
+    <ol className="steps-list">
       {section.steps?.map((step, i) => (
         <li key={i}>
-          <span className="step-no" aria-hidden="true">
-            {i + 1}
-          </span>
           <h3>{step.title}</h3>
           <p>{renderInline(step.body, `${section.id}-s${i}`)}</p>
         </li>

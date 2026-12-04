@@ -47,3 +47,18 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* Steps (how-it-works): a real <ol>; hierarchy and rhythm carry the order,
+   no visible counter labels (design review A24/A25). */
+.steps-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.steps-list h3 { margin: 0 0 var(--space-1); }
+.steps-list p { margin: 0; max-width: 60ch; }
+@media (min-width: 1021px) {
+  .steps-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+}
+
+/* Collapsed per-passport quick reference on the home policy table. */
+.quick-table-toggle { margin-top: var(--space-3); background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+.quick-table-toggle summary { padding: var(--space-2) var(--space-3); cursor: pointer; font-weight: 600; border-bottom: 1px solid var(--line); }
+.quick-table-toggle[open] summary { border-bottom: 1px solid var(--line); }
+.quick-table-toggle .quick-table { margin: 0; background: transparent; }
