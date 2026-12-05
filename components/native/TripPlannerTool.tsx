@@ -29,6 +29,7 @@ export function TripPlannerTool({
   const [outcome, setOutcome] = useState<DraftResult | null>(null);
   const [shareMessage, setShareMessage] = useState("");
   const timer = useRef<number | null>(null);
+  const attemptRef = useRef("");
 
   useEffect(
     () => () => {
@@ -71,8 +72,9 @@ export function TripPlannerTool({
     if (timer.current) window.clearTimeout(timer.current);
     setOutcome(null);
     const id = emit ? newAttemptId() : "";
+    attemptRef.current = id;
     if (emit) emitToolJob("run", live);
-    if (emit) trackEvent("task_start", { attempt_id: id, tool: "trip-planner" });
+    if (emit) trackEvent("tool_start", { attempt_id: id, tool: "trip-planner" });
     // Busy first, compute after a yield: the synchronous draft never painted
     // a working cue (QA orq_rim0nxu15h — the visitor could not tell the
     // request was running). The button now shows "Drafting…" with a spinner
@@ -144,7 +146,7 @@ export function TripPlannerTool({
       await navigator.clipboard.writeText(shareUrl);
       setShareMessage(t.plannerShareCopied);
       trackEvent("trip_plan_shared");
-      trackEvent("export", { format: "share-link", ...(draft ? { days: String(draft.days) } : {}) });
+      trackEvent("export", { attempt_id: attemptRef.current, format: "share-link", ...(draft ? { days: String(draft.days) } : {}) });
     } catch {
       setShareMessage(t.plannerShareFailed);
     }
@@ -173,7 +175,7 @@ export function TripPlannerTool({
     URL.revokeObjectURL(url);
     emitToolJob("download");
     setShareMessage(t.plannerDownloaded);
-    trackEvent("export", { format: "txt", days: String(draft.days) });
+    trackEvent("export", { attempt_id: attemptRef.current, format: "txt", days: String(draft.days) });
   }
 
   return (

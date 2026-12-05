@@ -105,7 +105,7 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
     const id = newAttemptId();
     attempt.current = id;
     emitToolJob("run", live);
-    trackEvent("task_start", { attempt_id: id, tool: "visa-checker" });
+    trackEvent("tool_start", { attempt_id: id, tool: "visa-checker" });
     const result = truthfulEntry(liveCountry, liveMode);
     if (result.kind === "error") {
       setOutcome({ kind: "missing", field: liveCountry === "" ? "country" : "mode" });
