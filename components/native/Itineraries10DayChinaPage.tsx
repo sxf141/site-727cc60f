@@ -4,6 +4,7 @@
 // Beijing photograph (the route's first stop); the mid-page figure sits
 // beside the before/after section, where the bookings it shows belong. Every
 // word renders from content.itineraries-10-day-china-itinerary untouched.
+import { PolicyQuickTable } from "./PolicyQuickTable";
 import type { PageImage } from "@/lib/content";
 import { ContentSections, FaqList, MediaFigure, renderInline } from "./ContentSections";
 import { SiteFooter, SiteHeader, UpdatedLine, chromeFontClass } from "../site/SiteChrome";
@@ -12,6 +13,8 @@ import type { NativeRouteProps } from "./registry";
 
 export function Itineraries10DayChinaPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language || "en");
+
+  const passports = config.toolSpecs?.find(tool => tool.id === "visa-checker")?.inputs.find(input => input.id === "passport-country")?.options;
 
   const heroImage: PageImage = {
     src: "/images/hero-gate.png",
@@ -53,7 +56,7 @@ export function Itineraries10DayChinaPage({ content, config }: NativeRouteProps)
               </div>
             </div>
           </section>
-          <ContentSections sections={content.sections} media={media} language={config.language} />
+          <ContentSections sections={content.sections} media={media} extras={passports ? { "at-a-glance": <PolicyQuickTable options={passports} strings={t} /> } : undefined} language={config.language} />
           <FaqList faq={content.faq} language={config.language} centred closing={{ line: "Start from the days your passport really gets.", label: "Check my passport", href: "/" }} />
         </main>
         <UpdatedLine config={config} />

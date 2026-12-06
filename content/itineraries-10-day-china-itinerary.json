@@ -2,7 +2,7 @@
   "title": "10 Day China Itinerary: Plan Around Your Visa-Free Days",
   "description": "A 10 day China itinerary built around your visa-free days. Check your passport, see the day-by-day route, then draft your own plan with the trip planner.",
   "h1": "10 Day China Itinerary: Built Around Your Visa-Free Days",
-  "heroText": "This 10 day China itinerary fits on either of China's visa-free routes. Both rules were checked against official notices; this is unofficial guidance, because border officers decide entry case by case. Check your own passport first, then use this page as the worked example.",
+  "heroText": "Spend five days in Beijing, take the train to Shanghai on day six, and leave on day ten. Before booking, check which entry rule covers your passport and flights. A ten-day itinerary is not, by itself, permission to spend ten days in China.",
   "ctas": [
     {
       "label": "Check my passport",
@@ -17,16 +17,16 @@
   "sections": [
     {
       "id": "at-a-glance",
-      "title": "Which visa-free rules cover this stay",
-      "body": "Two entry routes can hold this stay. Either one works; which one applies to you depends on your passport and how you arrive. Both carry the same check date, 25 November 2026, and neither is official until an officer at the border says so. The two routes are set out in the [China visa exemption guide](https://www.chinahighlights.com/travelguide/visa-application/china-visa-exemption.htm) and on the [official National Immigration Administration site](https://en.nia.gov.cn/).",
+      "title": "Does your flight route qualify for visa-free transit?",
+      "body": "Start with the flight immediately before you enter mainland China and the one you take out. Then check your passport, ports and permitted travel area against the current guidance from the [National Immigration Administration](https://en.nia.gov.cn/). The two-city route below is a sightseeing plan, not an eligibility decision.",
       "items": [
         {
-          "title": "30-day visa-free entry",
-          "body": "Passports from the waiver countries get up to that many days per entry — this trip fits with twenty days to spare, and no onward third-country ticket. The simpler route, if your passport is on the list."
+          "title": "If you use a visa waiver",
+          "body": "Check that your passport, purpose of travel and planned stay meet the terms of the waiver that applies to you. A return flight to the place you came from does not, on its own, rule out this option."
         },
         {
-          "title": "240-hour transit without a visa",
-          "body": "Travelers entering China en route to a third country get a stay measured in hours, so exact arrival and departure times matter more here than on the waiver route."
+          "title": "If you use 240-hour visa-free transit",
+          "body": "Consider two tickets: Tokyo → Beijing, then Shanghai → Seoul meets the different-destination part of the transit rule. Tokyo → Beijing, then Shanghai → Tokyo does not. Changing cities inside China does not turn a return trip into transit to a third country or region. You also need an eligible passport, qualifying ports, a confirmed onward booking and a route within the permitted area."
         }
       ]
     },
@@ -70,7 +70,11 @@
       "body": "This is the planner's own shape for this length: two cities, one rail leg, no rushed day trips, and the last day spent leaving rather than sightseeing.",
       "table": {
         "caption": "The 10-day route: two cities, one rail leg",
-        "columns": ["Days", "City", "The plan"],
+        "columns": [
+          "Days",
+          "City",
+          "The plan"
+        ],
         "rows": [
           {
             "cells": [
@@ -112,22 +116,22 @@
     },
     {
       "id": "window-practical",
-      "title": "Living inside the window",
+      "title": "What to check before booking the last flight",
       "image": {
         "src": "/images/checkpoint-queue.png",
         "fit": "cover",
-        "alt": "Travelers in a queue at a Chinese border control checkpoint.",
-        "caption": "The border officer makes the final call: your entry stamp starts the count."
+        "alt": "Travelers queue at a border control checkpoint in China.",
+        "caption": "At entry, confirm your permitted departure deadline before finalizing your plans."
       },
-      "body": "Two practical things decide whether the stay goes smoothly: how your stay is counted at entry, and how you handle money once you are in. Edge cases — late-evening arrivals, stays shorter than the window — are answered under Common questions below.",
+      "body": "For the Beijing–Shanghai itinerary, check both the train journey and your exit flight, not just the number of nights in your hotel.",
       "items": [
         {
-          "title": "How days are counted at entry",
-          "body": "Both your arrival and departure day count toward the stay, and on transit the clock starts at your admission time, not the next morning — an evening landing costs most of a day. The border officer makes the final call, so compare your dated result with the entry stamp on arrival. The counting rules are summarized in [China Highlights' visa-application guide](https://www.chinahighlights.com/travelguide/visa-application/)."
+          "title": "Check the departure deadline",
+          "body": "Before booking, confirm how the current rule counts your stay with the [National Immigration Administration](https://en.nia.gov.cn/). Do not calculate your deadline simply by adding 240 hours to touchdown. Once admitted, follow the deadline and travel area specified by border inspection; ask the officer if either is unclear."
         },
         {
           "title": "Paying as a tourist: Alipay and WeChat Pay",
-          "body": "Link an international card to both apps before you fly — small vendors, taxis and ticket machines increasingly expect one or the other — and carry some physical yuan as backup."
+          "body": "Link an international card to a supported payment app before you fly, and carry some yuan in case a payment is declined."
         }
       ]
     },
@@ -139,28 +143,24 @@
   ],
   "faq": [
     {
-      "question": "Is this trip long enough for China?",
-      "answer": "Yes, for the two-city route drafted above: long enough to see both cities properly, too short to add a third."
+      "question": "Is ten days enough for Beijing and Shanghai?",
+      "answer": "Yes for the two-city plan above: five days in Beijing, a train journey on day six, then three sightseeing days in Shanghai before departure. Adding a third city means giving up one of those days."
     },
     {
-      "question": "Does this trip fit inside the transit time limit?",
-      "answer": "Only if your flight times allow it. The window is counted from your admission time (see Living inside the window), so a late-evening arrival paired with a late departure can tip the same calendar dates over it. Check your actual times before booking, or travel on the entry waiver if your passport has it."
+      "question": "Does a ten-day itinerary automatically fit the transit time limit?",
+      "answer": "No. Check the flights on either side of mainland China, your passport, the ports and the permitted travel area. Confirm how the stay is counted before you book, and use the deadline given to you at entry rather than an estimate based on touchdown."
     },
     {
-      "question": "What happens if my visa-free stay is shorter than the window?",
-      "answer": "Then the route above does not fit and should not be forced into it. If the number is fewer than ten, apply for a Chinese visa in advance so the duration comes from the visa instead. The planner drafts trips of this length or longer, so a shorter stay needs a route planned by hand from this page."
+      "question": "What if my permitted stay is shorter than the itinerary?",
+      "answer": "Shorten the route to fit your permission. One option is to stay in Beijing and drop the Shanghai leg, provided your new exit port and onward flight still qualify. If you need the full itinerary, check visa options before booking."
     },
     {
-      "question": "How many cities fit in this trip?",
-      "answer": "Two, with one rail leg between them: Beijing first, then Shanghai. Adding Xi'an for the three-city classic makes every day rushed at this length, which is why the planner holds two cities here on purpose."
+      "question": "Can I fly back to my starting country after visiting both cities?",
+      "answer": "Not under the third-destination condition of visa-free transit if your outbound flight returns directly to the same country or region you arrived from. A separate visa waiver may cover a return trip; check the conditions for your passport."
     },
     {
-      "question": "Can I take a 10-day China trip without a visa?",
-      "answer": "Yes, if your passport qualifies for one of the two routes described above. Run the check with your passport and how you arrive: the result says whether you qualify, under which rule, for how many days, and shows the notice it rests on with its check date."
-    },
-    {
-      "question": "What is the best 10-day China route?",
-      "answer": "Beijing first, then the rail leg, then Shanghai, in the order set out under The route, day by day."
+      "question": "Where can I adapt this route to my dates?",
+      "answer": "Use the passport checker first, then open the trip planner from this page. Compare the suggested departure day with your own permitted stay before reserving flights."
     }
   ]
 }

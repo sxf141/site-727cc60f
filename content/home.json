@@ -2,60 +2,32 @@
   "title": "China Visa Free: Check If Your Passport Qualifies",
   "description": "Check China visa free entry for your passport in seconds. Get your exemption type, maximum stay in days and the date the policy record was checked. Free, no sign-up.",
   "h1": "Is your passport on China's visa-free list?",
-  "heroText": "China Visa Free answers one question before you book a flight: does my passport qualify, and for how many days? Pick your passport country and entry mode. You get the applicable exemption, the maximum stay in days, and the date the policy record was last checked. The check is free, needs no account, and runs in your browser. Then draft your trip around the days you get with the [China trip planner](/trip-planner/). Questions or a result that looks wrong? Write to us on the [contact page](/contact/). Your data handling is described in the [privacy policy](/privacy/) and the [terms of use](/terms/).",
+  "heroText": "Find out which visa-free route fits your passport and how long you can stay.",
   "ctas": [
     {
-      "label": "Check my passport",
-      "href": "#check",
-      "primary": true
-    },
-    {
-      "label": "Plan my visa-free days",
-      "href": "/trip-planner/",
-      "primary": false
+      "label": "Open the trip planner",
+      "href": "/trip-planner/"
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How the check works",
-      "body": "One screen, one answer: pick, check, plan.",
-      "steps": [
-        {
-          "title": "Pick your passport",
-          "body": "Passport country and arrival mode, opened pre-filled."
-        },
-        {
-          "title": "Press check",
-          "body": "Exemption, maximum stay, entry conditions — at once."
-        },
-        {
-          "title": "Plan the days you got",
-          "body": "One link carries your day count into the planner."
-        }
-      ]
-    },
-    {
       "id": "policy-summary",
       "title": "China visa policy at a glance",
-      "body": "China's visa-free entry rules have widened every year since 2024. The current notice runs through 31 December 2026. The figures below were checked on 25 November 2026 against the [China visa exemption guide](https://www.chinahighlights.com/travelguide/visa-application/china-visa-exemption.htm) and the [official National Immigration Administration site](https://en.nia.gov.cn/). This site is not an official channel. Confirm your own case with a Chinese embassy or consulate before you travel.",
+      "body": "Since 2024, China has widened access to visa-free travel. If China is a stopover, your next destination must differ from the place you arrived from.",
       "table": {
-        "caption": "China's visa-free entry routes, checked 25 November 2026",
+        "caption": "Source: [China Highlights policy guide](https://www.chinahighlights.com/travelguide/visa-application/china-visa-exemption.htm). Before booking a stopover, check the [National Immigration Administration’s transit rules and eligible ports](https://en.nia.gov.cn/n147418/n147463/c183412/content.html).",
         "columns": [
-          "Route",
-          "Who it covers",
-          "Maximum stay",
-          "Status"
+          "Entry route",
+          "Who qualifies",
+          "Maximum stay"
         ],
         "rows": [
           {
             "cells": [
-              "30-day unilateral visa-free entry",
-              "About 50 countries — most of the EU, Japan, Australia, Brazil, Canada and, through 31 December 2026, the UK (British citizens only). The US is not on this list",
-              "30 days",
-              "working"
+              "Direct entry",
+              "About 50 countries — most of the EU, Japan, Australia, Brazil, Canada and, through 31 December 2026, the UK (British citizens only). The US is not on this list.",
+              "30 days"
             ],
-            "status": "working",
             "recordKey": "unilateral-30d",
             "evidenceRefs": [
               "ev_056",
@@ -66,12 +38,10 @@
           },
           {
             "cells": [
-              "10-day transit visa free",
+              "Visa-free transit",
               "57 countries, including the US and the UK, entering and leaving via set open ports with an onward booking",
-              "10 days",
-              "working"
+              "240 hours (10 days)"
             ],
-            "status": "working",
             "recordKey": "transit-10d",
             "evidenceRefs": [
               "ev_056"
@@ -83,10 +53,8 @@
             "cells": [
               "Mutual visa-exemption agreements",
               "Passports of countries with a bilateral exemption treaty with China",
-              "Varies by treaty",
-              "working"
+              "Varies by treaty"
             ],
-            "status": "working",
             "recordKey": "mutual-agreements",
             "evidenceRefs": [
               "ev_056"
@@ -97,27 +65,9 @@
         ],
         "lastCheckedAt": "2026-11-25"
       }
-    },
-    {
-      "id": "why-this-site",
-      "title": "Why this site exists",
-      "body": "Most travel sites bury the visa answer in a long sales page. China Visa Free gives you the answer first. Each answer carries the date the record was checked, so you know how fresh it is. Every entry route is one row in a maintained policy dataset, not tour-marketing prose."
     }
   ],
-  "faq": [
-    {
-      "question": "Has China's visa-free entry widened recently?",
-      "answer": "Yes, every year since 2024: more passports added, stays extended, the 10-day transit route expanded to 57 countries. Foreigners made 23.72 million visa-free entries into China in January–August 2026 alone."
-    },
-    {
-      "question": "How do I count my visa-free days?",
-      "answer": "Count from the day you enter to the day you leave, including both days. The checker returns the maximum stay in days for your passport."
-    },
-    {
-      "question": "Is this an official government source?",
-      "answer": "No. China Visa Free is an independent site that tracks published visa policy; it issues no visas and its answers are not legal advice. The [China trip planner](/trip-planner/) answers how to turn your days into a route, and our [contact page](/contact/) takes corrections."
-    }
-  ],
+  "faq": [],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [

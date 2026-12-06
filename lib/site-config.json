@@ -42,7 +42,7 @@
       "copyContractRef": "copy:7dfe04a1ecb74b1d00b1f96ae264f5297b1fecc1dc3cb145b112ecc9b3f12053",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-29"
+      "lastModified": "2026-12-05"
     },
     {
       "path": "/trip-planner/",
@@ -70,7 +70,7 @@
       "copyContractRef": "copy:cfed2618cf9f81941b277efa453008afca90e62515d3f9dceca1a0c28baeddee",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-03"
+      "lastModified": "2026-12-05"
     },
     {
       "path": "/contact/",
@@ -164,7 +164,7 @@
       "description": "A 10 day China itinerary built around your visa-free days. Check your passport, see the day-by-day route, then draft your own plan with the trip planner.",
       "index": true,
       "navLabel": "10-Day Itinerary",
-      "lastModified": "2026-12-01",
+      "lastModified": "2026-12-06",
       "canonical": "/itineraries/10-day-china-itinerary/"
     }
   ],
