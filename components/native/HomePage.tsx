@@ -22,10 +22,10 @@ export function HomePage({ content, config }: NativeRouteProps) {
             <div className="hero-head">
               <h1 id="page-title">{content.h1}</h1>
             </div>
-            <div className="hero-lede">
+            <div className="hero-lede" id="why-this-site">
               <p className="lede">{renderInline(content.heroText, "hero")}</p>
             </div>
-            <div className="hero-tool">{spec ? <VisaChecker spec={spec} strings={t} /> : null}</div>
+            <div className="hero-tool" id="how-it-works">{spec ? <VisaChecker spec={spec} strings={t} /> : null}</div>
             <div className="hero-rest">
               <div className="hero-ctas">
                 {content.ctas.map((cta) => (
