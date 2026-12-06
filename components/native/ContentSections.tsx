@@ -310,7 +310,7 @@ export function FaqList({ faq, language = "en", closing, centred = false }: { fa
     <section className="page-section">
       <div className="container">
         <div className={centred ? "reading-col reading-col-faq" : "reading-col"}>
-          <h2>{t.faqHeading}</h2>
+          <h2 id="common-questions">{t.faqHeading}</h2>
           <div className="faq-list">
             {faq.map((item, i) => (
               <div key={i}>

@@ -39,11 +39,8 @@ export function PolicyQuickTable({
   const visible = picked ? rows.filter((row) => row.value === picked) : rows;
 
   return (
-    <details className="quick-table-toggle">
-      {/* Collapsed by default: the home keeps its decision content above the
-          fold of the page's own length budget (B7); the per-passport
-          reference stays one click away, not deleted. */}
-      <summary>Browse every passport's route in the quick reference</summary>
+    <details id="passport-reference" className="quick-table-toggle">
+      <summary>Passport reference: compare entry routes and maximum stays</summary>
       <figure className="quick-table">
       <div className="quick-table-filter">
         <label className="field-label" htmlFor="cvf-quick-country">
@@ -73,7 +70,6 @@ export function PolicyQuickTable({
             <th scope="col">{t.visaCountryLabel}</th>
             <th scope="col">Exemption</th>
             <th scope="col">{t.visaMaxStayLabel}</th>
-            <th scope="col">{t.visaCheckedLabel}</th>
           </tr>
         </thead>
         <tbody>
@@ -82,9 +78,6 @@ export function PolicyQuickTable({
               <td data-label={t.visaCountryLabel}>{row.label}</td>
               <td data-label="Exemption">{row.covered ? row.exemption : t.visaNotCoveredTitle}</td>
               <td data-label={t.visaMaxStayLabel}>{row.covered ? row.days : "—"}</td>
-              <td data-label={t.visaCheckedLabel}>
-                <time dateTime={CHECKED_AT_ISO}>{CHECKED_AT_DISPLAY}</time>
-              </td>
             </tr>
           ))}
         </tbody>

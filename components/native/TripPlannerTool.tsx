@@ -74,7 +74,11 @@ export function TripPlannerTool({
     const id = emit ? newAttemptId() : "";
     attemptRef.current = id;
     if (emit) emitToolJob("run", live);
-    if (emit) trackEvent("tool_start", { attempt_id: id, tool: "trip-planner" });
+    if (emit) {
+      const attempt = { attempt_id: id, tool: "trip-planner" };
+      trackEvent("tool_start", attempt);
+      trackEvent("task_start", attempt);
+    }
     // Busy first, compute after a yield: the synchronous draft never painted
     // a working cue (QA orq_rim0nxu15h — the visitor could not tell the
     // request was running). The button now shows "Drafting…" with a spinner

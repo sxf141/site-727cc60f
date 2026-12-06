@@ -99,7 +99,7 @@ export function UpdatedLine({ config }: { config: SiteConfig }) {
   );
 }
 
-export function SiteFooter({ config }: { config: SiteConfig }) {
+export function SiteFooter({ config, policyDateInBody = false }: { config: SiteConfig; policyDateInBody?: boolean }) {
   const t = uiStringsFor(config.language || "en");
   return (
     <footer className="site-footer">
@@ -131,7 +131,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         ))}
       </div>
       <div className="container footer-small">
-        <p>{t.footerCheckedLine}</p>
+        {!policyDateInBody && <p>{t.footerCheckedLine}</p>}
         <p>
           <a href="https://shipsite.ai" rel="noopener">
             {t.footerCredit}
