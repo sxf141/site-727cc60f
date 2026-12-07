@@ -4,7 +4,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import { VisaChecker } from "./VisaChecker";
 import { TripPlannerTool } from "./TripPlannerTool";
-import { ContentSections, renderInline } from "./ContentSections";
+import { ContentSections, FaqList, renderInline } from "./ContentSections";
 
 export function HomePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language || "en");
@@ -25,7 +25,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
             <div className="hero-lede" id="why-this-site">
               <p className="lede">{renderInline(content.heroText, "hero")}</p>
             </div>
-            <div className="hero-tool" id="how-it-works">{spec ? <VisaChecker spec={spec} strings={t} /> : null}</div>
+            <div className="hero-tool">{spec ? <VisaChecker spec={spec} strings={t} /> : null}</div>
             <div className="hero-rest">
               <div className="hero-ctas">
                 {content.ctas.map((cta) => (
@@ -35,6 +35,14 @@ export function HomePage({ content, config }: NativeRouteProps) {
                 ))}
               </div>
             </div>
+          </section>
+          <section id="how-it-works" className="container home-steps" aria-labelledby="check-steps-title">
+            <h2 id="check-steps-title">How the check works</h2>
+            <ol className="steps-list">
+              <li>Check your passport and arrival mode.</li>
+              <li>If eligible, follow the planner link in your result.</li>
+              <li>Adjust your stay in the planner, opened pre-filled with your maximum days.</li>
+            </ol>
           </section>
           <ContentSections
             sections={content.sections}
@@ -46,15 +54,13 @@ export function HomePage({ content, config }: NativeRouteProps) {
               <div className="container">
                 <h2 id="plan-home-title">{plannerSpec.title}</h2>
                 <TripPlannerTool spec={plannerSpec} strings={t} heading={false} />
-                <nav className="hero-ctas" aria-label="Trip planning resources">
-                  <a href="/itineraries/10-day-china-itinerary/#day-by-day">See the day-by-day itinerary</a>
-                  <a href="/trip-planner/#common-questions">Trip planner FAQ</a>
-                  <a href="/terms/#using-the-tools">What the tools cost</a>
-                  <a href="#check">Back to the passport check</a>
-                </nav>
               </div>
             </section>
           ) : null}
+          <div className="home-faq">
+            <FaqList faq={content.faq} language={config.language} centred />
+            <p className="container"><a href="#check">Back to the passport check</a></p>
+          </div>
         </main>
         <SiteFooter config={config} policyDateInBody />
       </div>

@@ -61,3 +61,11 @@
 .quick-table-toggle { margin-top: var(--space-3); background: var(--surface); border-radius: var(--radius); overflow: hidden; }
 .quick-table-toggle summary { padding: var(--space-2) var(--space-3); cursor: pointer; font-weight: 600; }
 .quick-table-toggle .quick-table { margin: 0; background: transparent; }
+
+.home-steps { padding-block: var(--space-5); }
+.home-steps .steps-list { list-style: decimal inside; }
+.home-steps li::marker { color: var(--ink-soft); font-weight: 600; }
+.home-faq .reading-col-faq { width: min(100%, 48rem); margin-inline: auto; }
+.home-faq .faq-list { max-width: none; }
+
+.home-faq > p { text-align: center; margin-block: 0 var(--space-4); }

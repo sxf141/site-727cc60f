@@ -67,7 +67,20 @@
       }
     }
   ],
-  "faq": [],
+  "faq": [
+    {
+      "question": "Where would I go in ten days?",
+      "answer": "Explore the stops and rail legs in the [day-by-day itinerary](/itineraries/10-day-china-itinerary/#day-by-day)."
+    },
+    {
+      "question": "Can I plan a shorter stay?",
+      "answer": "Yes. Choose fewer days in the planner. See the [Trip planner FAQ](/trip-planner/#common-questions) for day-count limits."
+    },
+    {
+      "question": "Is there a fee?",
+      "answer": "The tools are free. [What the tools cost](/terms/#using-the-tools) explains which travel expenses are separate."
+    }
+  ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
