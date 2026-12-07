@@ -38,7 +38,7 @@
     {
       "id": "templates",
       "title": "Itinerary templates by visa-free length",
-      "body": "The planner draws on templates built for the stays China's visa-free routes actually allow. Each template is a starting sequence, not a package: the planner adapts it to your exact day count.",
+      "body": "The planner draws on templates built for the stays China's visa-free routes actually allow. Each template is a starting sequence, not a package: the planner adapts it to your exact day count.\n\nFor a longer stay, compare the draft with the [two-week Beijing–Xi’an–Shanghai route](/itineraries/2-week-china-itinerary/).",
       "items": [
         {
           "title": "10-day transit trip",
@@ -57,14 +57,36 @@
     {
       "id": "money-basics",
       "title": "Money in your pocket",
-      "body": "Two apps decide whether you can pay for anything in China, and both are set up before you fly.",
+      "body": "Two apps decide whether you can pay for anything in China, and both are set up before you fly.\n\nBefore departure, [set up a payment app and choose a cash backup](/before-you-go/).",
       "table": {
         "caption": "How visitors pay in China",
-        "columns": ["Method", "What it covers", "Set up"],
+        "columns": [
+          "Method",
+          "What it covers",
+          "Set up"
+        ],
         "rows": [
-          { "cells": ["Alipay / WeChat Pay", "QR codes everywhere: small vendors, taxis, ticket machines", "Link an international card before you fly"] },
-          { "cells": ["Foreign cards", "Hotels, large stores, bank counters", "Nothing; expect exceptions"] },
-          { "cells": ["Physical yuan", "Backup when mobile networks fail", "Withdraw a small amount on arrival"] }
+          {
+            "cells": [
+              "Alipay / WeChat Pay",
+              "QR codes everywhere: small vendors, taxis, ticket machines",
+              "Link an international card before you fly"
+            ]
+          },
+          {
+            "cells": [
+              "Foreign cards",
+              "Hotels, large stores, bank counters",
+              "Nothing; expect exceptions"
+            ]
+          },
+          {
+            "cells": [
+              "Physical yuan",
+              "Backup when mobile networks fail",
+              "Withdraw a small amount on arrival"
+            ]
+          }
         ]
       },
       "items": [
@@ -84,12 +106,35 @@
       "body": "The planner is a drafting tool, and its limits are worth saying plainly.",
       "table": {
         "caption": "The planner's limits at a glance",
-        "columns": ["Limit", "What it means"],
+        "columns": [
+          "Limit",
+          "What it means"
+        ],
         "rows": [
-          { "cells": ["A fixed range", "Trips run from 10 days up to the longest stay China's visa-free routes grant. Anything outside gets an inline answer, not a padded draft."] },
-          { "cells": ["No bookings", "It plans; it does not book. Trains, hotels and tickets are bought on the services that sell them."] },
-          { "cells": ["Not official advice", "Stay lengths come from dated policy records published by the [National Immigration Administration](https://en.nia.gov.cn/), but border officers decide entry case by case, as the [terms of use](/terms/) explain. Confirm with a Chinese embassy or consulate before booking flights."] },
-          { "cells": ["Policy can change", "The current notice runs through 31 December 2026; no 2027 extension was announced as of 25 November 2026. Re-check near the expiry date."] }
+          {
+            "cells": [
+              "A fixed range",
+              "Trips run from 10 days up to the longest stay China's visa-free routes grant. Anything outside gets an inline answer, not a padded draft."
+            ]
+          },
+          {
+            "cells": [
+              "No bookings",
+              "It plans; it does not book. Trains, hotels and tickets are bought on the services that sell them."
+            ]
+          },
+          {
+            "cells": [
+              "Not official advice",
+              "Stay lengths come from dated policy records published by the [National Immigration Administration](https://en.nia.gov.cn/), but border officers decide entry case by case, as the [terms of use](/terms/) explain. Confirm with a Chinese embassy or consulate before booking flights."
+            ]
+          },
+          {
+            "cells": [
+              "Policy can change",
+              "The current notice runs through 31 December 2026; no 2027 extension was announced as of 25 November 2026. Re-check near the expiry date."
+            ]
+          }
         ]
       }
     }

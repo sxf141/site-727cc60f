@@ -79,6 +79,10 @@
     {
       "question": "Is there a fee?",
       "answer": "The tools are free. [What the tools cost](/terms/#using-the-tools) explains which travel expenses are separate."
+    },
+    {
+      "question": "What should I arrange before booking a longer trip?",
+      "answer": "If your permitted stay covers 14 days, use the [two-week itinerary](/itineraries/2-week-china-itinerary/) to choose overnight bases. Before flying, [set up a payment app for China](/before-you-go/) and pack a backup."
     }
   ],
   "schema": {

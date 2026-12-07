@@ -1,0 +1,28 @@
+{
+  "title": "2 Week China Itinerary: Beijing to Shanghai via Xi’an",
+  "description": "Plan 14 days in Beijing, Xi’an and Shanghai with two rail transfers, 13 overnight stays and a departure buffer. See what to cut for a shorter stay.",
+  "h1": "2 week China itinerary: Beijing, Xi’an and Shanghai",
+  "heroText": "Fly into Beijing and out of Shanghai. Five nights in Beijing, four in Xi’an and four in Shanghai leave room for the Great Wall and the Terracotta Army without changing hotels every other day.",
+  "ctas": [],
+  "sections": [
+    {"id":"entry-window","title":"Can you use all 14 days?","body":"Start with the [passport eligibility check](/#check). For this route you need a visa or an entry exemption that permits the whole stay and all three bases. Check the conditions for your passport, purpose and travel dates with the Chinese consulate before booking; a checker result is not permission to enter.\n\nThe [National Immigration Administration’s transit rules, section VI](https://en.nia.gov.cn/n147413/c187308/content.html) describe a different journey: eligible travelers enter through designated ports, stay within permitted areas and have confirmed onward travel to a third country or region. A 240-hour transit permission does not cover this two-week trip. Once you know your permitted dates, [open the trip planner](/trip-planner/#plan) to draft within them."},
+    {"id":"day-by-day","title":"The route, day by day","body":"The base is where you sleep that night. Book each rail leg by station name, not just city: check both ends against your hotel address. Allow time to reach the station, clear security and find the boarding gate.","table":{"caption":"14 travel days · 13 nights · 2 rail transfers","columns":["Day","Base","Plan"],"rows":[
+      {"cells":["1","Beijing","Arrive, clear immigration and check in. Find dinner near the hotel rather than booking a timed visit on landing day."]},
+      {"cells":["2","Beijing","Reserve the Forbidden City for a day it is open. Walk north to Jingshan for the view back over the roofs; swap with day four if needed."]},
+      {"cells":["3","Beijing","Make Mutianyu your only outing. Arrange the return journey before walking the Great Wall so you need not rush down to find transport."]},
+      {"cells":["4","Beijing","Start at the Temple of Heaven, then spend the afternoon around Qianmen. Stay local if yesterday’s climb has caught up with you."]},
+      {"cells":["5","Beijing","Keep Shichahai and its hutongs for a short day. This is your spare sightseeing slot if bad weather displaced the Wall trip."]},
+      {"cells":["6","Xi’an","Take a morning high-speed train from Beijing West to Xi’an North. Allow most of the day door to door; plan only supper inside the city walls."]},
+      {"cells":["7","Xi’an","Go east to the Terracotta Army. Allow for the journey in both directions instead of pairing a timed museum entry with the return ride."]},
+      {"cells":["8","Xi’an","Walk a section of the city wall near the South Gate. Come down for lunch and explore the lanes around the Drum Tower on foot."]},
+      {"cells":["9","Xi’an","Visit the area around the Giant Wild Goose Pagoda. Finish early enough to pack and confirm tomorrow’s train and boarding station."]},
+      {"cells":["10","Shanghai","Take a daytime train from Xi’an North to Shanghai Hongqiao. Treat this as a full travel day, including the ride from Hongqiao to your hotel."]},
+      {"cells":["11","Shanghai","Walk the Bund in the morning and take the ferry across the Huangpu for the reverse view. Leave the evening free if the train arrived late."]},
+      {"cells":["12","Shanghai","Explore the old city around Yu Garden before lunch. Spend the afternoon in the quieter streets of the former French Concession."]},
+      {"cells":["13","Shanghai","If rested, take a day trip to Zhujiajiao and return for the night. Otherwise stay in town; check the airport name, terminal and first transport times."]},
+      {"cells":["14","Departure","Go directly from the hotel to your airport. Work backward from the airline’s recommended arrival time, adding room for traffic or a missed metro connection."]}
+    ]}},
+    {"id":"shorter-stay","title":"Seven days instead: one base in Shanghai","body":"If your permission fits seven days but not fourteen, drop the two rail moves rather than halving every stop. Use Shanghai for six nights: arrive on day one, walk the Bund on day two, visit Yu Garden on day three and the former French Concession on day four. Use day five for Zhujiajiao if it is within your permitted area. Keep day six local and leave on day seven.\n\nFor transit, a shorter trip still needs a qualifying onward route. Confirm the actual exit deadline on arrival and choose a departure with room for a cancellation. If the flight or port does not qualify, change the routing or arrange the appropriate visa before travel."}
+  ],
+  "faq": [{"question":"What if my flight home leaves from Beijing?","answer":"Drop the day trip on day thirteen and return to Beijing that day. Sleep there before flying out, rather than connecting a long train ride to an international flight on separate tickets."}]
+}
