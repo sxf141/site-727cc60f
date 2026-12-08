@@ -1,6 +1,6 @@
 {
-  "title": "China Visa Free: Check If Your Passport Qualifies",
-  "description": "Pick your passport to see instantly whether you can enter China visa-free, for how many days, and when the rules were last checked against official notices.",
+  "title": "Where to Go in China: The Great Wall, Xi’an and the Li River",
+  "description": "Choose a Great Wall walk near Beijing, a day with Xi’an’s Terracotta Warriors or a Li River escape. Then check entry rules and plan your China itinerary.",
   "brandName": "China Visa Free",
   "domain": "site-727cc60f.shipsite-preview.dev",
   "language": "en",
@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "China Visa Free: Check If Your Passport Qualifies",
-      "description": "Check China visa free entry for your passport in seconds. Get your exemption type, maximum stay in days and the date the policy record was checked. Free, no sign-up.",
+      "title": "Where to Go in China: The Great Wall, Xi’an and the Li River",
+      "description": "Choose a Great Wall walk near Beijing, a day with Xi’an’s Terracotta Warriors or a Li River escape. Then check entry rules and plan your China itinerary.",
       "index": true,
       "canonical": "/",
       "navLabel": "Visa Checker",

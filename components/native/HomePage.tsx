@@ -1,7 +1,8 @@
-// Home: passport decision first, then the policy summary and next steps.
+// Home: choose a destination, then check entry and plan the route.
 import { SiteFooter, SiteHeader, chromeFontClass } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
+import { Place, PhotoCredits } from "./ChinaPlaces";
 import { VisaChecker } from "./VisaChecker";
 import { TripPlannerTool } from "./TripPlannerTool";
 import { ContentSections, FaqList, renderInline } from "./ContentSections";
@@ -19,22 +20,23 @@ export function HomePage({ content, config }: NativeRouteProps) {
         <SiteHeader config={config} />
         <main id="main">
           <section className="container hero hero--home" aria-labelledby="page-title">
-            <div className="hero-head">
+            <div className="travel-intro">
               <h1 id="page-title">{content.h1}</h1>
-            </div>
-            <div className="hero-lede" id="why-this-site">
-              <p className="lede">{renderInline(content.heroText, "hero")}</p>
-            </div>
-            <div className="hero-tool">{spec ? <VisaChecker spec={spec} strings={t} /> : null}</div>
-            <div className="hero-rest">
+              <div className="hero-lede" id="why-this-site">
+                <p className="lede">{renderInline(content.heroText, "hero")}</p>
+              </div>
               <div className="hero-ctas">
-                {content.ctas.map((cta) => (
-                  <a key={cta.href} href={cta.href}>
-                    {cta.label}
-                  </a>
-                ))}
+                <a className="home-check-jump" href="#check">Check entry rules</a>
+                {content.ctas.map((cta) => <a key={cta.href} href={cta.href}>{cta.label}</a>)}
               </div>
             </div>
+            <div className="home-selection">
+              <Place id="mutianyu" />
+              <Place id="warriors" />
+              <Place id="li-river" />
+              <PhotoCredits />
+            </div>
+            <div className="hero-tool">{spec ? <VisaChecker spec={spec} strings={t} /> : null}</div>
           </section>
           <section id="how-it-works" className="container home-steps" aria-labelledby="check-steps-title">
             <h2 id="check-steps-title">How the check works</h2>

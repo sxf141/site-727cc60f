@@ -69,3 +69,23 @@
 .home-faq .faq-list { max-width: none; }
 
 .home-faq > p { text-align: center; margin-block: 0 var(--space-4); }
+/* Homepage travel lead: the planning aid stays alongside the destination choice. */
+.cvf-page .hero.hero--home {grid-template-columns:minmax(0,1.8fr) minmax(320px,1fr); grid-template-areas:"intro tool" "places tool"; gap:24px 32px; padding-top:32px;}
+.travel-intro {grid-area:intro;}
+.home-selection {grid-area:places; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px;}
+.home-place img {display:block; width:100%; height:auto; border-radius:6px;}
+.cvf-page .place-location {font-size:.875rem; color:var(--jade-deep); font-weight:650; margin:12px 0 4px;}
+.cvf-page .home-place h2 {font-size:1.35rem; margin-bottom:8px;}
+.place-notes > p:not(.place-location) {margin:0 0 8px;}
+.place-notes a {font-weight:600;}
+.home-photo-credits {grid-column:1/-1; font-size:.875rem; color:var(--ink-soft);}
+.home-photo-credits summary {width:fit-content; cursor:pointer; padding-block:8px;}
+.home-photo-credits li {margin-block:6px;}
+@media (max-width:1000px) {
+.cvf-page .hero.hero--home {grid-template-columns:minmax(0,1fr); grid-template-areas:"intro" "places" "tool";}
+}
+@media (max-width:650px) {
+.home-selection {grid-template-columns:minmax(0,1fr); gap:24px;}
+.home-place {display:grid; grid-template-columns:minmax(0,1fr);}
+.cvf-page .hero.hero--home {padding-top:24px;}
+}
