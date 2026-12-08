@@ -9,8 +9,8 @@
       "id": "find-the-notice",
       "title": "Start with the authority for your route",
       "items": [
-        {"title": "Visiting mainland China", "body": "Look in the consular notices of the Chinese embassy for your passport country. For unilateral entry, find the dated policy notice and its country list. For a bilateral exemption, look for the agreement between the two countries: it may cover different passport classes or activities."},
-        {"title": "Passing through China", "body": "Consult the National Immigration Administration (NIA). Find the transit announcement for your nationality and the applicable port and permitted-area list. A notice about entry to Hainan alone is not permission to travel across the mainland."}
+        {"title": "Visiting mainland China", "body": "Look in the consular notices of the Chinese embassy for your passport country. For unilateral entry, find the [dated policy notice and its country list](https://sa.china-embassy.gov.cn/eng/lsfw/202612/t20261201_12070884.htm). For a bilateral exemption, look for the agreement between the two countries: it may cover different passport classes or activities."},
+        {"title": "Passing through China", "body": "Consult the National Immigration Administration (NIA). Open the [NIA’s transit policy](https://en.nia.gov.cn/n147418/n147463/c183412/content.html). Under “240-Hour Visa-Free Transit Policy”, look up your passport in the country list, then use the port and permitted-area tables below it. A [notice about entry to Hainan alone](https://en.nia.gov.cn/n147418/n147468/c217849/content.html) is not permission to travel across the mainland."}
       ]
     },
     {
@@ -26,6 +26,18 @@
       "id": "worked-example",
       "title": "Worked example: Paris–Shanghai–Paris in January 2027",
       "body": "Suppose you hold an ordinary French passport and plan to enter Shanghai on 10 January for sightseeing and fly back to Paris on 17 January. Your destination after China is the same country you left, so do not rely on third-country transit. Check ordinary-passport entry instead.\n\nThe [November 2025 embassy notice](https://sa.china-embassy.gov.cn/eng/lsfw/202511/t20251104_11746345.htm) ran through December 2026. Read alone, it does not cover your arrival. The [1 December 2026 extension](https://sa.china-embassy.gov.cn/eng/lsfw/202612/t20261201_12070884.htm) explicitly names France, includes tourism and extends the policy through 31 December 2028. Both travel dates fall inside that window, and the visit is shorter than the 30-day limit. On those facts, the unilateral rule fits; no third-country ticket is needed for that rule."
+    },
+    {
+      "id": "transit-ticket-check",
+      "title": "Transit example: a US passport from Seoul via Shanghai",
+      "table": {
+        "caption": "Compare two proposed tickets against the [NIA transit conditions](https://en.nia.gov.cn/n147418/n147463/c183412/content.html).",
+        "columns": ["Next flight", "Booking decision"],
+        "rows": [
+          {"cells": ["Shanghai to Seoul", "Do not book on the strength of the transit list. The next flight returns to South Korea, the country immediately before China."]},
+          {"cells": ["Shanghai to Tokyo", "Japan is a third country on this route. Before paying, match the exact airport names and every planned stop to the NIA tables. Check your purpose, stay length and confirmed onward seat and date; the change of destination alone does not settle eligibility."]}
+        ]
+      }
     },
     {
       "id": "resolve-conflicts",

@@ -10,11 +10,11 @@
       "title": "Which rule fits your passport and trip?",
       "table": {
         "caption": "Selected passports and routes. An omitted country is not a visa decision.",
-        "lastCheckedAt": "2026-12-08",
         "columns": ["Passport country", "Route and limit", "What the notice covers"],
         "rows": [
           {"cells": ["Australia, France, Germany, Japan", "Unilateral entry · up to 30 days", "The [Chinese embassy’s extension notice](https://sa.china-embassy.gov.cn/eng/lsfw/202612/t20261201_12070884.htm) names these countries for tourism, business, family visits, exchanges and transit through 31 December 2028. A tourist visit need not be part of a journey to a third country."]},
           {"cells": ["Singapore", "Bilateral entry · up to 30 days", "The [Singapore consulate’s travel notice](https://chengdu.mfa.gov.sg/mission-updates/travel-notice-for-china/) confirms a reciprocal arrangement effective 9 February 2024. For a holiday with a flight home, check this agreement, not the unilateral list or its expiry. Do not assume a short stay authorizes employment."]},
+          {"cells": ["Indonesia, Mexico, United States", "Conditional transit · up to 240 hours", "These passports appear on the [NIA’s 240-hour transit list](https://en.nia.gov.cn/n147418/n147463/c183412/content.html). Match your ports and stops to its permitted areas. The onward ticket must show a confirmed seat and departure date to a third country or region; a listing here is not a direct-entry exemption."]},
           {"cells": ["Kyrgyzstan, Vietnam", "Conditional transit · up to 240 hours", "From 20 August 2026 the [National Immigration Administration announcement](https://en.nia.gov.cn/n147418/n147468/c217849/content.html) allows qualifying transit, including sightseeing within designated areas. Use eligible ports and hold an interline ticket with confirmed dates and itinerary to a third country or region; a flight straight back to the origin does not qualify."]}
         ]
       }
