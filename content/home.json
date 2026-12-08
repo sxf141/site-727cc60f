@@ -13,7 +13,7 @@
     {
       "id": "policy-summary",
       "title": "China visa policy at a glance",
-      "body": "Since 2024, China has widened access to visa-free travel. If China is a stopover, your next destination must differ from the place you arrived from.",
+      "body": "Since 2024, China has widened access to visa-free travel. If China is a stopover, your next destination must differ from the place you arrived from.\n\nCompare [visa-free routes by passport country](/countries/), then [check the official notice for your travel dates](/how-we-verify/).",
       "table": {
         "caption": "Source: [China Highlights policy guide](https://www.chinahighlights.com/travelguide/visa-application/china-visa-exemption.htm). Before booking a stopover, check the [National Immigration Administration’s transit rules and eligible ports](https://en.nia.gov.cn/n147418/n147463/c183412/content.html).",
         "columns": [
@@ -79,6 +79,10 @@
     {
       "question": "Is there a fee?",
       "answer": "The tools are free. [What the tools cost](/terms/#using-the-tools) explains which travel expenses are separate."
+    },
+    {
+      "question": "What should I arrange before booking a longer trip?",
+      "answer": "If your permitted stay covers 14 days, use the [two-week itinerary](/itineraries/2-week-china-itinerary/) to choose overnight bases. Before flying, [set up a payment app for China](/before-you-go/) and pack a backup."
     }
   ],
   "schema": {

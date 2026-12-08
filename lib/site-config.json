@@ -42,7 +42,7 @@
       "copyContractRef": "copy:7dfe04a1ecb74b1d00b1f96ae264f5297b1fecc1dc3cb145b112ecc9b3f12053",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-05"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/trip-planner/",
@@ -70,7 +70,7 @@
       "copyContractRef": "copy:cfed2618cf9f81941b277efa453008afca90e62515d3f9dceca1a0c28baeddee",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-05"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/contact/",
@@ -164,8 +164,52 @@
       "description": "A 10 day China itinerary built around your visa-free days. Check your passport, see the day-by-day route, then draft your own plan with the trip planner.",
       "index": true,
       "navLabel": "10-Day Itinerary",
-      "lastModified": "2026-12-06",
+      "lastModified": "2026-12-08",
       "canonical": "/itineraries/10-day-china-itinerary/"
+    },
+    {
+      "path": "/itineraries/2-week-china-itinerary/",
+      "contentKey": "itineraries-2-week-china-itinerary",
+      "role": "guide",
+      "title": "2 Week China Itinerary: Beijing to Shanghai via Xi’an",
+      "description": "Plan 14 days in Beijing, Xi’an and Shanghai with two rail transfers, 13 overnight stays and a departure buffer. See what to cut for a shorter stay.",
+      "index": true,
+      "navLabel": "Two-week itinerary",
+      "lastModified": "2026-12-07",
+      "canonical": "/itineraries/2-week-china-itinerary/"
+    },
+    {
+      "path": "/before-you-go/",
+      "contentKey": "before-you-go",
+      "role": "guide",
+      "title": "China Payment Apps for Tourists: Alipay and Weixin Pay",
+      "description": "Set up Alipay or Weixin Pay before your China trip, link a foreign card, recognize merchant QR payments and prepare a backup if a payment fails.",
+      "index": true,
+      "navLabel": "Payment apps",
+      "lastModified": "2026-12-07",
+      "canonical": "/before-you-go/"
+    },
+    {
+      "path": "/countries/",
+      "contentKey": "countries",
+      "role": "guide",
+      "title": "China Visa Free Countries: Compare Entry and Transit Rules",
+      "description": "Compare selected ordinary passports for mainland China travel. See which official rule covers a visit, which requires onward transit, and how long each stay can last.",
+      "index": true,
+      "navLabel": "Passport countries",
+      "lastModified": "2026-12-08",
+      "canonical": "/countries/"
+    },
+    {
+      "path": "/how-we-verify/",
+      "contentKey": "how-we-verify",
+      "role": "guide",
+      "title": "China Visa Free Verification Method: Check Before Booking",
+      "description": "Find the official Chinese entry or transit notice for your trip, test its dates and limits against your tickets, and resolve conflicting guidance before booking.",
+      "index": true,
+      "navLabel": "Verify a rule",
+      "lastModified": "2026-12-08",
+      "canonical": "/how-we-verify/"
     }
   ],
   "nav": [
@@ -1240,6 +1284,27 @@
         {
           "label": "Trip Planner",
           "href": "/trip-planner/"
+        }
+      ]
+    },
+    {
+      "title": "Travel guides",
+      "links": [
+        {
+          "label": "Two-week China itinerary",
+          "href": "/itineraries/2-week-china-itinerary/"
+        },
+        {
+          "label": "Payment apps for tourists",
+          "href": "/before-you-go/"
+        },
+        {
+          "label": "Visa-free countries",
+          "href": "/countries/"
+        },
+        {
+          "label": "How to verify a visa rule",
+          "href": "/how-we-verify/"
         }
       ]
     },
