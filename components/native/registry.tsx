@@ -31,4 +31,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/itineraries/10-day-china-itinerary/": Itineraries10DayChinaPage,
   "/itineraries/2-week-china-itinerary/": TravelGuidePage,
   "/before-you-go/": TravelGuidePage,
+  "/countries/": TravelGuidePage,
+  "/how-we-verify/": TravelGuidePage,
 };

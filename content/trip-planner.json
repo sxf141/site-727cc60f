@@ -103,7 +103,7 @@
     {
       "id": "limitations",
       "title": "What the planner does not do",
-      "body": "The planner is a drafting tool, and its limits are worth saying plainly.",
+      "body": "The planner is a drafting tool, and its limits are worth saying plainly.\n\nBefore choosing a day count, [compare the entry and transit limits for your passport](/countries/) and [verify that the official rule covers every stop](/how-we-verify/).",
       "table": {
         "caption": "The planner's limits at a glance",
         "columns": [

@@ -1,0 +1,29 @@
+{
+  "title": "China Visa Free Countries: Compare Entry and Transit Rules",
+  "description": "Compare selected ordinary passports for mainland China travel. See which official rule covers a visit, which requires onward transit, and how long each stay can last.",
+  "h1": "China visa-free countries: compare passport rules",
+  "heroText": "Use the country that issued your passport, not where you live. These examples cover ordinary passports for mainland China; they are not a complete list of countries or exemptions.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "passport-comparison",
+      "title": "Which rule fits your passport and trip?",
+      "table": {
+        "caption": "Selected passports and routes. An omitted country is not a visa decision.",
+        "lastCheckedAt": "2026-12-08",
+        "columns": ["Passport country", "Route and limit", "What the notice covers"],
+        "rows": [
+          {"cells": ["Australia, France, Germany, Japan", "Unilateral entry · up to 30 days", "The [Chinese embassy’s extension notice](https://sa.china-embassy.gov.cn/eng/lsfw/202612/t20261201_12070884.htm) names these countries for tourism, business, family visits, exchanges and transit through 31 December 2028. A tourist visit need not be part of a journey to a third country."]},
+          {"cells": ["Singapore", "Bilateral entry · up to 30 days", "The [Singapore consulate’s travel notice](https://chengdu.mfa.gov.sg/mission-updates/travel-notice-for-china/) confirms a reciprocal arrangement effective 9 February 2024. For a holiday with a flight home, check this agreement, not the unilateral list or its expiry. Do not assume a short stay authorizes employment."]},
+          {"cells": ["Kyrgyzstan, Vietnam", "Conditional transit · up to 240 hours", "From 20 August 2026 the [National Immigration Administration announcement](https://en.nia.gov.cn/n147418/n147468/c217849/content.html) allows qualifying transit, including sightseeing within designated areas. Use eligible ports and hold an interline ticket with confirmed dates and itinerary to a third country or region; a flight straight back to the origin does not qualify."]}
+        ]
+      }
+    },
+    {
+      "id": "apply-the-rule",
+      "title": "Before choosing flights",
+      "body": "Read the notice for the passport you will actually present. If you are going to work or study, or your visit extends beyond the published limit, ask the Chinese consulate about the appropriate visa before booking. For transit, check every overnight stop against the permitted area, not just the airport where you land.\n\nUse the [passport checker](/) for a starting point, then [verify your dates and route against the official notice](/how-we-verify/). Once you know your stay limit, enter it in the [trip planner](/trip-planner/)."
+    }
+  ],
+  "faq": []
+}

@@ -42,7 +42,7 @@
       "copyContractRef": "copy:7dfe04a1ecb74b1d00b1f96ae264f5297b1fecc1dc3cb145b112ecc9b3f12053",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/trip-planner/",
@@ -70,7 +70,7 @@
       "copyContractRef": "copy:cfed2618cf9f81941b277efa453008afca90e62515d3f9dceca1a0c28baeddee",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/contact/",
@@ -164,7 +164,7 @@
       "description": "A 10 day China itinerary built around your visa-free days. Check your passport, see the day-by-day route, then draft your own plan with the trip planner.",
       "index": true,
       "navLabel": "10-Day Itinerary",
-      "lastModified": "2026-12-07",
+      "lastModified": "2026-12-08",
       "canonical": "/itineraries/10-day-china-itinerary/"
     },
     {
@@ -188,6 +188,28 @@
       "navLabel": "Payment apps",
       "lastModified": "2026-12-07",
       "canonical": "/before-you-go/"
+    },
+    {
+      "path": "/countries/",
+      "contentKey": "countries",
+      "role": "guide",
+      "title": "China Visa Free Countries: Compare Entry and Transit Rules",
+      "description": "Compare selected ordinary passports for mainland China travel. See which official rule covers a visit, which requires onward transit, and how long each stay can last.",
+      "index": true,
+      "navLabel": "Passport countries",
+      "lastModified": "2026-12-08",
+      "canonical": "/countries/"
+    },
+    {
+      "path": "/how-we-verify/",
+      "contentKey": "how-we-verify",
+      "role": "guide",
+      "title": "China Visa Free Verification Method: Check Before Booking",
+      "description": "Find the official Chinese entry or transit notice for your trip, test its dates and limits against your tickets, and resolve conflicting guidance before booking.",
+      "index": true,
+      "navLabel": "Verify a rule",
+      "lastModified": "2026-12-08",
+      "canonical": "/how-we-verify/"
     }
   ],
   "nav": [
@@ -1275,6 +1297,14 @@
         {
           "label": "Payment apps for tourists",
           "href": "/before-you-go/"
+        },
+        {
+          "label": "Visa-free countries",
+          "href": "/countries/"
+        },
+        {
+          "label": "How to verify a visa rule",
+          "href": "/how-we-verify/"
         }
       ]
     },

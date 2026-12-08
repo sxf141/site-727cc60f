@@ -1,0 +1,37 @@
+{
+  "title": "China Visa Free Verification Method: Check Before Booking",
+  "description": "Find the official Chinese entry or transit notice for your trip, test its dates and limits against your tickets, and resolve conflicting guidance before booking.",
+  "h1": "How to verify China’s visa-free rules before booking",
+  "heroText": "Keep your passport and proposed flights beside the notice. You need to match a particular trip to a rule, not just find your country in a list.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "find-the-notice",
+      "title": "Start with the authority for your route",
+      "items": [
+        {"title": "Visiting mainland China", "body": "Look in the consular notices of the Chinese embassy for your passport country. For unilateral entry, find the dated policy notice and its country list. For a bilateral exemption, look for the agreement between the two countries: it may cover different passport classes or activities."},
+        {"title": "Passing through China", "body": "Consult the National Immigration Administration (NIA). Find the transit announcement for your nationality and the applicable port and permitted-area list. A notice about entry to Hainan alone is not permission to travel across the mainland."}
+      ]
+    },
+    {
+      "id": "match-the-trip",
+      "title": "Match the notice to the booking",
+      "steps": [
+        {"title": "Read the operative dates", "body": "The publication date tells you when the notice appeared, not when travel can begin. Compare the effective date and any end date with your proposed entry. If your stay crosses a policy deadline, ask the consulate how it applies before paying."},
+        {"title": "Match the document and purpose", "body": "Check the issuing country and passport class, then find your reason for travel in the notice. An exemption for diplomatic passports does not cover an ordinary passport. A tourism provision does not by itself authorize work."},
+        {"title": "Trace the route and count the stay", "body": "Write down the last point before mainland China, entry port, overnight stops, exit port and first onward destination. For transit, check the third-country or region condition, ticket confirmation, both ports and the permitted area. Use the authority’s start-of-stay counting rule and your scheduled departure time, not the number of hotel nights."}
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: Paris–Shanghai–Paris in January 2027",
+      "body": "Suppose you hold an ordinary French passport and plan to enter Shanghai on 10 January for sightseeing and fly back to Paris on 17 January. Your destination after China is the same country you left, so do not rely on third-country transit. Check ordinary-passport entry instead.\n\nThe [November 2025 embassy notice](https://sa.china-embassy.gov.cn/eng/lsfw/202511/t20251104_11746345.htm) ran through December 2026. Read alone, it does not cover your arrival. The [1 December 2026 extension](https://sa.china-embassy.gov.cn/eng/lsfw/202612/t20261201_12070884.htm) explicitly names France, includes tourism and extends the policy through 31 December 2028. Both travel dates fall inside that window, and the visit is shorter than the 30-day limit. On those facts, the unilateral rule fits; no third-country ticket is needed for that rule."
+    },
+    {
+      "id": "resolve-conflicts",
+      "title": "When two notices disagree",
+      "body": "Compare their scope first. A newer transit announcement does not replace a bilateral entry agreement. For the same route, look for language extending or replacing the earlier provision. Save the applicable notice with its URL and effective dates. If neither text settles the question, send your dates, purpose, passport class and flight sequence to the Chinese consulate or ask the NIA about the port before committing to non-refundable tickets.\n\nUse the [passport checker](/) to identify a route to investigate, or [compare selected passport countries](/countries/). Take the stay limit you confirmed to the [trip planner](/trip-planner/); a draft itinerary is not entry clearance."
+    }
+  ],
+  "faq": []
+}
