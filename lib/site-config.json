@@ -193,11 +193,11 @@
       "path": "/countries/",
       "contentKey": "countries",
       "role": "guide",
-      "title": "China Visa Free Countries: Compare Entry and Transit Rules",
-      "description": "Compare selected ordinary passports for mainland China travel. See which official rule covers a visit, which requires onward transit, and how long each stay can last.",
+      "title": "China Visa-Free Policy by Passport: Compare Entry and Transit",
+      "description": "Compare mainland China’s visa-free rules for selected passport countries. See how a return flight differs from onward transit and check the official notice for each route.",
       "index": true,
       "navLabel": "Passport countries",
-      "lastModified": "2026-12-08",
+      "lastModified": "2026-12-10",
       "canonical": "/countries/"
     },
     {
@@ -208,7 +208,7 @@
       "description": "Find the official Chinese entry or transit notice for your trip, test its dates and limits against your tickets, and resolve conflicting guidance before booking.",
       "index": true,
       "navLabel": "Verify a rule",
-      "lastModified": "2026-12-08",
+      "lastModified": "2026-12-10",
       "canonical": "/how-we-verify/"
     }
   ],

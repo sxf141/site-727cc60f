@@ -1,8 +1,8 @@
 {
-  "title": "China Visa Free Countries: Compare Entry and Transit Rules",
-  "description": "Compare selected ordinary passports for mainland China travel. See which official rule covers a visit, which requires onward transit, and how long each stay can last.",
-  "h1": "China visa-free countries: compare passport rules",
-  "heroText": "Use the country that issued your passport, not where you live. These examples cover ordinary passports for mainland China; they are not a complete list of countries or exemptions.",
+  "title": "China Visa-Free Policy by Passport: Compare Entry and Transit",
+  "description": "Compare mainland China’s visa-free rules for selected passport countries. See how a return flight differs from onward transit and check the official notice for each route.",
+  "h1": "China’s visa-free policy by passport",
+  "heroText": "Compare ordinary passports by issuing country, not where you live. For a mainland China trip, check whether the rule covers a visit or requires travel to a third country or region.",
   "ctas": [],
   "sections": [
     {
@@ -20,10 +20,18 @@
       }
     },
     {
+      "id": "return-or-onward",
+      "title": "One US passport, two routes through Shanghai",
+      "body": "Return: Seoul–Shanghai–Seoul takes you back to South Korea. The US entry in the transit list above does not cover this round trip.\n\nOnward: Seoul–Shanghai–Tokyo takes you to Japan instead. That meets the third-country condition, but it is not clearance to enter. Check the permitted ports and stops, stay limit and confirmed onward seat and date in the NIA notice above."
+    },
+    {
       "id": "apply-the-rule",
       "title": "Before choosing flights",
-      "body": "Read the notice for the passport you will actually present. If you are going to work or study, or your visit extends beyond the published limit, ask the Chinese consulate about the appropriate visa before booking. For transit, check every overnight stop against the permitted area, not just the airport where you land.\n\nUse the [passport checker](/) for a starting point, then [verify your dates and route against the official notice](/how-we-verify/). Once you know your stay limit, enter it in the [trip planner](/trip-planner/) — and once you know your days, the [10 day China itinerary](/itineraries/10-day-china-itinerary/) shows the worked route that number buys."
+      "body": "Read the notice for the passport you will actually present. If you are going to work or study, or your visit extends beyond the published limit, ask the Chinese consulate about the appropriate visa before booking. For transit, check every overnight stop against the permitted area, not just the airport where you land.\n\nIf an official notice differs from a row above, [report the row for correction](/contact/) with the notice URL and the date the rule applies.\n\nUse the [passport checker](/) for a starting point, then [verify your dates and route against the official notice](/how-we-verify/). Once you know your stay limit, enter it in the [trip planner](/trip-planner/) — and once you know your days, the [10 day China itinerary](/itineraries/10-day-china-itinerary/) shows the worked route that number buys."
     }
   ],
-  "faq": []
+  "faq": [
+    {"question": "What if my passport country isn’t in the table?", "answer": "The table compares selected countries; it is not a full list of exemptions. Check your Chinese embassy’s notice for an ordinary-passport visit, or the NIA’s list and route conditions for transit."},
+    {"question": "Do all 30-day visits use the same visa-free policy?", "answer": "No. France appears in the unilateral extension notice, while Singapore’s 30-day arrangement comes from a bilateral agreement. Use the notice for the passport you will present rather than applying another country’s dates to your booking."}
+  ]
 }
