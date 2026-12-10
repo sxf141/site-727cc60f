@@ -82,7 +82,7 @@
 .home-photo-credits summary {width:fit-content; cursor:pointer; padding-block:8px;}
 .home-photo-credits li {margin-block:6px;}
 @media (max-width:1000px) {
-.cvf-page .hero.hero--home {grid-template-columns:minmax(0,1fr); grid-template-areas:"intro" "places" "tool";}
+.cvf-page .hero.hero--home {grid-template-columns:minmax(0,1fr); grid-template-areas:"intro" "tool" "places";}
 }
 @media (max-width:650px) {
 .home-selection {grid-template-columns:minmax(0,1fr); gap:24px;}

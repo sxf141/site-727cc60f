@@ -30,13 +30,13 @@ export function HomePage({ content, config }: NativeRouteProps) {
                 {content.ctas.map((cta) => <a key={cta.href} href={cta.href}>{cta.label}</a>)}
               </div>
             </div>
+            <div className="hero-tool">{spec ? <VisaChecker spec={spec} strings={t} /> : null}</div>
             <div className="home-selection">
               <Place id="mutianyu" />
               <Place id="warriors" />
               <Place id="li-river" />
               <PhotoCredits />
             </div>
-            <div className="hero-tool">{spec ? <VisaChecker spec={spec} strings={t} /> : null}</div>
           </section>
           <section id="how-it-works" className="container home-steps" aria-labelledby="check-steps-title">
             <h2 id="check-steps-title">How the check works</h2>
