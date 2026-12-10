@@ -31,7 +31,7 @@ export function TripPlannerPage({ route, content, config }: NativeRouteProps) {
         </a>
         <SiteHeader config={config} />
         <main id="main">
-          <section className="container hero hero--home" aria-labelledby="page-title">
+          <section className="container hero hero--planner" aria-labelledby="page-title">
             <div className="hero-head">
               <h1 id="page-title">{content.h1}</h1>
             </div>
