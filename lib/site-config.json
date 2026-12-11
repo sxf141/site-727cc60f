@@ -221,6 +221,17 @@
       "navLabel": "China visa itinerary sample",
       "lastModified": "2026-12-11",
       "canonical": "/itineraries/china-visa-sample-itinerary/"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "article",
+      "title": "About China Visa Free",
+      "description": "Learn who provides China Visa Free, what a passport and route check can tell you, and where to confirm entry requirements before you travel.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-11",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -1326,6 +1337,10 @@
     {
       "title": "Trust",
       "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
         {
           "label": "Contact",
           "href": "/contact/"
