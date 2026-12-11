@@ -210,6 +210,17 @@
       "navLabel": "Verify a rule",
       "lastModified": "2026-12-10",
       "canonical": "/how-we-verify/"
+    },
+    {
+      "path": "/itineraries/china-visa-sample-itinerary/",
+      "contentKey": "itineraries-china-visa-sample-itinerary",
+      "role": "guide",
+      "title": "Sample Itinerary for a China Visa Application",
+      "description": "See how to record arrival, city transfers, overnight stays and departure in a China tourist visa itinerary, then fill in the template with your own plans.",
+      "index": true,
+      "navLabel": "China visa itinerary sample",
+      "lastModified": "2026-12-11",
+      "canonical": "/itineraries/china-visa-sample-itinerary/"
     }
   ],
   "nav": [
@@ -1293,6 +1304,10 @@
         {
           "label": "Two-week China itinerary",
           "href": "/itineraries/2-week-china-itinerary/"
+        },
+        {
+          "label": "China visa itinerary sample",
+          "href": "/itineraries/china-visa-sample-itinerary/"
         },
         {
           "label": "Payment apps for tourists",
