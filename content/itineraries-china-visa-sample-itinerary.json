@@ -1,0 +1,116 @@
+{
+  "title": "Sample Itinerary for a China Visa Application",
+  "description": "See how to record arrival, city transfers, overnight stays and departure in a China tourist visa itinerary, then fill in the template with your own plans.",
+  "h1": "Sample Itinerary for a China Visa Application",
+  "heroText": "Do you need a separate itinerary for your China tourist visa application? Start with the document checklist for the office handling your application. If it asks for an itinerary, use the example below to see what goes in each column.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "check-the-local-instructions",
+      "title": "Find the checklist for your application",
+      "body": "Use [China’s Ministry of Foreign Affairs mission directory](https://www.mfa.gov.cn/eng/zwjg_665342/) to find the embassy or consulate responsible for your application. Read its latest tourist visa instructions and, if it designates a visa centre, check that centre’s instructions too. Look for a required form and any instructions on which supporting documents to include. If the office supplies its own form, use that instead of the blank table below."
+    },
+    {
+      "id": "worked-example",
+      "title": "See how the trip fits into the table",
+      "body": "This example takes the planner’s Beijing–Shanghai route and puts it into an application table. The month and year are placeholders. Read across the transfer row to see why the Shanghai hotel appears there: that’s where the traveller sleeps after taking the train, even though the day starts in Beijing.",
+      "table": {
+        "columns": [
+          "Local date",
+          "City or route",
+          "Activity and transport",
+          "Overnight stay"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "01 / MM / YYYY",
+              "Arrival in Beijing",
+              "Land in Beijing; travel to the hotel",
+              "Beijing hotel"
+            ]
+          },
+          {
+            "cells": [
+              "02 / MM / YYYY",
+              "Beijing",
+              "Visit the Forbidden City",
+              "Beijing hotel"
+            ]
+          },
+          {
+            "cells": [
+              "03 / MM / YYYY",
+              "Beijing → Shanghai",
+              "Check out; take the train to Shanghai",
+              "Shanghai hotel"
+            ]
+          },
+          {
+            "cells": [
+              "04 / MM / YYYY",
+              "Departure from Shanghai",
+              "Check out; fly out of Shanghai",
+              "None — departing China"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "blank-template",
+      "title": "Fill in your own itinerary",
+      "body": "If you’re still deciding where to go, use the [10-day China itinerary](/itineraries/10-day-china-itinerary/) for route inspiration before filling in the template.\n\nCopy the blank table into your document and add rows as needed. Replace the sample with your own local travel dates, route, and verified transport and accommodation details. For a flight that lands the day after takeoff, start with the local landing date in China. Where the checklist asks for booking details, use the names and references shown on your records. If an arrangement is still tentative, don’t label it confirmed.",
+      "table": {
+        "columns": [
+          "Local date",
+          "City or route",
+          "Activity and transport",
+          "Overnight stay"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "",
+              "",
+              "",
+              ""
+            ]
+          },
+          {
+            "cells": [
+              "",
+              "",
+              "",
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "before-submission",
+      "title": "Check the itinerary before submitting",
+      "body": "",
+      "items": [
+        {
+          "title": "Dates",
+          "body": "Read down the date column. There should be one row per day, without gaps, from arrival through departure."
+        },
+        {
+          "title": "Overnight stays",
+          "body": "Account for every night in China, including any night spent in transit rather than at an accommodation."
+        },
+        {
+          "title": "Transport",
+          "body": "Check that the travel dates and both endpoints of each leg match your actual arrangements and any supporting records you supply."
+        }
+      ]
+    },
+    {
+      "id": "draft-your-route",
+      "title": "Ready to draft your route?",
+      "body": "Use the [trip planner](/trip-planner/) to draft a route around your own dates, then transfer the verified details into your table."
+    }
+  ]
+}
