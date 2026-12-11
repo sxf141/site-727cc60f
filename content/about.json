@@ -1,0 +1,34 @@
+{
+  "title": "About China Visa Free",
+  "description": "Learn who provides China Visa Free, what a passport and route check can tell you, and where to confirm entry requirements before you travel.",
+  "h1": "About China Visa Free",
+  "heroText": "China Visa Free is an independent, unofficial travel reference for people planning a trip to mainland China. It is not run by the Chinese government.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-this-site-does",
+      "title": "What this site does",
+      "body": "The checker applies published entry rules in your browser and shows when the policy behind your result was last checked. It doesn’t ask for a passport number or arrange visas. For questions about the site itself, [contact us](/contact/)."
+    },
+    {
+      "id": "what-a-check-can-tell-you",
+      "title": "What a check can and can’t tell you",
+      "body": "Your result identifies the visa-free conditions that may apply to the trip you enter. It isn’t permission to enter. Before you book, confirm the requirements for your trip with China’s National Immigration Administration. Border officials make the final decision on admission.\n\nTake a traveler using the same French passport on either route below. Changing just the flight out of Beijing can change which rules the checker considers. See [how we verify results](/how-we-verify/) for the sources and rules behind the check.",
+      "items": [
+        {
+          "title": "Round trip · Tokyo → Beijing → Tokyo",
+          "body": "The traveler flies back to the country they arrived from."
+        },
+        {
+          "title": "Onward trip · Tokyo → Beijing → Seoul",
+          "body": "The flight to South Korea is what makes visa-free transit worth checking here: that policy requires travel onward to a third country or region. The route alone doesn’t establish eligibility."
+        }
+      ]
+    },
+    {
+      "id": "check-your-trip",
+      "title": "Try it with your itinerary",
+      "body": "Select the passport you’ll travel with and enter your planned route, including where you’ll arrive from and where you’ll go next.\n\n[Check your passport and route](/)"
+    }
+  ]
+}
