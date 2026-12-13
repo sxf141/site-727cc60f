@@ -315,7 +315,9 @@ export function FaqList({ faq, language = "en", closing, centred = false }: { fa
             {faq.map((item, i) => (
               <div key={i}>
                 <h3>{item.question}</h3>
-                <p>{renderInline(item.answer, `faq-${i}`, true)}</p>
+                {item.answer.split(/\n\n+/).map((part, j) => (
+                  <p key={j}>{renderInline(part, `faq-${i}-${j}`, true)}</p>
+                ))}
               </div>
             ))}
           </div>

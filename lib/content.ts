@@ -190,7 +190,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
         ? { ...section.table, caption: section.table.caption ? sanitizeHeading(section.table.caption) : section.table.caption }
         : section.table,
     })),
-    faq: page.faq?.map((item) => ({ question: sanitizeHeading(item.question), answer: sanitizeProse(item.answer) })),
+    faq: page.faq?.map((item) => ({ question: sanitizeHeading(item.question), answer: item.answer.split(/\n{2,}/).map(sanitizeProse).filter(Boolean).join("\n\n") })),
   };
 }
 
