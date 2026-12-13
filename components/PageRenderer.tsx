@@ -297,11 +297,15 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   const recipeStylesHref = staticAssetHref(recipeStyles);
   const pageTitle = content.title || route.title || content.h1;
   const pageDescription = (content.description || route.description || content.heroText || content.h1).slice(0, 300);
-  const synchronizedSchema = synchronizeFaqJsonLd(content.schema, content.faq);
-  const faqSchema = content.faq?.length && !synchronizedSchema.hasFaq ? {
+  const faqEntries = content.faq?.map(entry => ({
+    ...entry,
+    answer: entry.answer.replace(/\[([^\]]+)\]\(\/[^)]+\)/g, "$1"),
+  }));
+  const synchronizedSchema = synchronizeFaqJsonLd(content.schema, faqEntries);
+  const faqSchema = faqEntries?.length && !synchronizedSchema.hasFaq ? {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: content.faq.map((entry) => ({
+    mainEntity: faqEntries.map((entry) => ({
       "@type": "Question",
       name: entry.question,
       acceptedAnswer: { "@type": "Answer", text: entry.answer },

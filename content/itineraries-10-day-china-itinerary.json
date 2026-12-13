@@ -148,27 +148,27 @@
     },
     {
       "question": "Can I see the Great Wall on a 10 day China itinerary?",
-      "answer": "Yes — this 10 day China itinerary gives the Wall a full day inside the days 3–5 Beijing block, with the Temple of Heaven and the Summer Palace around it, so the Wall never has to compete with a train day. For the trip itself, Mutianyu fits a day trip from Beijing best: the drive is about an hour and a half, the cable car shortens the climb, and you are back in the city by evening, which Badaling's crowds and the farther Jinshanling rarely manage on the same schedule."
+      "answer": "Yes — this 10 day China itinerary gives the Wall a full day inside the days 3–5 Beijing block, with the Temple of Heaven and the Summer Palace around it, so the Wall never has to compete with a train day.\n\nMutianyu fits a day trip from Beijing best: the drive is about an hour and a half, the cable car shortens the climb, and you are back in the city by evening, which Badaling's crowds and the farther Jinshanling rarely manage on the same schedule."
     },
     {
       "question": "Does a ten-day itinerary automatically fit the transit time limit?",
       "answer": "No. Check the flights on either side of mainland China, your passport, the ports and the permitted travel area. Confirm how the stay is counted before you book, and use the deadline given to you at entry rather than an estimate based on touchdown."
     },
     {
-      "question": "What if my permitted stay is shorter than the itinerary?",
-      "answer": "Shorten the route to fit your permission. One option is to stay in Beijing and drop the Shanghai leg, provided your new exit port and onward flight still qualify. If you need the full itinerary, check visa options before booking."
-    },
-    {
       "question": "Can I fly back to my starting country after visiting both cities?",
       "answer": "Not under the third-destination condition of visa-free transit if your outbound flight returns directly to the same country or region you arrived from. A separate visa waiver may cover a return trip; check the conditions for your passport."
     },
     {
-      "question": "What if my visa-free stay is shorter than 10 days?",
-      "answer": "Run the passport check before cutting anything, because the number it returns is the one that counts, not the itinerary's. If it comes back under ten, shorten the Beijing block rather than the trip: drop the Summer Palace and the half-open day, keep the Great Wall, and leave the day-six train alone so Shanghai keeps its three full days. If your passport allows more than ten, the two-week itinerary shows where the extra days earn their keep."
+      "question": "What if I can stay for fewer than ten days?",
+      "answer": "Check your permitted stay before booking. To shorten this 10 day China itinerary by two days, skip the Summer Palace and the flexible day, keep the Great Wall and take an earlier train to preserve three full days in Shanghai.\n\nFor a shorter visit, consider Beijing alone. Confirm that your new exit port and onward flight still qualify. If you need all ten days, check your visa options."
+    },
+    {
+      "question": "Need an itinerary for a visa application?",
+      "answer": "Review the [visa itinerary example](/itineraries/china-visa-sample-itinerary/#worked-example), then use the [blank form](/itineraries/china-visa-sample-itinerary/#blank-template) to list your own dates, hotels and transport. Follow the instructions of the office handling your application."
     },
     {
       "question": "Where can I adapt this route to my dates?",
-      "answer": "Use the passport checker first, then open the trip planner from this page. Compare the suggested departure day with your own permitted stay before reserving flights."
+      "answer": "Start with the [passport checker](/#check). Count the days from arrival through departure, then enter that number in the [trip planner](/trip-planner/). Match day one to your arrival date and check the draft’s departure day against your permitted stay before reserving flights."
     }
   ]
 }
