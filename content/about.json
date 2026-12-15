@@ -13,15 +13,15 @@
     {
       "id": "what-a-check-can-tell-you",
       "title": "What a check can and can’t tell you",
-      "body": "Your result identifies the visa-free conditions that may apply to the trip you enter. It isn’t permission to enter. Before you book, confirm the requirements for your trip with China’s National Immigration Administration. Border officials make the final decision on admission.\n\nTake a traveler using the same French passport on either route below. Changing just the flight out of Beijing can change which rules the checker considers. See [how we verify results](/how-we-verify/) for the sources and rules behind the check.",
+      "body": "Your result identifies the visa-free conditions that may apply to the trip you enter. It isn’t permission to enter. Before you book, confirm the requirements for your trip with China’s National Immigration Administration. Border officials make the final decision on admission.\n\nBoth trips below use the same French passport. The flight out of Beijing determines whether the route meets the onward travel requirement for transit. [Compare entry and transit rules by passport](/countries/) or see [how we verify results](/how-we-verify/).",
       "items": [
         {
           "title": "Round trip · Tokyo → Beijing → Tokyo",
-          "body": "The traveler flies back to the country they arrived from."
+          "body": "Returning to Japan doesn’t meet the third-country requirement. Check whether a separate visa-free entry rule covers your visit."
         },
         {
           "title": "Onward trip · Tokyo → Beijing → Seoul",
-          "body": "The flight to South Korea is what makes visa-free transit worth checking here: that policy requires travel onward to a third country or region. The route alone doesn’t establish eligibility."
+          "body": "South Korea is a third country on this route. For visa-free transit, you still need to check the ports, permitted areas and onward ticket requirements."
         }
       ]
     },
