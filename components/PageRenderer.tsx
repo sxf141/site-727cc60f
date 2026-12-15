@@ -419,7 +419,8 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
       </head>
       <body data-composition="native-authored">
-        {config.publicSalesAllowed === true && config.runtimeRequirements?.requiresBilling === true ? <PaidCardViews /> : null}
+        {/* Observe actual offer visibility independently of checkout availability. */}
+        <PaidCardViews />
         {/* Nothing is stamped around the page: the skip link, the preview
             notice, sign-in, checkout, analytics and ads are the site's own
             code (owner 2026-11-20); QA measures each outcome. */}

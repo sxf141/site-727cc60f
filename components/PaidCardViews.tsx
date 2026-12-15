@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { mayReport } from "../lib/shipsite-events";
+import { mayReport, track } from "../lib/shipsite-events";
 
 // Paid checkout CTAs supply the offer and moment. Leave static paywall marks
 // off these cards: the kit's initial scan checks layout, not the viewport.
@@ -14,8 +14,6 @@ export function watchPaidCards() {
   const observed = new Set<Element>();
   function scan() {
     if (document.visibilityState !== 'visible' || !mayReport()) return;
-    const kit = (window as Window & { __shipsiteFunnel?: { refresh(): void } }).__shipsiteFunnel;
-    if (!kit) return;
     for (const card of inView) {
       const cta = card.querySelector('[data-shipsite-cta][data-shipsite-offer][data-shipsite-moment]');
       const offer = cta?.getAttribute('data-shipsite-offer');
@@ -30,21 +28,12 @@ export function watchPaidCards() {
       const key = card.getAttribute('data-paid-card') || `${moment}:${offer}`;
       if (seen.has(key)) continue;
       seen.add(key);
-      // Give the existing delegate one synchronous scan. Never leave a mark
-      // behind for a second impression after a hide/show or a remount.
-      const attrs = ['moment', 'offer', 'variant'].map(t => `data-shipsite-${t}`);
-      const previous = attrs.map(a => card.getAttribute(a));
-      try {
-        for (const attr of attrs) {
-          const value = cta.getAttribute(attr);
-          if (value) card.setAttribute(attr, value);
-        }
-        card.setAttribute('data-shipsite-paywall', '');
-        kit.refresh();
-      } finally {
-        card.removeAttribute('data-shipsite-paywall');
-        attrs.forEach((a,i) => previous[i] === null ? card.removeAttribute(a) : card.setAttribute(a, previous[i]));
-      }
+      const variant = cta.getAttribute('data-shipsite-variant');
+      track('paywall_shown', {
+        offer_id: offer,
+        ...(['wait','limit','result','export','return','page'].includes(moment) ? { moment } : {}),
+        ...(variant && /^[a-z0-9][a-z0-9_.:-]{0,39}$/i.test(variant) ? { variant } : {})
+      });
     }
   }
   const observer = new IntersectionObserver(entries => {
