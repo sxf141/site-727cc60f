@@ -241,7 +241,6 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
             {t.visaCheckButton}
           </button>
         </div>
-        <p className="fine">{t.visaPrivacyLine}</p>
       </form>
 
       <div data-tool-output id="cvf-output">
