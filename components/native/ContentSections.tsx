@@ -134,6 +134,31 @@ export function MediaFigure({ image, tall = false, band = false }: { image: Page
 }
 
 function Cards({ section, doc }: { section: PageSection; doc: boolean }) {
+  if (section.id === "what-to-write" || section.id === "what-we-cannot-help") {
+    return (
+      <div className="ss-scroll">
+        <table aria-label={section.title}>
+          <tbody>
+            {section.items?.map((item, i) => (
+              <tr key={i}>
+                <th scope="row">{item.title}</th>
+                <td>
+                  <p>{renderInline(item.body, `${section.id}-i${i}`)}</p>
+                  {item.points?.length ? (
+                    <ul className="card-points">
+                      {item.points.map((point, j) => (
+                        <li key={j}>{renderInline(point, `${section.id}-i${i}-p${j}`)}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
   if (doc) {
     return (
       <div className="doc-items">
@@ -226,8 +251,10 @@ function SectionBlock({
       <div className="band">
         <section id={section.id} className="page-section">
           <div className="container">
-            <h2>{section.title}</h2>
-            <div className="section-body">{paragraphs(section.body, section.id)}</div>
+            <div className="ss-lines">
+              <h2>{section.title}</h2>
+              <div className="section-body">{paragraphs(section.body, section.id)}</div>
+            </div>
             {section.steps?.length ? <Steps section={section} /> : null}
             {section.items?.length ? <Cards section={section} doc={false} /> : null}
             <DatedTable table={section.table} language={language} />

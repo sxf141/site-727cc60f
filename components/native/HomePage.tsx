@@ -2,6 +2,7 @@
 import { SiteFooter, SiteHeader, chromeFontClass } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
+import { HeroTool } from "../Layout";
 import { Place, PhotoCredits } from "./ChinaPlaces";
 import { VisaChecker } from "./VisaChecker";
 import { TripPlannerTool } from "./TripPlannerTool";
@@ -19,9 +20,8 @@ export function HomePage({ content, config }: NativeRouteProps) {
         </a>
         <SiteHeader config={config} />
         <main id="main">
-          <section className="container hero hero--home" aria-labelledby="page-title">
+          <HeroTool id="page" title={content.h1} intro={
             <div className="travel-intro">
-              <h1 id="page-title">{content.h1}</h1>
               <div className="hero-lede" id="why-this-site">
                 <p className="lede">{renderInline(content.heroText, "hero")}</p>
               </div>
@@ -30,23 +30,23 @@ export function HomePage({ content, config }: NativeRouteProps) {
                 {content.ctas.map((cta) => <a key={cta.href} href={cta.href}>{cta.label}</a>)}
               </div>
             </div>
-            <div className="hero-tool">
+          }>
               {spec ? (
                 <>
                   <VisaChecker spec={spec} strings={t} />
                   <p className="fine">{t.visaPrivacyLine}</p>
                 </>
               ) : null}
-            </div>
-            <div className="home-selection">
+          </HeroTool>
+          <section className="container ss-flow" aria-labelledby="page-title">
               <Place id="mutianyu" />
               <Place id="warriors" />
               <Place id="li-river" />
               <PhotoCredits />
-            </div>
           </section>
-          <section id="how-it-works" className="container home-steps" aria-labelledby="check-steps-title">
+          <section id="how-it-works" className="container home-steps ss-lines" aria-labelledby="check-steps-title">
             <h2 id="check-steps-title">How the check works</h2>
+            <p>China Visa Free checks ordinary passports, so use the country that issued your travel document, not your country of residence.</p>
             <ol className="steps-list">
               <li>Check your passport and arrival mode.</li>
               <li>If eligible, follow the planner link in your result.</li>
@@ -61,14 +61,14 @@ export function HomePage({ content, config }: NativeRouteProps) {
           {plannerSpec ? (
             <section className="page-section planner-home" aria-labelledby="plan-home-title">
               <div className="container">
-                <h2 id="plan-home-title">{plannerSpec.title}</h2>
+                <div className="ss-lines"><h2 id="plan-home-title">{plannerSpec.title}</h2></div>
                 <TripPlannerTool spec={plannerSpec} strings={t} heading={false} />
               </div>
             </section>
           ) : null}
           <div className="home-faq">
             <FaqList faq={content.faq} language={config.language} centred />
-            <p className="container"><a href="#check">Back to the passport check</a></p>
+            <div className="ss-lines"><p><a href="#check">Back to the passport check</a></p></div>
           </div>
         </main>
         <SiteFooter config={config} policyDateInBody />
