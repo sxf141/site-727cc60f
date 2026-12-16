@@ -134,7 +134,7 @@ export function MediaFigure({ image, tall = false, band = false }: { image: Page
 }
 
 function Cards({ section, doc }: { section: PageSection; doc: boolean }) {
-  if (section.id === "what-to-write" || section.id === "what-we-cannot-help") {
+  if (section.id === "what-we-cannot-help") {
     return (
       <div className="ss-scroll">
         <table aria-label={section.title}>
@@ -168,6 +168,25 @@ function Cards({ section, doc }: { section: PageSection; doc: boolean }) {
             <p>{renderInline(item.body, `${section.id}-i${i}`, true)}</p>
           </div>
         ))}
+      </div>
+    );
+  }
+  if (section.id === "what-to-write" && section.items) {
+    return (
+      <div className="ss-scroll">
+        <table className="guidance" aria-label={section.title}>
+          <tbody>{section.items.map((item, i) => (
+            <tr key={i}>
+              <th scope="row">{item.title}</th>
+              <td>{renderInline(item.body, `${section.id}-i${i}`)}</td>
+              <td><ul className="card-points">
+                {item.points?.map((point, j) => (
+                  <li key={j}>{renderInline(point, `${section.id}-i${i}-p${j}`)}</li>
+                ))}
+              </ul></td>
+            </tr>
+          ))}</tbody>
+        </table>
       </div>
     );
   }
@@ -251,9 +270,9 @@ function SectionBlock({
       <div className="band">
         <section id={section.id} className="page-section">
           <div className="container">
-            <div className="ss-lines">
+            <div className="reading-col reading-col-faq">
               <h2>{section.title}</h2>
-              <div className="section-body">{paragraphs(section.body, section.id)}</div>
+              <div className="ss-flow">{paragraphs(section.body, section.id)}</div>
             </div>
             {section.steps?.length ? <Steps section={section} /> : null}
             {section.items?.length ? <Cards section={section} doc={false} /> : null}
@@ -268,8 +287,10 @@ function SectionBlock({
   return (
     <section id={section.id} className="page-section">
       <div className="container">
-        <h2>{section.title}</h2>
-        <div className="section-body">{paragraphs(section.body, section.id)}</div>
+        <div className={section.steps || section.id === "templates" || section.id === "your-draft" ? "reading-col reading-col-faq" : undefined}>
+          <h2>{section.title}</h2>
+          <div className="ss-flow">{paragraphs(section.body, section.id)}</div>
+        </div>
         {section.steps?.length ? <Steps section={section} /> : null}
         {section.items?.length ? <Cards section={section} doc={false} /> : null}
         {section.image ? <MediaFigure image={section.image} /> : null}
@@ -329,15 +350,27 @@ export function ContentSections({
   return <>{blocks}</>;
 }
 
-export function FaqList({ faq, language = "en", closing, centred = false }: { faq?: { question: string; answer: string }[]; language?: string; closing?: { line: string; label: string; href: string }; centred?: boolean }) {
+export function FaqList({ faq, language = "en", closing, centred = false, tabular = false }: { tabular?: boolean; faq?: { question: string; answer: string }[]; language?: string; closing?: { line: string; label: string; href: string }; centred?: boolean }) {
   if (!faq?.length) return null;
   const t = uiStringsFor(language);
   return (
     <>
     <section className="page-section">
       <div className="container">
-        <div className={centred ? "reading-col reading-col-faq" : "reading-col"}>
-          <h2 id="common-questions">{t.faqHeading}</h2>
+        <div className={tabular ? "ss-flow" : centred ? "reading-col reading-col-faq" : "reading-col"}>
+          <div className={tabular ? "reading-col reading-col-faq" : undefined}><h2 id="common-questions">{t.faqHeading}</h2></div>
+          {tabular ? (
+            <div className="ss-scroll">
+              <table className="guidance" aria-labelledby="common-questions">
+                <tbody>{faq.map((item, i) => (
+                  <tr key={i}>
+                    <th scope="row">{item.question}</th>
+                    <td>{paragraphs(item.answer, `faq-${i}`)}</td>
+                  </tr>
+                ))}</tbody>
+              </table>
+            </div>
+          ) : (
           <div className="faq-list">
             {faq.map((item, i) => (
               <div key={i}>
@@ -348,6 +381,7 @@ export function FaqList({ faq, language = "en", closing, centred = false }: { fa
               </div>
             ))}
           </div>
+          )}
         </div>
       </div>
     </section>
