@@ -333,6 +333,10 @@ select[aria-invalid="true"], input[aria-invalid="true"], textarea[aria-invalid="
 
 /* Dated table */
 .table-fig { margin: 0; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+.guidance { border-collapse: collapse; }
+.guidance :is(th, td) { text-align: left; vertical-align: top; padding: var(--space-2); border-bottom: 1px solid var(--line); }
+.guidance th { background: var(--surface); }
+.guidance td > p + p { padding-top: var(--space-2); }
 .table-fig table { width: 100%; border-collapse: collapse; }
 .table-fig caption { text-align: left; padding: var(--space-3) var(--space-3) 0; font-weight: 600; font-family: var(--font-display); }
 .table-fig th, .table-fig td { padding: 12px var(--space-3); text-align: left; vertical-align: top; }
@@ -431,6 +435,7 @@ select[aria-invalid="true"], input[aria-invalid="true"], textarea[aria-invalid="
   .stamp { width: 112px; height: 112px; }
   .day-grid li { grid-template-columns: 64px minmax(0, 1fr); }
   .day-grid .text-cell { grid-column: 1 / -1; }
+  .guidance :is(th, td) { display: block; border: none; }
   .table-fig table { table-layout: fixed; min-width: 0; }
   .table-fig thead { display: none; }
   .table-fig tbody tr { display: block; padding: 10px 0; }

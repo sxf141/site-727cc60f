@@ -16,7 +16,7 @@ export function TripPlannerPage({ route, content, config }: NativeRouteProps) {
 
   const extras = {
     "money-basics": (
-      <div className="section-body">
+      <div className="reading-col reading-col-faq ss-flow">
         <p>Before you fly, <a href="/before-you-go/">set up a payment app and choose a cash backup</a>.</p>
         <p>
           See the full <a href="/itineraries/10-day-china-itinerary/">10-day China itinerary</a> or{" "}
@@ -51,7 +51,7 @@ export function TripPlannerPage({ route, content, config }: NativeRouteProps) {
             <div className="hero-tool">{spec ? <TripPlannerTool spec={spec} strings={t} /> : null}</div>
           </section>
           <ContentSections sections={content.sections} extras={extras} language={config.language} />
-          <FaqList faq={content.faq} language={config.language} closing={{ line: "Your day count is all the planner needs.", label: "Draft my itinerary", href: "#plan" }} />
+          <FaqList tabular faq={content.faq} language={config.language} closing={{ line: "Your day count is all the planner needs.", label: "Draft my itinerary", href: "#plan" }} />
         </main>
         <UpdatedLine config={config} />
         <SiteFooter config={config} />
