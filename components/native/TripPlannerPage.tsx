@@ -2,9 +2,8 @@
 // checker: the visitor's visa-free days go in, the day-by-day draft lands
 // in the card with a city sequence and a share link. The sections below
 // render from content.trip-planner.sections in array order: how the draft
-// works, the route templates, money basics with a travel photograph, and
+// works, the route templates, a worked example, and
 // the plainly-titled limits.
-import type { PageImage } from "@/lib/content";
 import { ContentSections, FaqList, renderInline } from "./ContentSections";
 import { SiteFooter, SiteHeader, UpdatedLine, chromeFontClass } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -15,12 +14,16 @@ export function TripPlannerPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language || "en");
   const spec = config.toolSpecs?.find((tool) => tool.id === "trip-planner");
 
-  const media: Record<string, PageImage> = {
-    "money-basics": {
-      src: "/images/checkpoint-queue.png",
-      alt: "A hand holding up a dark red passport at a bright border window.",
-      caption: "Cash for the first hours: not every kiosk at the border takes cards yet.",
-    },
+  const extras = {
+    "money-basics": (
+      <div className="section-body">
+        <p>Before you fly, <a href="/before-you-go/">set up a payment app and choose a cash backup</a>.</p>
+        <p>
+          See the full <a href="/itineraries/10-day-china-itinerary/">10-day China itinerary</a> or{" "}
+          <a href="#plan">enter your own trip length in the planner</a>.
+        </p>
+      </div>
+    ),
   };
 
   return (
@@ -47,7 +50,7 @@ export function TripPlannerPage({ route, content, config }: NativeRouteProps) {
             </div>
             <div className="hero-tool">{spec ? <TripPlannerTool spec={spec} strings={t} /> : null}</div>
           </section>
-          <ContentSections sections={content.sections} media={media} language={config.language} />
+          <ContentSections sections={content.sections} extras={extras} language={config.language} />
           <FaqList faq={content.faq} language={config.language} closing={{ line: "Your day count is all the planner needs.", label: "Draft my itinerary", href: "#plan" }} />
         </main>
         <UpdatedLine config={config} />

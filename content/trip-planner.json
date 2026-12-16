@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How the planner works",
-      "body": "Most planners start from the places they sell; this China trip planner starts from the entry days your passport actually gets — the stays listed in the [visa exemption guide](https://www.chinahighlights.com/travelguide/visa-application/china-visa-exemption.htm) — and fits the route to them. Not sure how to spend ten days? See the [worked 10 day China itinerary](/itineraries/10-day-china-itinerary/), drafted from this planner's own output for exactly that length.",
+      "body": "Most planners start from the places they sell; this China trip planner starts from the entry days your passport actually gets — the stays listed in the [visa exemption guide](https://www.chinahighlights.com/travelguide/visa-application/china-visa-exemption.htm) — and fits the route to them.",
       "steps": [
         {
           "title": "Enter your granted days",
@@ -56,49 +56,39 @@
     },
     {
       "id": "money-basics",
-      "title": "Money in your pocket",
-      "body": "Two apps decide whether you can pay for anything in China, and both are set up before you fly.\n\nBefore departure, [set up a payment app and choose a cash backup](/before-you-go/).",
+      "title": "What does a 10-day draft look like?",
+      "body": "With the default of 10 days, the China trip planner starts in Beijing and switches to Shanghai on day 6. This sightseeing draft does not give you permission to stay for ten days. If you’re unsure how long you can stay, [check your passport on the homepage](/) first.",
       "table": {
-        "caption": "How visitors pay in China",
+        "caption": "First day, travel day and last day",
         "columns": [
-          "Method",
-          "What it covers",
-          "Set up"
+          "Day",
+          "City",
+          "Plan"
         ],
         "rows": [
           {
             "cells": [
-              "Alipay / WeChat Pay",
-              "QR codes everywhere: small vendors, taxis, ticket machines",
-              "Link an international card before you fly"
+              "1",
+              "Beijing",
+              "Visit the Forbidden City early, then climb Jingshan Hill in Jingshan Park for a view over the gates."
             ]
           },
           {
             "cells": [
-              "Foreign cards",
-              "Hotels, large stores, bank counters",
-              "Nothing; expect exceptions"
+              "6",
+              "Beijing → Shanghai",
+              "Reach Shanghai by early afternoon and walk along the Bund at dusk."
             ]
           },
           {
             "cells": [
-              "Physical yuan",
-              "Backup when mobile networks fail",
-              "Withdraw a small amount on arrival"
+              "10",
+              "Shanghai",
+              "Pack, mail your postcards and take the metro to the airport with hours to spare."
             ]
           }
         ]
-      },
-      "items": [
-        {
-          "title": "Alipay and WeChat Pay",
-          "body": "Both take an international card and pay QR codes the way locals do."
-        },
-        {
-          "title": "Cash still works",
-          "body": "Hotels, large stores and banks take foreign cards; carry some yuan for where mobile networks fail."
-        }
-      ]
+      }
     },
     {
       "id": "limitations",
@@ -151,10 +141,6 @@
     {
       "question": "What if my days do not match a template?",
       "answer": "They will not exactly, and that is the point: the planner adapts the closest template to your exact day count, so a 17-day stay gets a 17-day draft, not a 15-day one with padding."
-    },
-    {
-      "question": "Do I need to install anything to pay in China?",
-      "answer": "For most payments, yes: Alipay and WeChat Pay with an international card linked are how visitors pay day to day. Carry some cash as backup. See the money basics above for what each covers."
     },
     {
       "question": "Who made this planner?",
