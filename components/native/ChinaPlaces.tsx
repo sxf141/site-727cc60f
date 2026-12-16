@@ -21,7 +21,7 @@ const places = {
 
 export function Place({ id }: { id: keyof typeof places }) {
   const p = places[id];
-  return <article className="home-place" id={id}>
+  return <article className="home-place ss-switcher" id={id}>
     <img src={`/places/${id}.webp`} width={736} height={384} alt={p.alt} />
     <div className="place-notes">
       <p className="place-location">{p.location}</p>
