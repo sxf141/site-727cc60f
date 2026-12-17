@@ -285,7 +285,7 @@ function SectionBlock({
       <div className="container">
         <div className={["how-it-works", "templates", "money-basics"].includes(section.id) ? "reading-col" : section.steps || section.id === "your-draft" ? "reading-col reading-col-faq" : undefined}>
           <h2>{section.title}</h2>
-          <div className={section.id === "return-or-onward" ? "section-body" : "ss-flow"}>{paragraphs(section.body, section.id)}</div>
+          <div className={["return-or-onward", "at-a-glance", "entry-window", "shorter-stay"].includes(section.id) ? "section-body" : "ss-flow"}>{paragraphs(section.body, section.id)}</div>
         </div>
         {section.steps?.length ? <Steps section={section} /> : null}
         {section.items?.length ? <Cards section={section} doc={false} /> : null}
