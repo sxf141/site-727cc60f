@@ -19,7 +19,7 @@ export function TripPlannerPage({ route, content, config }: NativeRouteProps) {
       <div className="reading-col reading-col-faq ss-flow">
         <p>Before you fly, <a href="/before-you-go/">set up a payment app and choose a cash backup</a>.</p>
         <p>
-          See the full <a href="/itineraries/10-day-china-itinerary/">10-day China itinerary</a> or{" "}
+          See the full <a href="/itineraries/10-day-china-itinerary/">China itinerary</a> or{" "}
           <a href="#plan">enter your own trip length in the planner</a>.
         </p>
       </div>

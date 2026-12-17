@@ -42,7 +42,7 @@
       "items": [
         {
           "title": "10-day transit trip",
-          "body": "Beijing and Shanghai, linked by high-speed rail. Written out in the [10-day China itinerary](/itineraries/10-day-china-itinerary/)."
+          "body": "Beijing and Shanghai, linked by high-speed rail. Written out in the [China itinerary](/itineraries/10-day-china-itinerary/)."
         },
         {
           "title": "15-day first visit",
@@ -56,8 +56,8 @@
     },
     {
       "id": "money-basics",
-      "title": "What does a 10-day draft look like?",
-      "body": "With the default of 10 days, the China trip planner starts in Beijing and switches to Shanghai on day 6. This sightseeing draft does not give you permission to stay for ten days. If you’re unsure how long you can stay, [check your passport on the homepage](/) first.",
+      "title": "What does the default draft look like?",
+      "body": "The China trip planner starts in Beijing and switches to Shanghai on day 6. This sightseeing draft does not give you permission to stay. If you’re unsure how long you can stay, [check your passport on the homepage](/) first.",
       "table": {
         "caption": "First day, travel day and last day",
         "columns": [
