@@ -271,7 +271,7 @@ function SectionBlock({
         <section id={section.id} className="page-section">
           <div className="container">
             <div className="reading-col reading-col-faq">
-              <h2>{section.title}</h2>
+              <h2 id={section.headingId} tabIndex={section.headingId ? -1 : undefined}>{section.title}</h2>
               <div className="ss-flow">{paragraphs(section.body, section.id)}</div>
             </div>
             {section.steps?.length ? <Steps section={section} /> : null}
