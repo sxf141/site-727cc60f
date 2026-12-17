@@ -136,27 +136,23 @@ export function MediaFigure({ image, tall = false, band = false }: { image: Page
 function Cards({ section, doc }: { section: PageSection; doc: boolean }) {
   if (section.id === "what-we-cannot-help") {
     return (
-      <div className="ss-scroll">
-        <table aria-label={section.title}>
-          <tbody>
-            {section.items?.map((item, i) => (
-              <tr key={i}>
-                <th scope="row">{item.title}</th>
-                <td>
-                  <p>{renderInline(item.body, `${section.id}-i${i}`)}</p>
-                  {item.points?.length ? (
-                    <ul className="card-points">
-                      {item.points.map((point, j) => (
-                        <li key={j}>{renderInline(point, `${section.id}-i${i}-p${j}`)}</li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <dl className="ss-stack" aria-label={section.title}>
+        {section.items?.map((item, i) => (
+          <div className="ss-sidebar" key={i}>
+            <dt><strong>{item.title}</strong></dt>
+            <dd>
+              <p>{renderInline(item.body, `${section.id}-i${i}`)}</p>
+              {item.points?.length ? (
+                <ul className="card-points">
+                  {item.points.map((point, j) => (
+                    <li key={j}>{renderInline(point, `${section.id}-i${i}-p${j}`)}</li>
+                  ))}
+                </ul>
+              ) : null}
+            </dd>
+          </div>
+        ))}
+      </dl>
     );
   }
   if (doc) {
@@ -270,7 +266,7 @@ function SectionBlock({
       <div className="band">
         <section id={section.id} className="page-section">
           <div className="container">
-            <div className="reading-col reading-col-faq">
+            <div className={section.id === "policy-summary" || ["limitations", "templates", "money-basics"].includes(section.id) ? "reading-col" : "reading-col reading-col-faq"}>
               <h2 id={section.headingId} tabIndex={section.headingId ? -1 : undefined}>{section.title}</h2>
               <div className="ss-flow">{paragraphs(section.body, section.id)}</div>
             </div>
@@ -287,9 +283,9 @@ function SectionBlock({
   return (
     <section id={section.id} className="page-section">
       <div className="container">
-        <div className={section.steps || section.id === "templates" || section.id === "your-draft" ? "reading-col reading-col-faq" : undefined}>
+        <div className={["how-it-works", "templates", "money-basics"].includes(section.id) ? "reading-col" : section.steps || section.id === "your-draft" ? "reading-col reading-col-faq" : undefined}>
           <h2>{section.title}</h2>
-          <div className="ss-flow">{paragraphs(section.body, section.id)}</div>
+          <div className={section.id === "return-or-onward" ? "section-body" : "ss-flow"}>{paragraphs(section.body, section.id)}</div>
         </div>
         {section.steps?.length ? <Steps section={section} /> : null}
         {section.items?.length ? <Cards section={section} doc={false} /> : null}

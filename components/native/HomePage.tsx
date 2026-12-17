@@ -38,7 +38,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
                 </>
               ) : null}
           </HeroTool>
-          <section className="container ss-flow" aria-labelledby="page-title">
+          <section className="ss-feature ss-flow" aria-labelledby="page-title">
               <Place id="mutianyu" />
               <Place id="warriors" />
               <Place id="li-river" />
