@@ -16,7 +16,7 @@ export function TripPlannerPage({ route, content, config }: NativeRouteProps) {
 
   const extras = {
     "money-basics": (
-      <div className="reading-col reading-col-faq ss-flow">
+      <div className="reading-col ss-flow">
         <p>Before you fly, <a href="/before-you-go/">set up a payment app and choose a cash backup</a>.</p>
         <p>
           See the full <a href="/itineraries/10-day-china-itinerary/">China itinerary</a> or{" "}
