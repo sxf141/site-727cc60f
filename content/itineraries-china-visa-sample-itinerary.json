@@ -2,7 +2,7 @@
   "title": "Sample Itinerary for a China Visa Application",
   "description": "See how to record arrival, city transfers, overnight stays and departure in a China tourist visa itinerary, then fill in the template with your own plans.",
   "h1": "Sample Itinerary for a China Visa Application",
-  "heroText": "Do you need a separate itinerary for your China tourist visa application? Start with the document checklist for the office handling your application. If it asks for an itinerary, use the example below to see what goes in each column.",
+  "heroText": "Follow the checklist from the office handling your visa application and use any form it requires. If you’re unsure what to put in each column, look at the example first. Already checked the requirements? [Go to the blank table](#blank-table). Still deciding where to go? Use the [trip planner](/trip-planner/) to draft a day-by-day route before you fill in the table.",
   "ctas": [],
   "sections": [
     {
@@ -59,6 +59,7 @@
     },
     {
       "id": "blank-template",
+      "headingId": "blank-table",
       "title": "Fill in your own itinerary",
       "body": "If you’re still deciding where to go, use the [10-day China itinerary](/itineraries/10-day-china-itinerary/) for route inspiration before filling in the template.\n\nCopy the blank table into your document and add rows as needed. Replace the sample with your own local travel dates, route, and verified transport and accommodation details. For a flight that lands the day after takeoff, start with the local landing date in China. Where the checklist asks for booking details, use the names and references shown on your records. If an arrangement is still tentative, don’t label it confirmed.",
       "table": {
