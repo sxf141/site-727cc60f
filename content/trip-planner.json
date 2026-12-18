@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How the planner works",
-      "body": "Most planners start from the places they sell; this China trip planner starts from the entry days your passport actually gets — the stays listed in the [visa exemption guide](https://www.chinahighlights.com/travelguide/visa-application/china-visa-exemption.htm) — and fits the route to them.",
+      "body": "Most planners start from the places they sell; this China trip planner starts from the entry days your passport actually gets — from 2-day transit stopovers up to 30-day visa-free stays listed in [China's official entry notices](/countries/) — and fits the route to them.",
       "steps": [
         {
           "title": "Enter your granted days",
@@ -104,7 +104,7 @@
           {
             "cells": [
               "A fixed range",
-              "Trips run from 10 days up to the longest stay China's visa-free routes grant. Anything outside gets an inline answer, not a padded draft."
+              "Trips run from 2 days up to 30 days — covering quick 240-hour transit stopovers through full 30-day visa-free stays. Anything outside gets an inline answer, not a padded draft."
             ]
           },
           {
@@ -122,7 +122,7 @@
           {
             "cells": [
               "Policy can change",
-              "The current notice runs through 31 December 2026; no 2027 extension was announced as of 25 November 2026. Re-check near the expiry date."
+              "The unilateral 30-day waiver was extended through 31 December 2028 on 1 December 2026 (while the temporary UK measure runs through 31 December 2026). Records were last checked 18 December 2026; re-check before booking."
             ]
           }
         ]
@@ -144,11 +144,11 @@
     },
     {
       "question": "Who made this planner?",
-      "answer": "China Visa Free is an independent site run by its owner. The planner exists because the visa-free check already knows your days, so drafting the trip should cost one click more, not a tour quote. If a draft looks wrong, tell us on the [contact page](/contact/)."
+      "answer": "ChinaTips is an independent, ad-free site run by its owner. The planner exists because the visa-free check already knows your days, so drafting the trip should cost one click more, not a tour quote. If a draft looks wrong, tell us on the [contact page](/contact/)."
     },
     {
       "question": "What does the share link carry?",
-      "answer": "Only the day count. A link like /trip-planner/?days=17 holds no personal data — opening it rebuilds the same draft from that number. The full link is shown under the draft, so you can also copy it out by hand."
+      "answer": "Only your trip settings — days, entry hub, and focus. A link like /trip-planner/?days=17&hub=beijing&style=classic holds no personal data — opening it rebuilds the same draft on the spot. The full link is shown under the draft, so you can also copy it out by hand."
     }
   ],
   "schema": {
@@ -156,10 +156,10 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "China Visa Free trip planner",
+        "name": "ChinaTips Trip Planner",
         "applicationCategory": "TravelApplication",
         "operatingSystem": "Web browser",
-        "description": "Turns a visitor's granted China visa free days into a day-by-day draft itinerary with a city sequence, shareable as a link.",
+        "description": "Turns a visitor's granted China visa-free days (2 to 30 days) into a day-by-day draft itinerary with a city sequence, booking advisories, printable PDF, and shareable link.",
         "offers": {
           "@type": "Offer",
           "price": "0",

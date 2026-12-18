@@ -1,0 +1,64 @@
+{
+  "title": "ChinaTips — Verificar entrada sin visa a China y planificador de viaje",
+  "description": "Comprueba en segundos si tu pasaporte entra sin visa 30 días o con tránsito de 240 horas a China y genera tu itinerario día por día gratis y sin anuncios.",
+  "h1": "Viajar sin visa a China: verifica tu pasaporte y ruta",
+  "heroText": "España, Chile, Argentina, Brasil, Perú y Uruguay cuentan con entrada sin visa de hasta 30 días (prorrogada hasta el 31 de diciembre de 2028), y México accede al tránsito de 240 horas. Comprueba tu caso al instante.",
+  "ctas": [
+    {
+      "label": "Abrir el planificador",
+      "href": "/trip-planner/"
+    },
+    {
+      "label": "Guía antes de viajar (Alipay y eSIM)",
+      "href": "/before-you-go/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "policy-summary",
+      "title": "Resumen de políticas sin visa en China",
+      "body": "ChinaTips separa la entrada directa de 30 días del tránsito sin visa de 240 horas porque el tipo de billete (ida y vuelta vs. tercer país) cambia la elegibilidad.\n\n[Explorar las 65 guías por pasaporte y 15 puertos](/countries/) o [cómo verificamos las normas oficiales](/how-we-verify/).",
+      "table": {
+        "caption": "Fuentes: [Aviso oficial de prórroga (1 dic. 2026)](https://sa.china-embassy.gov.cn/eng/lsfw/202612/t20261201_12070884.htm) y [National Immigration Administration (NIA)](https://en.nia.gov.cn/n147418/n147463/c183412/content.html).",
+        "columns": ["Tipo de entrada", "Quién califica", "Estancia máxima"],
+        "rows": [
+          {
+            "cells": [
+              "Entrada directa (unilateral)",
+              "Unos 50 países — España, mayoría de la UE, Argentina, Brasil, Chile, Perú, Uruguay, Japón, Australia, Canadá (hasta 31 dic. 2028).",
+              "30 días"
+            ],
+            "observedAt": "2026-12-18"
+          },
+          {
+            "cells": [
+              "Tránsito sin visa (240h)",
+              "57 países (incluidos México y EE. UU.) por 65 puertos abiertos en 24 provincias con vuelo confirmado a un tercer país/región (Hong Kong, Macao y Taiwán cuentan).",
+              "240 horas (10 días)"
+            ],
+            "observedAt": "2026-12-18"
+          },
+          {
+            "cells": [
+              "Acuerdos bilaterales",
+              "31 países con tratado mutuo de exención de visa (Singapur, Malasia, Tailandia, EAU, Ecuador, etc.).",
+              "Usualmente 30 días"
+            ],
+            "observedAt": "2026-12-18"
+          }
+        ],
+        "lastCheckedAt": "2026-12-18"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Necesitan visa los ciudadanos de España, Chile o Argentina en 2026–2028?",
+      "answer": "No para turismo, negocios o visitas familiares de hasta 30 días con pasaporte ordinario: la exención unilateral está vigente hasta el 31 de diciembre de 2028."
+    },
+    {
+      "question": "¿Cómo usar pagos y datos móviles en China?",
+      "answer": "Vincula tu tarjeta extranjera a Alipay y WeChat Pay antes de volar y usa una eSIM internacional para acceder a WhatsApp y Google. Consulta nuestro [kit de preparación](/before-you-go/)."
+    }
+  ]
+}

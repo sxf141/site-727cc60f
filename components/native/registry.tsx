@@ -1,7 +1,6 @@
 import type { ComponentType } from "react";
 
 import type { Route, SiteConfig } from "../../lib/site-config";
-
 import type { PageContent } from "../../lib/content";
 
 import { HomePage } from "./HomePage";
@@ -11,10 +10,10 @@ import { TermsPage } from "./TermsPage";
 import { TripPlannerPage } from "./TripPlannerPage";
 import { Itineraries10DayChinaPage } from "./Itineraries10DayChinaPage";
 import { TravelGuidePage } from "./TravelGuidePage";
-
-// AUTO-COMPOSED by the per-route native authoring pass — entries are
-// merged per route from each accepted patch; hand edits are overwritten.
-// An unregistered route renders the deterministic composition.
+import { BeforeYouGoPage } from "./BeforeYouGoPage";
+import { CountriesIndexPage } from "./CountriesIndexPage";
+import { PassportGuidePage } from "./PassportGuidePage";
+import { PortGuidePage } from "./PortGuidePage";
 
 export type NativeRouteProps = {
   route: Route;
@@ -31,8 +30,18 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/itineraries/10-day-china-itinerary/": Itineraries10DayChinaPage,
   "/itineraries/2-week-china-itinerary/": TravelGuidePage,
   "/itineraries/china-visa-sample-itinerary/": TravelGuidePage,
-  "/before-you-go/": TravelGuidePage,
-  "/countries/": TravelGuidePage,
+  "/before-you-go/": BeforeYouGoPage,
+  "/countries/": CountriesIndexPage,
   "/about/": TravelGuidePage,
   "/how-we-verify/": TravelGuidePage,
 };
+
+export function resolveNativeRoute(path: string): ComponentType<NativeRouteProps> | undefined {
+  const normalized = path.endsWith("/") ? path : `${path}/`;
+  if (nativeRoutes[normalized]) return nativeRoutes[normalized];
+  if (nativeRoutes[path]) return nativeRoutes[path];
+  if (/^\/(de|fr|es|ja|ko)\/$/.test(normalized)) return HomePage;
+  if (normalized.startsWith("/visa-free/")) return PassportGuidePage;
+  if (normalized.startsWith("/ports/")) return PortGuidePage;
+  return undefined;
+}

@@ -1,17 +1,9 @@
 // The words the site's own code writes, in every language the site serves.
 //
 // Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (siteConfig.language) and passes `uiStringsFor(language)` to its
-// "use client" tools as a prop; the tool renders `t.someKey`. This module
-// imports nothing, so a client component that does import it ships only
-// these strings, never lib/site-config.json.
+// from here: tool labels, buttons, placeholders, progress and result states,
+// error messages, aria-labels, header and footer chrome.
 
-/** Every string the site's code uses, in the primary language. */
 const primary = {
   // Chrome
   skipToContent: "Skip to content",
@@ -20,49 +12,70 @@ const primary = {
   menuClose: "Close menu",
   headerAction: "Check your passport",
   contactNavLink: "Contact",
-  footerCredit: "Made with ShipSite.ai",
-  footerCheckedLine: "Policy records last checked 25 November 2026; the current notice runs through 31 December 2026.",
+  footerCredit: "ChinaTips · chinatips.app",
+  footerCheckedLine: "Policy records last checked 18 December 2026; unilateral 30-day waiver runs through 31 December 2028 (UK temporary notice through 31 December 2026).",
 
   // Visa Checker
   visaCountryLabel: "Passport country",
+  visaCountryFilterPlaceholder: "Filter 190+ passports (e.g. United States, South Korea, Spain…)",
   visaModeLabel: "How you arrive",
   visaCountryPlaceholder: "Choose your passport country",
   visaCheckButton: "Check my passport",
   visaWorking: "Checking the policy records…",
-  visaEmptyHint: "Pick your passport country and how you arrive, then press check.",
+  visaEmptyHint: "Pick your passport country and arrival mode, then press check.",
   visaPrivacyLine: "Runs in your browser; nothing about your inputs leaves your device.",
   updatedLabel: "Last updated:",
-  updatedDate: "29 November 2026",
-  updatedIso: "2026-11-29",
+  updatedDate: "18 December 2026",
+  updatedIso: "2026-12-18",
   visaMaxStayLabel: "Maximum stay",
   visaCheckedLabel: "Policy record checked",
-  visaQuickSourceGuide: "China visa exemption guide",
+  visaExpiryLabel: "Policy validity",
+  visaQuickSourceGuide: "Chinese Embassy unilateral notice",
   visaQuickSourceNia: "official NIA site",
-  visaConditions: "Ordinary passports, for tourism, business, family visits, exchange or transit. Work, study and news work still need a visa.",
-  visaNotice: "Notice runs through 31 December 2026.",
-  visaTransitCondition: "Needs a confirmed onward ticket to a third country or region, through one of China's open ports.",
+  visaConditions: "Ordinary passports, for tourism, business, family visits, exchange or transit. Work, study and news reporting still need a visa.",
+  visaNotice: "Unilateral 30-day waiver extended through 31 December 2028 (verify your exact passport notice before booking).",
+  visaTransitCondition: "Needs a confirmed onward ticket to a third country or region (Hong Kong, Macau, and Taiwan qualify), entering and exiting via China's 65 open ports across 24 permitted provinces.",
   visaHainanCondition: "Covers Hainan Island only, entered directly from abroad.",
-  visaUkTemporaryNote: "One-off measure for British citizens through 31 December 2026 — other British national passports still need a visa.",
-  visaMutualNote: "Your passport enters under a bilateral agreement — no onward ticket needed.",
-  visaNotCoveredTitle: "No visa-free route for this passport",
-  visaNotCoveredBody: "{country} is not on the visa-free list as of {date}. Most travellers apply for an e-visa in advance, or transit under the 240-hour rule with a confirmed onward ticket.",
+  visaUkTemporaryNote: "Temporary unilateral measure for British citizens through 31 December 2026 — other British national passports still need a visa.",
+  visaRussiaNote: "Unilateral 30-day notice for ordinary Russian passports runs through 31 December 2027.",
+  visaMutualNote: "Your passport enters under a bilateral mutual-exemption treaty — no onward third-country ticket is required.",
+  visaNotCoveredTitle: "No visa-free route for this mode",
+  visaNotCoveredBody: "{country} is not covered for this entry mode as of {date}. Check an eligible alternative below, or prepare a standard Chinese L tourist visa.",
+  visaAlternativeSwitch: "Check this route",
+  visaSampleItineraryCta: "View China visa sample itinerary",
   visaErrorMissingCountry: "Choose your passport country to see your China visa-free answer.",
   visaModePlaceholder: "Choose how you arrive",
   visaErrorMissingMode: "Choose how you arrive to see your China visa-free answer.",
   visaPlannerHandOff: "Take these days to the trip planner",
 
+  // 240h Transit Route Validator
+  transitSectionTitle: "240-hour route & stay-window check (optional)",
+  transitOriginLabel: "Arriving from (Country / Region A)",
+  transitPortLabel: "Mainland China entry port",
+  transitOnwardLabel: "Next destination after China (Country / Region C)",
+  transitArrivalDateLabel: "Planned arrival date (calculates 240h deadline)",
+  transitSelectPlaceholder: "Select country or region…",
+  transitPortPlaceholder: "Select open entry port…",
+  transitRoundTripTitle: "Route fails third-country transit rule",
+  transitRoundTripFix: "For 240-hour transit, your flight out of mainland China must go to a different country or region than you arrived from. Routing via Hong Kong, Macau, Taiwan, Japan, or South Korea satisfies the rule.",
+  transitWindowLabel: "240-hour window",
+
   // Trip Planner
-  plannerDaysLabel: "Your visa-free days",
-  plannerDaysPlaceholder: "e.g. 14",
+  plannerDaysLabel: "Trip length (2–30 days)",
+  plannerDaysPlaceholder: "e.g. 10",
+  plannerHubLabel: "Starting city / entry hub",
+  plannerStyleLabel: "Trip focus",
   plannerDraftButton: "Draft my itinerary",
   plannerWorking: "Drafting…",
-  plannerNotReady: "Enter your visa-free days",
-  plannerEmptyHint: "Type your visa-free days and press draft — the day-by-day plan lands here.",
-  plannerPrivacyLine: "Drafted in your browser; the share link holds only the day count.",
-  plannerRangeError: "The planner drafts trips between 10 and 30 days — enter a whole number in that range.",
-  plannerEmptyError: "Enter your visa-free days first.",
+  plannerNotReady: "Enter 2–30 days",
+  plannerEmptyHint: "Choose your days (2–30), starting city, and trip focus, then press draft.",
+  plannerPrivacyLine: "Drafted in your browser; the share link encodes only your days, hub, and focus.",
+  plannerRangeError: "The planner drafts trips between 2 and 30 days — enter a whole number in that range.",
+  plannerEmptyError: "Enter your trip length (2–30 days) first.",
   plannerSequenceLabel: "City sequence",
   plannerNightsUnit: "nights",
+  plannerAdvisoriesTitle: "Practical booking & pacing notes",
+  plannerPrintPdf: "Print / Save PDF",
   plannerShareLink: "Copy share link",
   plannerDownload: "Download draft (.txt)",
   plannerDownloaded: "Draft saved to your downloads.",
@@ -98,29 +111,138 @@ const primary = {
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word. A key left out shows the
- * primary text. */
-const translations: Record<string, Partial<UiStrings>> = {};
+const translations: Record<string, Partial<UiStrings>> = {
+  de: {
+    headerAction: "Pass prüfen",
+    contactNavLink: "Kontakt",
+    visaCountryLabel: "Reisepass-Land",
+    visaCountryFilterPlaceholder: "190+ Pässe filtern (z. B. Germany, Austria, Switzerland…)",
+    visaModeLabel: "Einreiseart",
+    visaCheckButton: "Meinen Pass prüfen",
+    visaWorking: "Prüfe offizielle Einträge…",
+    visaEmptyHint: "Wählen Sie Ihr Passland und die Einreiseart und klicken Sie auf Prüfen.",
+    visaPrivacyLine: "Läuft lokal im Browser; keine Eingaben verlassen Ihr Gerät.",
+    visaMaxStayLabel: "Maximaler Aufenthalt",
+    visaCheckedLabel: "Zuletzt geprüft",
+    visaExpiryLabel: "Gültigkeit",
+    visaPlannerHandOff: "Tage in den Reiseplaner übernehmen",
+    plannerDaysLabel: "Reisedauer (2–30 Tage)",
+    plannerHubLabel: "Startstadt / Einreise-Hub",
+    plannerStyleLabel: "Schwerpunkt",
+    plannerDraftButton: "Reiseplan erstellen",
+    plannerPrintPdf: "Drucken / PDF speichern",
+    plannerDownload: "Entwurf herunterladen (.txt)",
+    plannerShareLink: "Link kopieren",
+    faqHeading: "Häufige Fragen",
+  },
+  fr: {
+    headerAction: "Vérifier mon passeport",
+    contactNavLink: "Contact",
+    visaCountryLabel: "Pays du passeport",
+    visaCountryFilterPlaceholder: "Filtrer 190+ passeports (ex. France, Belgium, Canada…)",
+    visaModeLabel: "Mode d'arrivée",
+    visaCheckButton: "Vérifier mon passeport",
+    visaWorking: "Vérification en cours…",
+    visaEmptyHint: "Choisissez votre passeport et votre mode d'arrivée puis cliquez sur vérifier.",
+    visaPrivacyLine: "Exécuté localement dans votre navigateur ; aucune donnée ne quitte votre appareil.",
+    visaMaxStayLabel: "Séjour maximum",
+    visaCheckedLabel: "Dernière vérification",
+    visaExpiryLabel: "Validité",
+    visaPlannerHandOff: "Ouvrir le planificateur avec ces jours",
+    plannerDaysLabel: "Durée du voyage (2–30 jours)",
+    plannerHubLabel: "Ville d'arrivée",
+    plannerStyleLabel: "Thème du voyage",
+    plannerDraftButton: "Générer mon itinéraire",
+    plannerPrintPdf: "Imprimer / Enregistrer en PDF",
+    plannerDownload: "Télécharger (.txt)",
+    plannerShareLink: "Copier le lien",
+    faqHeading: "Questions fréquentes",
+  },
+  es: {
+    headerAction: "Verificar pasaporte",
+    contactNavLink: "Contacto",
+    visaCountryLabel: "País del pasaporte",
+    visaCountryFilterPlaceholder: "Filtrar 190+ pasaportes (ej. Spain, Mexico, Argentina…)",
+    visaModeLabel: "Modo de llegada",
+    visaCheckButton: "Verificar mi pasaporte",
+    visaWorking: "Consultando registros oficiales…",
+    visaEmptyHint: "Elige tu país de pasaporte y modo de entrada y pulsa verificar.",
+    visaPrivacyLine: "Se ejecuta en tu navegador; ningún dato sale de tu dispositivo.",
+    visaMaxStayLabel: "Estancia máxima",
+    visaCheckedLabel: "Última verificación",
+    visaExpiryLabel: "Vigencia",
+    visaPlannerHandOff: "Llevar estos días al planificador",
+    plannerDaysLabel: "Duración del viaje (2–30 días)",
+    plannerHubLabel: "Ciudad de entrada",
+    plannerStyleLabel: "Estilo de viaje",
+    plannerDraftButton: "Crear mi itinerario",
+    plannerPrintPdf: "Imprimir / Guardar PDF",
+    plannerDownload: "Descargar borrador (.txt)",
+    plannerShareLink: "Copiar enlace",
+    faqHeading: "Preguntas frecuentes",
+  },
+  ja: {
+    headerAction: "パスポート確認",
+    contactNavLink: "お問い合わせ",
+    visaCountryLabel: "パスポート発行国",
+    visaCountryFilterPlaceholder: "190カ国以上から検索（例：Japan, United States…）",
+    visaModeLabel: "入国方法",
+    visaCheckButton: "免除条件をチェック",
+    visaWorking: "公式規定を確認中…",
+    visaEmptyHint: "パスポート発行国と入国方法を選択してチェックしてください。",
+    visaPrivacyLine: "ブラウザ内で完結します。入力情報は外部送信されません。",
+    visaMaxStayLabel: "最大滞在期間",
+    visaCheckedLabel: "最終確認日",
+    visaExpiryLabel: "有効期限",
+    visaPlannerHandOff: "この日数で旅程を作成",
+    plannerDaysLabel: "旅行日数（2〜30日）",
+    plannerHubLabel: "出発都市・入国ハブ",
+    plannerStyleLabel: "旅のテーマ",
+    plannerDraftButton: "旅程ドラフトを作成",
+    plannerPrintPdf: "印刷 / PDF保存",
+    plannerDownload: "テキスト保存 (.txt)",
+    plannerShareLink: "共有リンクをコピー",
+    faqHeading: "よくある質問",
+  },
+  ko: {
+    headerAction: "여권 조회",
+    contactNavLink: "문의하기",
+    visaCountryLabel: "여권 발급국",
+    visaCountryFilterPlaceholder: "190개국 이상 검색 (예: South Korea, Japan…)",
+    visaModeLabel: "입국 방식",
+    visaCheckButton: "무비자 여부 확인",
+    visaWorking: "공식 규정 확인 중…",
+    visaEmptyHint: "여권 발급국과 입국 방식을 선택한 뒤 확인 버튼을 누르세요.",
+    visaPrivacyLine: "브라우저에서 직접 실행되며 입력 정보는 외부로 전송되지 않습니다.",
+    visaMaxStayLabel: "최대 체류 기간",
+    visaCheckedLabel: "최종 확인일",
+    visaExpiryLabel: "적용 기한",
+    visaPlannerHandOff: "이 일정으로 플래너 열기",
+    plannerDaysLabel: "여행 일수 (2–30일)",
+    plannerHubLabel: "입국 도시 / 허브",
+    plannerStyleLabel: "여행 테마",
+    plannerDraftButton: "일정 초안 만들기",
+    plannerPrintPdf: "인쇄 / PDF 저장",
+    plannerDownload: "텍스트 저장 (.txt)",
+    plannerShareLink: "공유 링크 복사",
+    faqHeading: "자주 묻는 질문",
+  },
+};
 
-/** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {
   const code = (language || "").trim().toLowerCase();
   const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.visaNotCoveredBody, { date: "…" }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
 }
 
-/** A number as this language writes it (1,234.5 or 1.234,5). */
 export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
   return new Intl.NumberFormat(language || "en", options).format(value);
 }
 
-/** A date as this language writes it (25 November 2026 / 25 de novembro de 2026). */
 export function formatDate(iso: string, language: string): string {
   const value = new Date(`${iso}T00:00:00`);
   if (Number.isNaN(value.getTime())) return iso;
