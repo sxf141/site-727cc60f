@@ -1,0 +1,64 @@
+{
+  "title": "ChinaTips — Vérifier l'exemption de visa Chine & Planificateur de voyage",
+  "description": "Vérifiez l'entrée sans visa de 30 jours et le transit sans visa de 240 heures en Chine selon votre passeport et itinéraire, puis préparez votre voyage jour par jour.",
+  "h1": "Voyager sans visa en Chine : vérifiez votre passeport",
+  "heroText": "Les passeports ordinaires français, belges, suisses et canadiens bénéficient jusqu'à 30 jours sans visa en Chine (prolongé jusqu'au 31 décembre 2028). Vérifiez votre éligibilité et créez votre itinéraire gratuitement.",
+  "ctas": [
+    {
+      "label": "Ouvrir le planificateur",
+      "href": "/trip-planner/"
+    },
+    {
+      "label": "Checklist avant départ (Alipay & eSIM)",
+      "href": "/before-you-go/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "policy-summary",
+      "title": "La politique d'exemption de visa Chine en un coup d'œil",
+      "body": "ChinaTips distingue l'entrée directe (30 jours) du transit sans visa (240 heures) car un même passeport peut être soumis à des conditions différentes selon son billet.\n\n[Comparer les 65 passeports et 15 ports ouverts](/countries/) ou [vérifier les avis officiels](/how-we-verify/).",
+      "table": {
+        "caption": "Sources : [Avis officiel de prolongation (1 déc. 2026)](https://sa.china-embassy.gov.cn/eng/lsfw/202612/t20261201_12070884.htm) et [National Immigration Administration (NIA)](https://en.nia.gov.cn/n147418/n147463/c183412/content.html).",
+        "columns": ["Mode d'entrée", "Passeports éligibles", "Séjour maximum"],
+        "rows": [
+          {
+            "cells": [
+              "Entrée directe (unilatérale)",
+              "Environ 50 pays — France, Belgique, Suisse, majeure partie de l'UE, Canada, Japon, Corée du Sud, Australie (jusqu'au 31 déc. 2028).",
+              "30 jours"
+            ],
+            "observedAt": "2026-12-18"
+          },
+          {
+            "cells": [
+              "Transit sans visa (240h)",
+              "57 pays via 65 ports ouverts dans 24 provinces avec billet confirmé vers un pays/région tiers (Hong Kong, Macao et Taïwan inclus).",
+              "240 heures (10 jours)"
+            ],
+            "observedAt": "2026-12-18"
+          },
+          {
+            "cells": [
+              "Accords bilatéraux",
+              "31 pays disposant d'un accord d'exemption mutuelle (Singapour, Malaisie, Thaïlande, Émirats arabes unis, etc.).",
+              "Généralement 30 jours"
+            ],
+            "observedAt": "2026-12-18"
+          }
+        ],
+        "lastCheckedAt": "2026-12-18"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Les citoyens français ont-ils besoin d'un visa pour la Chine en 2026–2028 ?",
+      "answer": "Non pour un séjour touristique, d'affaires ou familial jusqu'à 30 jours avec un passeport ordinaire : la mesure unilatérale a été prolongée jusqu'au 31 décembre 2028."
+    },
+    {
+      "question": "Comment payer et avoir Internet en Chine ?",
+      "answer": "Configurez Alipay et WeChat Pay avec votre carte bancaire internationale avant le vol, et utilisez une eSIM de voyage internationale. Consultez notre [guide avant départ](/before-you-go/)."
+    }
+  ]
+}

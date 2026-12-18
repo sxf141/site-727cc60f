@@ -118,7 +118,7 @@ img { max-width: 100%; }
 
 /* Form controls — visible 2px edge at 3:1, jade focus. */
 .field-label { display: block; font-weight: 600; margin-bottom: 6px; }
-select, input[type="text"], input[type="email"], input[type="number"], input[type="date"], textarea {
+select, input[type="text"], input[type="email"], input[type="number"], input[type="date"], input[type="month"], textarea {
   width: 100%; min-height: 44px; padding: 10px 12px;
   background: var(--surface); color: var(--text);
   border: 2px solid var(--edge); border-radius: var(--radius-control);
@@ -212,7 +212,7 @@ select[aria-invalid="true"], input[aria-invalid="true"], textarea[aria-invalid="
   padding: var(--space-3);
   display: grid; gap: var(--space-2);
 }
-.tool-window-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.tool-window-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; }
 .tool-window-head h2 { font-size: var(--type-heading); margin: 0; }
 .tool-card form { display: grid; gap: var(--space-2); margin: 0; }
 .tool-fields { display: grid; gap: var(--space-2); }
@@ -538,7 +538,7 @@ select[aria-invalid="true"], input[aria-invalid="true"], textarea[aria-invalid="
 .pseo-badge--ink { background: var(--accent-soft); color: var(--accent-deep); }
 
 .readiness-score {
-  font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; color: var(--jade-deep);
+  font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; color: var(--jade-deep); white-space: nowrap;
 }
 .progress-track {
   width: 100%; height: 8px; background: var(--surface-alt); border-radius: 999px; overflow: hidden;
@@ -573,6 +573,35 @@ select[aria-invalid="true"], input[aria-invalid="true"], textarea[aria-invalid="
 .conn-result-head h3 { margin: 0; }
 .conn-result p { margin: 0; }
 .conn-steps { margin: 0; padding-left: 1.25rem; display: grid; gap: 6px; color: var(--ink-soft); }
+
+/* P2: Footer language switcher, quiet policy alerts, and bilingual offline survival cards */
+.footer-locales { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: var(--type-small); }
+.footer-locales a { color: #B9C6CB; text-decoration: none; font-weight: 600; }
+.footer-locales a:hover { color: #FFFFFF; text-decoration: underline; }
+.footer-locales a[aria-current="page"] { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
+
+.alert-toggle {
+  margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line);
+  border-radius: var(--radius-control); background: var(--background);
+}
+.alert-toggle summary { cursor: pointer; font-weight: 600; font-size: var(--type-small); color: var(--text); }
+.alert-form { margin-top: 10px; display: grid; gap: 8px; }
+.alert-fields { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+@media (max-width: 720px) { .alert-fields { grid-template-columns: minmax(0, 1fr); } }
+
+.survival-pack {
+  margin-top: var(--space-3); padding-top: var(--space-2); border-top: 2px solid var(--line);
+  display: grid; gap: var(--space-2);
+}
+.survival-pack h4 { margin: 0; font-family: var(--font-display); font-size: 1rem; color: var(--accent-deep); }
+.survival-city h5 { margin: 0 0 8px; font-family: var(--font-display); font-size: 0.95rem; color: var(--text); }
+.bilingual-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.bilingual-card {
+  padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-control);
+  background: var(--surface); display: grid; gap: 4px; page-break-inside: avoid;
+}
+.bilingual-zh { font-size: 1.25rem; font-weight: 700; line-height: 1.3; color: var(--text); }
+.bilingual-en { font-weight: 600; font-size: 0.92rem; color: var(--ink-soft); }
 
 @media print {
   .site-header, .site-footer, .no-print, .hero-head, .hero-lede, .doc-updated, .home-steps, .home-faq, .ss-feature, .page-section:not(.planner-home), .band { display: none !important; }

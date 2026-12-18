@@ -1,0 +1,64 @@
+{
+  "title": "ChinaTips — Visumfrei nach China prüfen & Reiseplaner (2026–2028)",
+  "description": "Prüfen Sie in Sekunden die 30-Tage-Visumfreiheit und den 240-Stunden-Transit für China nach Reisepass und Route und erstellen Sie Ihren Reiseplan. Kostenlos & werbefrei.",
+  "h1": "Visumfrei nach China: Pass prüfen & Route planen",
+  "heroText": "Deutsche, österreichische und Schweizer Reisepässe genießen bis zu 30 Tage visumfreie Einreise nach China (verlängert bis 31. Dezember 2028). Prüfen Sie Pass, Transit-Route und Aufenthaltsdauer direkt im Browser.",
+  "ctas": [
+    {
+      "label": "Zum China-Reiseplaner",
+      "href": "/trip-planner/"
+    },
+    {
+      "label": "Vor der Abreise (Alipay & eSIM)",
+      "href": "/before-you-go/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "policy-summary",
+      "title": "Chinas Visumfreiheit auf einen Blick",
+      "body": "Seit 2024 hat China die visumfreie Einreise deutlich ausgeweitet. ChinaTips trennt direkte 30-Tage-Einreisen vom 240-Stunden-Transit, weil derselbe Reisepass je nach Flugroute unterschiedlichen Regeln unterliegt.\n\n[Alle 65 Pass-Leitfäden & 15 Transit-Flughäfen ansehen](/countries/) oder [offizielle Bekanntmachungen prüfen](/how-we-verify/).",
+      "table": {
+        "caption": "Quellen: [Verlängerungsmitteilung der Chinesischen Botschaft (1. Dez. 2026)](https://sa.china-embassy.gov.cn/eng/lsfw/202612/t20261201_12070884.htm) und [National Immigration Administration (NIA)](https://en.nia.gov.cn/n147418/n147463/c183412/content.html).",
+        "columns": ["Einreiseart", "Wer ist berechtigt?", "Maximaler Aufenthalt"],
+        "rows": [
+          {
+            "cells": [
+              "Direkte Einreise (einseitig)",
+              "Rund 50 Länder — u. a. Deutschland, Österreich, Schweiz, fast die gesamte EU, Japan, Südkorea, Australien, Kanada (bis 31. Dez. 2028).",
+              "30 Tage"
+            ],
+            "observedAt": "2026-12-18"
+          },
+          {
+            "cells": [
+              "Visumfreier Transit (240h)",
+              "57 Länder über 65 offene Häfen in 24 Provinzen mit bestätigtem Weiterflug in ein Drittland/-gebiet (inkl. Hongkong, Macau, Taiwan).",
+              "240 Stunden (10 Tage)"
+            ],
+            "observedAt": "2026-12-18"
+          },
+          {
+            "cells": [
+              "Bilaterale Abkommen",
+              "31 Länder mit gegenseitigem Visumfreiheitsabkommen (z. B. Singapur, Malaysia, Thailand, VAE).",
+              "Meist 30 Tage pro Aufenthalt"
+            ],
+            "observedAt": "2026-12-18"
+          }
+        ],
+        "lastCheckedAt": "2026-12-18"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Brauchen deutsche Staatsbürger 2026–2028 ein Visum für China?",
+      "answer": "Für touristische, geschäftliche oder familiäre Aufenthalte bis 30 Tage mit regulärem Reisepass nicht — die einseitige Visumfreiheit wurde bis zum 31. Dezember 2028 verlängert."
+    },
+    {
+      "question": "Welche Apps muss ich vor dem Flug einrichten?",
+      "answer": "Richten Sie Alipay (mit hinterlegter Kreditkarte), WeChat Pay als Reserve sowie eine internationale Reise-eSIM vor dem Abflug ein. Nutzen Sie unsere [Vor-der-Abreise-Checkliste](/before-you-go/)."
+    }
+  ]
+}

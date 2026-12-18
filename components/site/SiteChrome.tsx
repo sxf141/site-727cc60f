@@ -132,6 +132,19 @@ export function SiteFooter({ config, policyDateInBody = false }: { config: SiteC
       </div>
       <div className="container footer-small">
         {!policyDateInBody && <p>{t.footerCheckedLine}</p>}
+        <nav className="footer-locales" aria-label="Languages">
+          <a href="/" aria-current={(config.language || "en") === "en" ? "page" : undefined}>English</a>
+          {(config.locales ?? []).map((loc) => (
+            <a
+              key={loc.code}
+              href={`/${loc.code}/`}
+              hrefLang={loc.code}
+              aria-current={config.language === loc.code ? "page" : undefined}
+            >
+              {loc.label}
+            </a>
+          ))}
+        </nav>
         <p>
           <a href="https://chinatips.app" rel="noopener">
             {t.footerCredit}

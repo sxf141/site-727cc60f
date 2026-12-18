@@ -40,6 +40,7 @@ export function resolveNativeRoute(path: string): ComponentType<NativeRouteProps
   const normalized = path.endsWith("/") ? path : `${path}/`;
   if (nativeRoutes[normalized]) return nativeRoutes[normalized];
   if (nativeRoutes[path]) return nativeRoutes[path];
+  if (/^\/(de|fr|es|ja|ko)\/$/.test(normalized)) return HomePage;
   if (normalized.startsWith("/visa-free/")) return PassportGuidePage;
   if (normalized.startsWith("/ports/")) return PortGuidePage;
   return undefined;

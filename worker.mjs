@@ -217,7 +217,7 @@ function apiServicePage(requestUrl, preview) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>China Visa Free — nothing to open here</title>
+<title>ChinaTips — nothing to open here</title>
 <style>
   body { font-family: system-ui, sans-serif; background: #ECF1F2; color: #16232B; margin: 0; min-height: 100vh; display: grid; place-items: center; }
   main { max-width: 32rem; margin: 2rem; padding: 2rem; background: #fff; border-radius: 10px; }
@@ -229,8 +229,8 @@ function apiServicePage(requestUrl, preview) {
 <body>
 <main>
 <h1>Nothing to open here</h1>
-<p>This address receives posts from China Visa Free's own pages — the contact form and the tools' event notes. There is nothing for a browser to show.</p>
-<p><a href="/">Back to China Visa Free</a></p>
+<p>This address receives posts from ChinaTips pages — the contact form, policy alerts, and tool events. There is nothing for a browser to show.</p>
+<p><a href="/">Back to ChinaTips</a></p>
 </main>
 </body>
 </html>`;
@@ -293,9 +293,38 @@ async function storeEvent(request, env) {
   }
 }
 
+async function storePolicyAlert(request, env) {
+  let body;
+  try { body = await request.json(); } catch { return apiJsonResponse({ ok: false, error: "invalid_json" }, 400); }
+  const email = typeof body?.email === "string" ? body.email.trim().slice(0, 320) : "";
+  const passportCountry = typeof body?.passport_country === "string" ? body.passport_country.trim().toLowerCase().slice(0, 80) : "";
+  const travelMonth = typeof body?.travel_month === "string" ? body.travel_month.trim().slice(0, 20) : "";
+  if (!email || !email.includes("@") || !passportCountry) {
+    return apiJsonResponse({ ok: false, error: "invalid_alert_input" }, 400);
+  }
+  if (!env.DB) return apiJsonResponse({ ok: false, error: "storage_unavailable" }, 503);
+  try {
+    const id = "alt_" + [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join("");
+    await env.DB
+      .prepare("INSERT INTO shipsite_policy_alerts (id, email, passport_country, travel_month) VALUES (?1, ?2, ?3, ?4)")
+      .bind(id, email, passportCountry, travelMonth)
+      .run();
+    return apiJsonResponse({ ok: true }, 200);
+  } catch (error) {
+    console.error("policy-alert-store-failed:", error?.message ?? error);
+    return apiJsonResponse({ ok: false, error: "storage_failed" }, 503);
+  }
+}
+
 async function handleApiRequest(request, env, url) {
   const path = url.pathname.replace(/\/+$/, "") || "/api";
   const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+  if (path === "/api/_site/policy-alert" && request.method === "POST") {
+    if (rateLimited(`alert:${rateBucketKey(request, env)}`, CONTACT_LIMIT, CONTACT_WINDOW_MS)) {
+      return apiJsonResponse({ ok: false, error: "rate_limited" }, 429);
+    }
+    return storePolicyAlert(request, env);
+  }
   if (path === "/api/_site/contact" && request.method === "POST") {
     if (rateLimited(`contact:${rateBucketKey(request, env)}`, CONTACT_LIMIT, CONTACT_WINDOW_MS)) {
       return apiJsonResponse({ ok: false, error: "rate_limited" }, 429);

@@ -8,10 +8,19 @@ import { VisaChecker } from "./VisaChecker";
 import { TripPlannerTool } from "./TripPlannerTool";
 import { ContentSections, FaqList, renderInline } from "./ContentSections";
 
+const DEFAULT_PASSPORT_BY_LOCALE: Record<string, string> = {
+  de: "germany",
+  fr: "france",
+  es: "spain",
+  ja: "japan",
+  ko: "south-korea",
+};
+
 export function HomePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language || "en");
   const spec = config.toolSpecs?.find((tool) => tool.id === "visa-checker");
   const plannerSpec = config.toolSpecs?.find((tool) => tool.id === "trip-planner");
+  const defaultPassport = DEFAULT_PASSPORT_BY_LOCALE[config.language || "en"] ?? "united-states";
   return (
     <div className={chromeFontClass}>
       <div className="cvf-page">
@@ -33,7 +42,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
           }>
               {spec ? (
                 <>
-                  <VisaChecker spec={spec} strings={t} />
+                  <VisaChecker spec={spec} strings={t} initialCountry={defaultPassport} />
                   <p className="fine">{t.visaPrivacyLine}</p>
                 </>
               ) : null}

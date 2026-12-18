@@ -16,6 +16,7 @@ import {
   PLANNER_STYLES,
   type DraftResult,
 } from "@/lib/trip-planner";
+import { buildSurvivalPack } from "@/lib/survival-pack.mjs";
 import { trackEvent, newAttemptId, holdToolJob, emitToolJob } from "@/lib/events";
 
 const QUICK_DAYS = [3, 5, 10, 14, 21, 30];
@@ -35,6 +36,7 @@ export function TripPlannerTool({
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
   const [outcome, setOutcome] = useState<DraftResult | null>(null);
   const [shareMessage, setShareMessage] = useState("");
+  const [showSurvivalPack, setShowSurvivalPack] = useState(false);
   const timer = useRef<number | null>(null);
   const attemptRef = useRef("");
 
@@ -146,6 +148,7 @@ export function TripPlannerTool({
 
   const valid = /^\d+$/.test(days.trim()) && Number(days) >= MIN_DAYS && Number(days) <= MAX_DAYS;
   const draft = state === "success" && outcome?.status === "success" ? outcome : null;
+  const survivalPack = draft ? buildSurvivalPack(draft.cities.map((c) => c.name)) : null;
   const rangeError = state === "error" && outcome?.status === "error" && outcome.reason === "range";
 
   const linkDays =
@@ -399,11 +402,20 @@ export function TripPlannerTool({
               <button
                 type="button"
                 className="btn-quiet"
+                data-tool-action="toggle-survival-pack"
+                onClick={() => setShowSurvivalPack((prev) => !prev)}
+                disabled={!draft}
+              >
+                {showSurvivalPack ? "Hide bilingual taxi & dining cards" : "Include bilingual taxi & dining cards (ZH/EN)"}
+              </button>
+              <button
+                type="button"
+                className="btn-quiet"
                 data-tool-action="print-pdf"
                 onClick={printPdf}
                 disabled={!draft}
               >
-                {t.plannerPrintPdf}
+                {showSurvivalPack ? "Print / Save Survival Pack PDF" : t.plannerPrintPdf}
               </button>
               <button
                 type="button"
@@ -421,6 +433,36 @@ export function TripPlannerTool({
                 {shareMessage}
               </span>
             </div>
+            {showSurvivalPack && survivalPack ? (
+              <div className="survival-pack" id="survival-pack">
+                <h4>Bilingual Offline Taxi &amp; Landmark Cards (Show to Driver)</h4>
+                {survivalPack.cities.map((group) => (
+                  <div key={group.name} className="survival-city">
+                    <h5>{group.name}</h5>
+                    <div className="bilingual-grid">
+                      {group.cards.map((card) => (
+                        <div className="bilingual-card" key={card.en}>
+                          <div className="bilingual-zh" lang="zh-Hans">{card.zh}</div>
+                          <div className="bilingual-en">{card.en}</div>
+                          <div className="fine">{card.pinyin}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+                <h4>Essential Dining, Taxi &amp; Border Communication Cards</h4>
+                <div className="bilingual-grid">
+                  {survivalPack.universal.map((card) => (
+                    <div className="bilingual-card" key={card.en}>
+                      <span className="pseo-badge pseo-badge--transit">{card.category}</span>
+                      <div className="bilingual-zh" lang="zh-Hans">{card.zh}</div>
+                      <div className="bilingual-en">{card.en}</div>
+                      <div className="fine">{card.pinyin}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
             <p className="share-link no-print">
               <a href={shareUrl}>{shareUrl}</a>
             </p>

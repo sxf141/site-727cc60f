@@ -21,6 +21,7 @@ import {
 import { trackEvent, newAttemptId, holdToolJob, emitToolJob } from "@/lib/events";
 import { openRoutes, truthfulEntry, type OpenRoute } from "./visa-answers";
 import { Stamp } from "./Stamp";
+import { PolicyAlertForm } from "./PolicyAlertForm";
 
 type Covered = {
   kind: "covered";
@@ -542,6 +543,7 @@ export function VisaChecker({
                   Set up Alipay / WeChat Pay
                 </a>
               </div>
+              <PolicyAlertForm countryId={country} countryLabel={countryLabel} />
             </div>
           </div>
         ) : null}
@@ -586,6 +588,7 @@ export function VisaChecker({
                   Verify official notice
                 </a>
               </div>
+              <PolicyAlertForm countryId={country} countryLabel={noRoute.countryLabel} />
             </div>
           </div>
         ) : null}
