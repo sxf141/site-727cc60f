@@ -29,6 +29,7 @@ _(none yet)_
 - 2026-11-29 · diff-2 "按护照过滤的速查表" is a shipped product promise: the home page's policy-at-a-glance section must contain a filterable per-passport-country table (pick country → exemption type, max days, check date per row), not prose al (from run_c6fc2206-e12-infra-qa)
 
 ## Open issues
+- 2026-12-18 · QA keeps finding: route-16:no cjk characters:1 visible text(s) in a script a "en" page does not use (10 CJK character(s)), the first "中国ビザ免除チェッカ" "ChinaTips — 中国ビザ免除チェッカー＆旅行プランナー（2026–2028年対応）" (the page title). Write ea — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_8b3dd958-9e5-infra-qa)
 - 2026-12-04 · QA keeps finding [owner-request.orq-rfl9gcfn7v]: owner-request:route-2: Owner request [orq_rfl9gcfn7v] (section-repeat): the owner asked for this and it is not met yet — 1440px the fact "30 day" is stated in 3 places (se — why: it blocked 6 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 6×] (from run_4f8928bc-f82-infra-qa)
 - 2026-12-01 · QA keeps finding: semantic:backend:sign-in-readiness:config:/api/auth/config answers HTTP 200 that is not JSON — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_db3b44f9-04c-infra-qa)
 
