@@ -1,0 +1,103 @@
+// Programmatic passport guide page (/visa-free/[slug]/).
+// Renders a pre-filled VisaChecker for that passport, complete eligibility table,
+// sample flight routes, FAQ, and internal cross-links to ports and other passports.
+import { SiteFooter, SiteHeader, UpdatedLine, chromeFontClass } from "../site/SiteChrome";
+import { ContentSections, FaqList, renderInline } from "./ContentSections";
+import { VisaChecker } from "./VisaChecker";
+import { uiStringsFor } from "@/lib/ui-strings";
+import { PSEO_PASSPORT_SLUGS, PSEO_PORTS, getPassportLabel } from "@/lib/pseo-data";
+import { checkVisaEntry } from "@/lib/visa-policy";
+import type { NativeRouteProps } from "./registry";
+
+export function PassportGuidePage({ content, config, route }: NativeRouteProps) {
+  const t = uiStringsFor(config.language || "en");
+  const spec = config.toolSpecs?.find((tool) => tool.id === "visa-checker");
+  const slug = route.path.replace(/^\/visa-free\//, "").replace(/\/$/, "");
+  const direct = checkVisaEntry(slug, "direct-30");
+  const transit = checkVisaEntry(slug, "transit-240");
+  const initialMode =
+    direct.status === "success" && direct.result !== "not-covered"
+      ? "direct-30"
+      : transit.status === "success" && transit.result !== "not-covered"
+        ? "transit-240"
+        : "direct-30";
+
+  const relatedPassports = PSEO_PASSPORT_SLUGS.filter((s) => s !== slug).slice(0, 12);
+
+  return (
+    <div className={chromeFontClass}>
+      <div className="cvf-page">
+        <a className="skip-link" href="#main">
+          {t.skipToContent}
+        </a>
+        <SiteHeader config={config} currentPath={route.path} />
+        <main id="main">
+          <section className="container hero" aria-labelledby="page-title">
+            <div className="hero-head">
+              <p className="fine">
+                <a href="/countries/">All passports</a> · Entry policy guide
+              </p>
+              <h1 id="page-title">{content.h1}</h1>
+            </div>
+            <div className="hero-lede">
+              <p className="lede">{renderInline(content.heroText, "passport-hero")}</p>
+              <div className="hero-ctas">
+                {content.ctas.map((cta) => (
+                  <a key={cta.href} href={cta.href}>
+                    {cta.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div className="hero-tool">
+              {spec ? (
+                <>
+                  <VisaChecker
+                    spec={spec}
+                    strings={t}
+                    initialCountry={slug}
+                    initialMode={initialMode}
+                  />
+                  <p className="fine">{t.visaPrivacyLine}</p>
+                </>
+              ) : null}
+            </div>
+          </section>
+
+          <ContentSections sections={content.sections} language={config.language} />
+
+          <section className="container page-section" aria-labelledby="popular-ports-heading">
+            <h2 id="popular-ports-heading">Popular 240-hour transit entry ports</h2>
+            <ul className="pseo-chip-grid">
+              {PSEO_PORTS.slice(0, 10).map((port) => (
+                <li key={port.slug}>
+                  <a href={`/ports/${port.slug}/`}>
+                    {port.city} ({port.code})
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="container page-section" aria-labelledby="related-passports-heading">
+            <h2 id="related-passports-heading">Compare other passport rules</h2>
+            <ul className="pseo-chip-grid">
+              {relatedPassports.map((other) => (
+                <li key={other}>
+                  <a href={`/visa-free/${other}/`}>{getPassportLabel(other) ?? other}</a>
+                </li>
+              ))}
+              <li>
+                <a href="/countries/">View all 65 passport guides →</a>
+              </li>
+            </ul>
+          </section>
+
+          <FaqList faq={content.faq} language={config.language} centred />
+        </main>
+        <UpdatedLine config={config} />
+        <SiteFooter config={config} />
+      </div>
+    </div>
+  );
+}

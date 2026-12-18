@@ -48,7 +48,19 @@ const PORT_TO_HUB: Record<string, string> = {
   CKG: "chengdu",
 };
 
-export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiStrings }) {
+export function VisaChecker({
+  spec,
+  strings: t,
+  initialCountry,
+  initialMode,
+  initialPortId,
+}: {
+  spec: ToolSpec;
+  strings: UiStrings;
+  initialCountry?: string;
+  initialMode?: string;
+  initialPortId?: string;
+}) {
   const modeInput = spec.inputs.find((input) => input.id === "entry-mode");
   const modeOptions = useMemo(
     () =>
@@ -63,12 +75,12 @@ export function VisaChecker({ spec, strings: t }: { spec: ToolSpec; strings: UiS
   );
 
   const [countryQuery, setCountryQuery] = useState("");
-  const [country, setCountry] = useState("united-states");
-  const [mode, setMode] = useState(modeOptions[0]?.value ?? "direct-30");
+  const [country, setCountry] = useState(initialCountry || "united-states");
+  const [mode, setMode] = useState(initialMode || modeOptions[0]?.value || "direct-30");
 
   // 240-hour transit route validator fields (revealed when mode === "transit-240")
   const [originRegion, setOriginRegion] = useState("");
-  const [entryPortId, setEntryPortId] = useState("PVG");
+  const [entryPortId, setEntryPortId] = useState(initialPortId || "PVG");
   const [onwardRegion, setOnwardRegion] = useState("");
   const [arrivalDate, setArrivalDate] = useState("");
 

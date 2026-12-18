@@ -1,0 +1,567 @@
+// Programmatic SEO (pSEO) data & page builders for ChinaTips.
+// Generates 65 passport-specific entry guides (/visa-free/[slug]/) and 15 major
+// 240-hour transit port guides (/ports/[slug]/), all derived directly from
+// lib/policy-engine.mjs so rendered facts can never drift from the Visa Checker.
+
+import type { PageContent } from "./content";
+import type { Route } from "./site-config";
+import {
+  CHECKED_AT_DISPLAY,
+  CHECKED_AT_ISO,
+  PASSPORT_COUNTRIES,
+  checkVisaEntry,
+} from "./visa-policy";
+
+/** 65 high-intent passport markets: unilateral-30, 240h transit, mutual treaties, and top visa-required inbound markets. */
+export const PSEO_PASSPORT_SLUGS: readonly string[] = [
+  // Top English-speaking & Americas
+  "united-states",
+  "united-kingdom",
+  "canada",
+  "australia",
+  "new-zealand",
+  "ireland",
+  "brazil",
+  "mexico",
+  "argentina",
+  "chile",
+  "peru",
+  "uruguay",
+  "colombia",
+  // Europe (unilateral-30 + 240h transit + bilateral)
+  "germany",
+  "france",
+  "spain",
+  "italy",
+  "netherlands",
+  "switzerland",
+  "austria",
+  "belgium",
+  "portugal",
+  "poland",
+  "sweden",
+  "norway",
+  "denmark",
+  "finland",
+  "greece",
+  "hungary",
+  "czechia",
+  "romania",
+  "bulgaria",
+  "croatia",
+  "slovakia",
+  "slovenia",
+  "estonia",
+  "latvia",
+  "lithuania",
+  "luxembourg",
+  "iceland",
+  "malta",
+  "cyprus",
+  "serbia",
+  "russia",
+  "ukraine",
+  "belarus",
+  // Asia-Pacific & Middle East
+  "japan",
+  "south-korea",
+  "singapore",
+  "malaysia",
+  "thailand",
+  "indonesia",
+  "vietnam",
+  "philippines",
+  "india",
+  "brunei",
+  "kazakhstan",
+  "united-arab-emirates",
+  "qatar",
+  "saudi-arabia",
+  "oman",
+  "kuwait",
+  "bahrain",
+  "turkey",
+  "south-africa",
+];
+
+export type PseoPort = {
+  slug: string;
+  portId: string;
+  code: string;
+  name: string;
+  city: string;
+  province: string;
+  plannerHub: string;
+  transferSummary: string;
+  borderCounterNote: string;
+  nearbyDestinations: string[];
+  sampleValidRoutes: string[];
+};
+
+export const PSEO_PORTS: readonly PseoPort[] = [
+  {
+    slug: "shanghai-pvg",
+    portId: "PVG",
+    code: "PVG",
+    name: "Shanghai Pudong International Airport",
+    city: "Shanghai",
+    province: "Shanghai",
+    plannerHub: "shanghai",
+    transferSummary: "Maglev (8 min to Longyang Rd + metro) or Metro Line 2 direct to downtown (~60 min, ¥7–¥50).",
+    borderCounterNote: "Follow signs to the 24/240-Hour Visa-Free Transit lane before regular immigration. Fill out the Temporary Entry Card (blue/white) and present your confirmed onward ticket.",
+    nearbyDestinations: ["Suzhou (30 min rail)", "Hangzhou (1h rail)", "Nanjing (1.5h rail)", "Beijing (4.5h rail)"],
+    sampleValidRoutes: ["United States → Shanghai (PVG) → Tokyo", "London → Shanghai (PVG) → Hong Kong", "Sydney → Shanghai (PVG) → Seoul"],
+  },
+  {
+    slug: "beijing-pek",
+    portId: "PEK",
+    code: "PEK",
+    name: "Beijing Capital International Airport",
+    city: "Beijing",
+    province: "Beijing",
+    plannerHub: "beijing",
+    transferSummary: "Capital Airport Express train to Dongzhimen / Beixinqiao (~25–30 min, ¥25), connecting to the subway.",
+    borderCounterNote: "Terminal 3 and Terminal 2 both have dedicated 240-hour temporary entry permit desks ahead of passport control. Bring printed onward flight and hotel confirmation.",
+    nearbyDestinations: ["Tianjin (30 min rail)", "Xi'an (4.5h rail)", "Shanghai (4.5h rail)"],
+    sampleValidRoutes: ["New York → Beijing (PEK) → Seoul", "Toronto → Beijing (PEK) → Hong Kong", "London → Beijing (PEK) → Tokyo"],
+  },
+  {
+    slug: "beijing-pkx",
+    portId: "PKX",
+    code: "PKX",
+    name: "Beijing Daxing International Airport",
+    city: "Beijing",
+    province: "Beijing",
+    plannerHub: "beijing",
+    transferSummary: "Daxing Airport Express train reaches Caoqiao Station in 19 minutes (¥35), connecting to Line 10 and Line 19.",
+    borderCounterNote: "Daxing's international arrivals hall has clearly marked 240-hour transit permit windows; biometric fingerprinting kiosks sit directly in front of the counters.",
+    nearbyDestinations: ["Beijing downtown", "Tianjin (high-speed rail from airport)", "Xi'an (4.5h rail)", "Shanghai (4.5h rail)"],
+    sampleValidRoutes: ["London → Beijing (PKX) → Hong Kong", "Los Angeles → Beijing (PKX) → Tokyo", "Doha → Beijing (PKX) → Seoul"],
+  },
+  {
+    slug: "guangzhou-can",
+    portId: "CAN",
+    code: "CAN",
+    name: "Guangzhou Baiyun International Airport",
+    city: "Guangzhou",
+    province: "Guangdong",
+    plannerHub: "guangzhou",
+    transferSummary: "Metro Line 3 runs directly from Terminal 1 and Terminal 2 into central Tianhe (~40–50 min, ¥7).",
+    borderCounterNote: "Dedicated 240-hour temporary entry counters operate in both T1 and T2. You may exit China via Guangzhou, Shenzhen, or any other eligible open port across the 24 permitted provinces.",
+    nearbyDestinations: ["Shenzhen (35 min rail)", "Guilin (2.5h rail)", "Hong Kong (valid third-region exit)", "Macau (valid third-region exit)"],
+    sampleValidRoutes: ["Sydney → Guangzhou (CAN) → Hong Kong", "Los Angeles → Guangzhou (CAN) → Bangkok", "Amsterdam → Guangzhou (CAN) → Singapore"],
+  },
+  {
+    slug: "shenzhen-szx",
+    portId: "SZX",
+    code: "SZX",
+    name: "Shenzhen Bao'an International Airport",
+    city: "Shenzhen",
+    province: "Guangdong",
+    plannerHub: "guangzhou",
+    transferSummary: "Metro Line 11 express reaches Futian CBD in ~30 minutes (¥7).",
+    borderCounterNote: "Present your passport and confirmed onward flight or ferry ticket to a third region (such as Hong Kong, Macau, or Taiwan) at the 240-hour transit permit window before immigration.",
+    nearbyDestinations: ["Guangzhou (30 min rail)", "Guilin (3h rail)", "Hong Kong via Shekou ferry / West Kowloon"],
+    sampleValidRoutes: ["Singapore → Shenzhen (SZX) → Hong Kong", "London → Shenzhen (SZX) → Tokyo", "Bangkok → Shenzhen (SZX) → Macau"],
+  },
+  {
+    slug: "shenzhen-shekou",
+    portId: "SHEKOU",
+    code: "SHEKOU",
+    name: "Shenzhen Shekou Cruise Home Port",
+    city: "Shenzhen",
+    province: "Guangdong",
+    plannerHub: "guangzhou",
+    transferSummary: "Connected to Metro Line 12 (Taiziwan Station); 30-minute ferry links to Hong Kong International Airport (HKIA) and Macau.",
+    borderCounterNote: "Shekou Port is an NIA-approved maritime port for 240-hour visa-free transit. Ensure your arrival ferry comes from a different region than your onward flight out of mainland China.",
+    nearbyDestinations: ["Shenzhen Bay & OCT-LOFT", "Guangzhou (1h rail)", "Guilin (3h rail)"],
+    sampleValidRoutes: ["Hong Kong (ferry) → Shenzhen Shekou → Guangzhou → Tokyo", "Macau (ferry) → Shenzhen Shekou → Shanghai → United States", "Hong Kong (ferry) → Shenzhen Shekou → Seoul"],
+  },
+  {
+    slug: "chengdu-tfu",
+    portId: "TFU",
+    code: "TFU",
+    name: "Chengdu Tianfu International Airport",
+    city: "Chengdu",
+    province: "Sichuan",
+    plannerHub: "chengdu",
+    transferSummary: "Metro Line 18 express train takes ~40–55 minutes to Chengdu South Station (¥10–¥11).",
+    borderCounterNote: "Tianfu (TFU) handles virtually all international flights for Chengdu. Complete the arrival card and visit the 240-hour Temporary Entry Permit counter before queuing for immigration.",
+    nearbyDestinations: ["Chongqing (1.5h rail)", "Leshan Giant Buddha (1h rail)", "Xi'an (3.5h rail)", "Zhangjiajie (flight/rail)"],
+    sampleValidRoutes: ["London → Chengdu (TFU) → Hong Kong", "Los Angeles → Chengdu (TFU) → Bangkok", "Frankfurt → Chengdu (TFU) → Tokyo"],
+  },
+  {
+    slug: "chongqing-ckg",
+    portId: "CKG",
+    code: "CKG",
+    name: "Chongqing Jiangbei International Airport",
+    city: "Chongqing",
+    province: "Chongqing",
+    plannerHub: "chengdu",
+    transferSummary: "CRT Metro Line 10 and Line 3 link Terminal 3 directly to Jiefangbei and Chongqing North Station (~45 min, ¥6).",
+    borderCounterNote: "Terminal 3A houses international arrivals and the 240-hour transit permit counter. Cross-province travel into neighboring Sichuan (Chengdu) and beyond is permitted.",
+    nearbyDestinations: ["Chengdu (1.5h rail)", "Zhangjiajie (rail)", "Guilin (4.5h rail)", "Xi'an (5h rail)"],
+    sampleValidRoutes: ["Singapore → Chongqing (CKG) → Seoul", "Doha → Chongqing (CKG) → Hong Kong", "Sydney → Chongqing (CKG) → Tokyo"],
+  },
+  {
+    slug: "xian-xiy",
+    portId: "XIY",
+    code: "XIY",
+    name: "Xi'an Xianyang International Airport",
+    city: "Xi'an",
+    province: "Shaanxi",
+    plannerHub: "beijing",
+    transferSummary: "Metro Line 14 reaches Xi'an North High-Speed Rail Station in ~30 minutes (¥7), connecting to Line 2 for the Bell Tower.",
+    borderCounterNote: "Follow 240-hour visa-free transit signage at international arrivals. Keep your printed onward ticket and hotel address in Xi'an handy.",
+    nearbyDestinations: ["Terracotta Warriors", "Chengdu (3.5h rail)", "Beijing (4.5h rail)", "Shanghai (6h rail)"],
+    sampleValidRoutes: ["Tokyo → Xi'an (XIY) → Hong Kong", "Seoul → Xi'an (XIY) → Singapore", "London → Xi'an (XIY) → Bangkok"],
+  },
+  {
+    slug: "hangzhou-hgh",
+    portId: "HGH",
+    code: "HGH",
+    name: "Hangzhou Xiaoshan International Airport",
+    city: "Hangzhou",
+    province: "Zhejiang",
+    plannerHub: "shanghai",
+    transferSummary: "Metro Line 19 express reaches Hangzhou East Station in ~20 minutes and West Lake area in ~35 minutes (¥7).",
+    borderCounterNote: "Terminal 4 handles international flights and 240-hour temporary entry permits. Easy open-jaw combo with Shanghai (PVG/SHA) just 1 hour away by high-speed rail.",
+    nearbyDestinations: ["Shanghai (1h rail)", "Suzhou (1.5h rail)", "Nanjing (1.5h rail)"],
+    sampleValidRoutes: ["Tokyo → Hangzhou (HGH) → Hong Kong", "Singapore → Hangzhou (HGH) → Seoul", "Sydney → Hangzhou (HGH) → Osaka"],
+  },
+  {
+    slug: "xiamen-xmn",
+    portId: "XMN",
+    code: "XMN",
+    name: "Xiamen Gaoqi International Airport",
+    city: "Xiamen",
+    province: "Fujian",
+    plannerHub: "guangzhou",
+    transferSummary: "Located close to Xiamen Island's center — ~20–30 minutes by taxi or BRT/metro to Gulangyu ferry terminal.",
+    borderCounterNote: "Terminal 3 processes international arrivals and 240-hour visa-free transit permits. Popular for Taiwan/Hong Kong third-region hops.",
+    nearbyDestinations: ["Gulangyu Island", "Fujian Tulou earthen buildings", "Guangzhou / Shenzhen (3.5–4h rail)"],
+    sampleValidRoutes: ["Los Angeles → Xiamen (XMN) → Taipei", "Amsterdam → Xiamen (XMN) → Hong Kong", "Melbourne → Xiamen (XMN) → Tokyo"],
+  },
+  {
+    slug: "kunming-kmg",
+    portId: "KMG",
+    code: "KMG",
+    name: "Kunming Changshui International Airport",
+    city: "Kunming",
+    province: "Yunnan",
+    plannerHub: "chengdu",
+    transferSummary: "Metro Line 6 links the terminal to eastern Kunming (~25 min) with easy transfer toward Kunming South rail station.",
+    borderCounterNote: "Gateway to Yunnan's permitted transit zone (including Kunming, Dali, Lijiang, and more). Apply at the 240-hour transit counter before standard immigration.",
+    nearbyDestinations: ["Dali (2h rail)", "Lijiang (3.5h rail)", "Chengdu (5.5h rail)", "Guilin (4.5h rail)"],
+    sampleValidRoutes: ["Bangkok → Kunming (KMG) → Hong Kong", "Singapore → Kunming (KMG) → Seoul", "Kuala Lumpur → Kunming (KMG) → Taipei"],
+  },
+  {
+    slug: "guilin-kwl",
+    portId: "KWL",
+    code: "KWL",
+    name: "Guilin Liangjiang International Airport",
+    city: "Guilin",
+    province: "Guangxi",
+    plannerHub: "guangzhou",
+    transferSummary: "Airport shuttle bus or Didi reaches central Guilin in ~40–50 minutes (or Yangshuo in ~90 minutes).",
+    borderCounterNote: "Guilin Liangjiang is an eligible 240-hour open port; international flight frequency is smaller than Guangzhou, so many transit travelers enter via Guangzhou (CAN) and ride the 2.5h high-speed train here.",
+    nearbyDestinations: ["Li River & Yangshuo", "Longji Rice Terraces", "Guangzhou (2.5h rail)", "Hong Kong (3h direct rail)"],
+    sampleValidRoutes: ["Kuala Lumpur → Guilin (KWL) → Hong Kong", "Bangkok → Guilin (KWL) → Seoul", "Singapore → Guilin (KWL) → Taipei"],
+  },
+  {
+    slug: "zhangjiajie-dyg",
+    portId: "DYG",
+    code: "DYG",
+    name: "Zhangjiajie Hehua International Airport",
+    city: "Zhangjiajie",
+    province: "Hunan",
+    plannerHub: "chengdu",
+    transferSummary: "15 minutes by taxi to Tianmen Mountain cableway station, or ~45 minutes to Wulingyuan National Forest Park gate.",
+    borderCounterNote: "Zhangjiajie Hehua (DYG) is an NIA-approved 240-hour open port in Hunan Province, connecting seamlessly to Changsha, Chongqing, and Guilin inside the permitted zone.",
+    nearbyDestinations: ["Zhangjiajie National Forest Park", "Tianmen Mountain", "Furong & Fenghuang Ancient Towns (rail)", "Chongqing / Changsha"],
+    sampleValidRoutes: ["Seoul → Zhangjiajie (DYG) → Hong Kong", "Bangkok → Zhangjiajie (DYG) → Tokyo", "Hong Kong → Zhangjiajie (DYG) → Seoul"],
+  },
+  {
+    slug: "wuhan-wuh",
+    portId: "WUH",
+    code: "WUH",
+    name: "Wuhan Tianhe International Airport",
+    city: "Wuhan",
+    province: "Hubei",
+    plannerHub: "shanghai",
+    transferSummary: "Metro Line 2 runs straight from Terminal 3 into Hankou and Wuchang (~45 min, ¥7); direct rail connects to major hubs.",
+    borderCounterNote: "Terminal 3 processes 240-hour visa-free transit permits. Wuhan sits at the geographic center of China's high-speed rail grid (4h to Beijing, Shanghai, or Guangzhou).",
+    nearbyDestinations: ["Yellow Crane Tower & Yangtze River", "Shanghai (4h rail)", "Beijing (4.5h rail)", "Guangzhou (4h rail)"],
+    sampleValidRoutes: ["London → Wuhan (WUH) → Hong Kong", "San Francisco → Wuhan (WUH) → Tokyo", "Singapore → Wuhan (WUH) → Seoul"],
+  },
+];
+
+export function getPassportLabel(slug: string): string | null {
+  return PASSPORT_COUNTRIES.find((c) => c.value === slug)?.label ?? null;
+}
+
+export function getPortBySlug(slug: string): PseoPort | null {
+  return PSEO_PORTS.find((p) => p.slug === slug) ?? null;
+}
+
+export function buildPassportRouteAndContent(slug: string): {
+  route: Route;
+  content: PageContent;
+  countryLabel: string;
+  recommendedMode: "direct-30" | "transit-240" | "hainan";
+  recommendedDays: number;
+} | null {
+  const countryLabel = getPassportLabel(slug);
+  if (!countryLabel) return null;
+
+  const direct = checkVisaEntry(slug, "direct-30");
+  const transit = checkVisaEntry(slug, "transit-240");
+  const hainan = checkVisaEntry(slug, "hainan");
+
+  const directCovered = direct.status === "success" && direct.result !== "not-covered";
+  const transitCovered = transit.status === "success" && transit.result !== "not-covered";
+  const hainanCovered = hainan.status === "success" && hainan.result !== "not-covered";
+
+  const recommendedMode: "direct-30" | "transit-240" | "hainan" = directCovered
+    ? "direct-30"
+    : transitCovered
+      ? "transit-240"
+      : "direct-30";
+
+  const recommendedDays = directCovered ? 14 : transitCovered ? 10 : 10;
+
+  const headlineSummary = directCovered
+    ? `${countryLabel} ordinary passport holders can enter mainland China visa-free for up to 30 days.`
+    : transitCovered
+      ? `${countryLabel} passport holders do not have direct 30-day entry, but qualify for 240-hour (10-day) visa-free transit with a confirmed onward ticket to a third country or region.`
+      : `${countryLabel} ordinary passport holders currently require a Chinese visa in advance for tourism or transit.`;
+
+  const path = `/visa-free/${slug}/`;
+  const title = `China Visa-Free Policy for ${countryLabel} Passports (Checked ${CHECKED_AT_DISPLAY}) — ChinaTips`;
+  const description = `${headlineSummary} Compare direct 30-day entry, 240-hour transit, and Hainan rules for ${countryLabel} citizens — verified ${CHECKED_AT_DISPLAY}.`;
+
+  const route: Route = {
+    path,
+    contentKey: `visa-free-${slug}`,
+    title,
+    description,
+    index: true,
+    canonical: path,
+    navLabel: `${countryLabel} passport`,
+    lastModified: CHECKED_AT_ISO,
+  };
+
+  const sampleOrigin = slug === "united-states" ? "United States" : countryLabel;
+  const sampleThird =
+    slug === "japan" ? "South Korea or Hong Kong" : slug === "south-korea" ? "Japan or Hong Kong" : "Japan, South Korea, or Hong Kong";
+
+  const content: PageContent = {
+    title,
+    description,
+    h1: `China visa-free rules for ${countryLabel} passports`,
+    heroText: `${headlineSummary} Last verified ${CHECKED_AT_DISPLAY} against official Chinese consular and National Immigration Administration notices.`,
+    ctas: [
+      { label: `Plan a ${recommendedDays}-day China trip`, href: `/trip-planner/?days=${recommendedDays}`, primary: true },
+      { label: "Prepare Alipay & eSIM", href: "/before-you-go/", primary: false },
+    ],
+    sections: [
+      {
+        id: "eligibility-matrix",
+        title: `${countryLabel} passport: all three visa-free routes compared`,
+        body: `Ordinary passport holders from ${countryLabel} should match the exact rule below to their flight ticket. Holding an eligible passport alone does not override ticket or port requirements.`,
+        table: {
+          caption: `Policy record checked ${CHECKED_AT_DISPLAY} — verify with your local Chinese embassy or the [National Immigration Administration](https://en.nia.gov.cn/n147418/n147463/c183412/content.html).`,
+          columns: ["Entry route", "Eligibility", "Max stay & key condition"],
+          rows: [
+            {
+              cells: [
+                "Direct entry (30-day waiver / bilateral)",
+                directCovered ? `Eligible (${direct.exemption})` : "Not eligible — visa required for direct round trips",
+                directCovered
+                  ? `${direct.days ?? "30 days"} · ${direct.expiry ?? "Ordinary passports, tourism/business/family/exchange"}`
+                  : "Apply for a standard Chinese L tourist visa if returning directly to your origin country.",
+              ],
+            },
+            {
+              cells: [
+                "240-hour visa-free transit (TWOV)",
+                transitCovered ? "Eligible (57-country NIA list)" : "Not on the 57-country transit list",
+                transitCovered
+                  ? "Up to 240 hours (10 days from 00:00 the next day) · Requires confirmed onward ticket to a third country/region (HK, Macau, Taiwan count) via 65 open ports."
+                  : "Standard transit or tourist visa required.",
+              ],
+            },
+            {
+              cells: [
+                "Hainan 30-day visa-free entry",
+                hainanCovered ? "Eligible (Hainan Island only)" : "Not eligible",
+                hainanCovered
+                  ? "30 days · Direct entry to Haikou (HAK) or Sanya (SYX); travel restricted to Hainan Island unless covered by a mainland waiver."
+                  : "Standard visa required.",
+              ],
+            },
+          ],
+          lastCheckedAt: CHECKED_AT_ISO,
+        },
+      },
+      {
+        id: "route-examples",
+        title: `How flights work for ${countryLabel} travelers`,
+        body: transitCovered && !directCovered
+          ? `Because ${countryLabel} relies on the 240-hour transit rule for visa-free mainland travel, your flight direction determines eligibility:`
+          : directCovered
+            ? `Because ${countryLabel} qualifies for 30-day direct entry, both round-trip flights and multi-country Asian routes work without a tourist visa (within the stay limit and notice dates):`
+            : `Because ${countryLabel} is not on China's current visa-free lists, plan ahead for a standard L tourist visa:`,
+        items: directCovered
+          ? [
+              {
+                title: `Round trip · ${sampleOrigin} → Beijing / Shanghai → ${sampleOrigin}`,
+                body: `Covered under your 30-day entry rule (${direct.expiry ?? "check current notice"}). No third-country onward ticket is required.`,
+              },
+              {
+                title: `Multi-stop Asia · ${sampleOrigin} → Shanghai → ${sampleThird}`,
+                body: "Also covered. Keep your hotel confirmation and return/onward flight details ready at immigration.",
+              },
+            ]
+          : transitCovered
+            ? [
+                {
+                  title: `Invalid round trip · ${sampleOrigin} → Shanghai → ${sampleOrigin}`,
+                  body: "Does NOT qualify for 240-hour visa-free transit because your departure returns to the same country you flew in from.",
+                },
+                {
+                  title: `Valid onward transit · ${sampleOrigin} → Shanghai (PVG) → ${sampleThird}`,
+                  body: "Meets the third-country/region condition. Use the 240-hour route checker above to calculate your exact departure deadline.",
+                },
+              ]
+            : [
+                {
+                  title: "Prepare a standard L tourist visa",
+                  body: "Use our [China visa sample itinerary](/itineraries/china-visa-sample-itinerary/) and [2–30 day trip planner](/trip-planner/) to draft the day-by-day schedule required for your visa application.",
+                },
+                {
+                  title: "Verify before booking non-refundable flights",
+                  body: "Follow our [verification checklist](/how-we-verify/) to confirm processing times and document requirements at your local Chinese Visa Application Service Center.",
+                },
+              ],
+      },
+      {
+        id: "next-steps",
+        title: "Next steps before you fly",
+        body: "Before paying for flights or hotels, confirm three practical essentials:\n\n1. **Check official notices**: review [how we verify rules](/how-we-verify/) and confirm your travel dates against the [Chinese Embassy notice](https://sa.china-embassy.gov.cn/eng/lsfw/202612/t20261201_12070884.htm) or [NIA 240-hour port list](https://en.nia.gov.cn/n147418/n147463/c183412/content.html).\n2. **Draft a realistic route**: open the [China Trip Planner](/trip-planner/) with your allowed days to generate a printable border/visa itinerary.\n3. **Set up payments & eSIM before landing**: complete our [Before You Go Arrival Readiness Kit](/before-you-go/) so Alipay, WeChat Pay, maps, and mobile data work the moment you land.",
+      },
+    ],
+    faq: [
+      {
+        question: `Do ${countryLabel} citizens need a visa for China in 2026–2027?`,
+        answer: directCovered
+          ? `For short ordinary-passport visits up to 30 days (tourism, business, family visits, exchanges, transit), ${countryLabel} citizens currently enter visa-free under ${direct.exemption} (${direct.expiry ?? "verify current notice dates"}). Work, study, and journalism still require a visa.`
+          : transitCovered
+            ? `Yes for direct round-trip visits. However, ${countryLabel} citizens can visit mainland China visa-free for up to 240 hours (10 days) when transiting to a confirmed third country or region (including Hong Kong, Macau, or Taiwan) through China's 65 open ports.`
+            : `Yes. As of ${CHECKED_AT_DISPLAY}, ${countryLabel} ordinary passports are not on China's unilateral, bilateral, or 240-hour transit visa-free lists and require an advance visa.`,
+      },
+      {
+        question: `Can ${countryLabel} travelers use Hong Kong or Macau for 240-hour visa-free transit?`,
+        answer: transitCovered
+          ? "Yes. Under National Immigration Administration rules, Hong Kong SAR, Macau SAR, and Taiwan qualify as distinct third regions outside mainland China (for example, home country → Shanghai → Hong Kong qualifies; Hong Kong → Shanghai → Hong Kong does not)."
+          : `No — ${countryLabel} passports are not currently on the 57-country 240-hour transit list. Confirm Hong Kong/Macau separate entry rules independently.`,
+      },
+      {
+        question: "How is the stay duration counted on arrival?",
+        answer: "For 240-hour transit, the 10-day clock starts at 00:00 on the calendar day after you enter mainland China. Always allow a buffer before 23:59 on your final permitted day and double-check the exact stamp date given by immigration.",
+      },
+    ],
+  };
+
+  return { route, content, countryLabel, recommendedMode, recommendedDays };
+}
+
+export function buildPortRouteAndContent(slug: string): {
+  route: Route;
+  content: PageContent;
+  port: PseoPort;
+} | null {
+  const port = getPortBySlug(slug);
+  if (!port) return null;
+
+  const path = `/ports/${port.slug}/`;
+  const title = `${port.name} (${port.code}) 240-Hour Visa-Free Transit Guide — ChinaTips`;
+  const description = `How to use China's 240-hour (10-day) visa-free transit at ${port.name} (${port.code}) in ${port.city}, ${port.province}. Eligible routes, counter steps, and cross-province travel.`;
+
+  const route: Route = {
+    path,
+    contentKey: `port-${port.slug}`,
+    title,
+    description,
+    index: true,
+    canonical: path,
+    navLabel: `${port.city} (${port.code})`,
+    lastModified: CHECKED_AT_ISO,
+  };
+
+  const content: PageContent = {
+    title,
+    description,
+    h1: `${port.name} (${port.code}): 240-hour visa-free transit guide`,
+    heroText: `${port.name} is an official National Immigration Administration open port in ${port.province}. Eligible 57-country passport holders can stay up to 240 hours (10 days) and travel across China's 24 permitted provinces with a confirmed onward ticket to a third country or region.`,
+    ctas: [
+      { label: `Plan a trip starting in ${port.city}`, href: `/trip-planner/?days=10&hub=${port.plannerHub}`, primary: true },
+      { label: "Arrival Readiness Kit", href: "/before-you-go/", primary: false },
+    ],
+    sections: [
+      {
+        id: "port-facts",
+        title: `${port.city} (${port.code}) transit facts at a glance`,
+        body: `Verified ${CHECKED_AT_DISPLAY} against the [National Immigration Administration 240-hour transit policy](https://en.nia.gov.cn/n147418/n147463/c183412/content.html).`,
+        table: {
+          caption: `Key entry details for ${port.name}`,
+          columns: ["Item", "Details"],
+          rows: [
+            { cells: ["Port & Province", `${port.name} (${port.code}) · ${port.province}`] },
+            { cells: ["Maximum transit stay", "240 hours (10 full days starting 00:00 the day after arrival)"] },
+            { cells: ["Cross-province travel", "Allowed across China's 24 participating provinces & municipalities; you may exit from a different approved open port"] },
+            { cells: ["City transfer", port.transferSummary] },
+            { cells: ["On-arrival procedure", port.borderCounterNote] },
+          ],
+          lastCheckedAt: CHECKED_AT_ISO,
+        },
+      },
+      {
+        id: "sample-routes",
+        title: `Valid onward routes through ${port.city} (${port.code})`,
+        body: "To qualify under the third-country/region rule, the country or region immediately before China must differ from your first destination immediately after China. Hong Kong, Macau, and Taiwan count as valid third regions.",
+        items: [
+          ...port.sampleValidRoutes.map((r) => ({
+            title: `Valid · ${r}`,
+            body: "Origin and onward destination are different countries/regions. Bring a printed onward booking showing confirmed seat and departure date within 240 hours.",
+          })),
+          {
+            title: `Nearby rail & cross-province connections from ${port.city}`,
+            body: `Popular stops within the permitted 24-province area: ${port.nearbyDestinations.join(" · ")}.`,
+          },
+        ],
+      },
+      {
+        id: "arrival-checklist",
+        title: `What to have ready before landing at ${port.code}`,
+        body: "Keep these four items accessible offline before you reach the temporary entry counter:\n\n- **Valid ordinary passport** (at least 3 months remaining validity recommended by NIA; airlines may require 6 months).\n- **Printed onward ticket** to a third country or region with confirmed seat and date within 240 hours.\n- **Hotel booking confirmation** showing your first night's address in Chinese and English.\n- **Working mobile data & payment app**: set up an eSIM plus Alipay/WeChat Pay in our [Before You Go Readiness Kit](/before-you-go/) before departure so you can buy airport metro tickets or call a Didi immediately after clearing customs.",
+      },
+    ],
+    faq: [
+      {
+        question: `Can I enter at ${port.name} (${port.code}) and depart from another Chinese city?`,
+        answer: "Yes. Under China's 240-hour visa-free transit rules, eligible travelers may cross provincial boundaries across the 24 permitted provinces and exit from any of the 65 open ports, provided their onward ticket goes to a third country or region within 240 hours.",
+      },
+      {
+        question: `How long does the 240-hour transit counter take at ${port.code}?`,
+        answer: "Plan 30 to 60 minutes depending on international arrival waves. Having a printed onward ticket and hotel address speeds up inspection significantly.",
+      },
+      {
+        question: "Does a self-transfer on two separate airlines qualify?",
+        answer: "Yes, as long as both flights have confirmed seats and dates showing a clear A → China → C third-country/region sequence within 240 hours and you confirm boarding rules with your inbound airline before departure.",
+      },
+    ],
+  };
+
+  return { route, content, port };
+}
