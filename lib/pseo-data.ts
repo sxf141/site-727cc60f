@@ -404,47 +404,70 @@ export function buildPassportRouteAndContent(slug: string): {
           lastCheckedAt: CHECKED_AT_ISO,
         },
       },
-      {
-        id: "route-examples",
-        title: `How flights work for ${countryLabel} travelers`,
-        body: transitCovered && !directCovered
-          ? `Because ${countryLabel} relies on the 240-hour transit rule for visa-free mainland travel, your flight direction determines eligibility:`
-          : directCovered
-            ? `Because ${countryLabel} qualifies for 30-day direct entry, both round-trip flights and multi-country Asian routes work without a tourist visa (within the stay limit and notice dates):`
-            : `Because ${countryLabel} is not on China's current visa-free lists, plan ahead for a standard L tourist visa:`,
-        items: directCovered
-          ? [
-              {
-                title: `Round trip · ${sampleOrigin} → Beijing / Shanghai → ${sampleOrigin}`,
-                body: `Covered under your 30-day entry rule (${direct.expiry ?? "check current notice"}). No third-country onward ticket is required.`,
-              },
-              {
-                title: `Multi-stop Asia · ${sampleOrigin} → Shanghai → ${sampleThird}`,
-                body: "Also covered. Keep your hotel confirmation and return/onward flight details ready at immigration.",
-              },
-            ]
-          : transitCovered
+      ...(slug === "united-states" ? [
+        {
+          id: "route-examples",
+          title: "Can I fly home to the US after visiting Shanghai?",
+          body: "Yes, but for 240-hour visa-free transit, compare the last stop before mainland China with the first stop after leaving it. They must be in different countries or regions. Your final destination can still be the United States.",
+        },
+        {
+          id: "direct-return",
+          title: "Los Angeles → Shanghai → Los Angeles",
+          body: "**Fails the transit route test.** You arrive from the United States and fly straight back to the United States. That doesn’t make the ticket invalid. To visit Shanghai on this itinerary, you’ll need a visa or another basis for entry.",
+        },
+        {
+          id: "tokyo-return",
+          title: "Los Angeles → Shanghai → Tokyo → Los Angeles",
+          body: "**Can meet the transit route test.** You arrive from the United States and fly next to Japan. The later flight home from Tokyo doesn’t change that comparison. Meeting the route test does not guarantee admission.",
+        },
+        {
+          id: "before-booking",
+          title: "What to check before booking",
+          body: "Use the [passport checker above](#cvf-country) with United States selected to compare entry options and stay limits for an ordinary US passport. Check your actual connections, confirmed onward ticket, eligible ports and permitted travel areas against the official rules for your dates.",
+        },
+      ] : [
+        {
+          id: "route-examples",
+          title: `How flights work for ${countryLabel} travelers`,
+          body: transitCovered && !directCovered
+            ? `Because ${countryLabel} relies on the 240-hour transit rule for visa-free mainland travel, your flight direction determines eligibility:`
+            : directCovered
+              ? `Because ${countryLabel} qualifies for 30-day direct entry, both round-trip flights and multi-country Asian routes work without a tourist visa (within the stay limit and notice dates):`
+              : `Because ${countryLabel} is not on China's current visa-free lists, plan ahead for a standard L tourist visa:`,
+          items: directCovered
             ? [
                 {
-                  title: `Invalid round trip · ${sampleOrigin} → Shanghai → ${sampleOrigin}`,
-                  body: "Does NOT qualify for 240-hour visa-free transit because your departure returns to the same country you flew in from.",
+                  title: `Round trip · ${sampleOrigin} → Beijing / Shanghai → ${sampleOrigin}`,
+                  body: `Covered under your 30-day entry rule (${direct.expiry ?? "check current notice"}). No third-country onward ticket is required.`,
                 },
                 {
-                  title: `Valid onward transit · ${sampleOrigin} → Shanghai (PVG) → ${sampleThird}`,
-                  body: "Meets the third-country/region condition. Use the 240-hour route checker above to calculate your exact departure deadline.",
+                  title: `Multi-stop Asia · ${sampleOrigin} → Shanghai → ${sampleThird}`,
+                  body: "Also covered. Keep your hotel confirmation and return/onward flight details ready at immigration.",
                 },
               ]
-            : [
-                {
-                  title: "Prepare a standard L tourist visa",
-                  body: "Use our [China visa sample itinerary](/itineraries/china-visa-sample-itinerary/) and [2–30 day trip planner](/trip-planner/) to draft the day-by-day schedule required for your visa application.",
-                },
-                {
-                  title: "Verify before booking non-refundable flights",
-                  body: "Follow our [verification checklist](/how-we-verify/) to confirm processing times and document requirements at your local Chinese Visa Application Service Center.",
-                },
-              ],
-      },
+            : transitCovered
+              ? [
+                  {
+                    title: `Invalid round trip · ${sampleOrigin} → Shanghai → ${sampleOrigin}`,
+                    body: "Does NOT qualify for 240-hour visa-free transit because your departure returns to the same country you flew in from.",
+                  },
+                  {
+                    title: `Valid onward transit · ${sampleOrigin} → Shanghai (PVG) → ${sampleThird}`,
+                    body: "Meets the third-country/region condition. Use the 240-hour route checker above to calculate your exact departure deadline.",
+                  },
+                ]
+              : [
+                  {
+                    title: "Prepare a standard L tourist visa",
+                    body: "Use our [China visa sample itinerary](/itineraries/china-visa-sample-itinerary/) and [2–30 day trip planner](/trip-planner/) to draft the day-by-day schedule required for your visa application.",
+                  },
+                  {
+                    title: "Verify before booking non-refundable flights",
+                    body: "Follow our [verification checklist](/how-we-verify/) to confirm processing times and document requirements at your local Chinese Visa Application Service Center.",
+                  },
+                ],
+        },
+      ]),
       {
         id: "next-steps",
         title: "Next steps before you fly",

@@ -24,6 +24,25 @@ export function PassportGuidePage({ content, config, route }: NativeRouteProps) 
 
   const relatedPassports = PSEO_PASSPORT_SLUGS.filter((s) => s !== slug).slice(0, 12);
 
+  const checkerFirst = slug === "united-states";
+  const breadcrumb = (
+    <p className="fine">
+      <a href="/countries/">All passports</a> · Entry policy guide
+    </p>
+  );
+  const intro = (
+    <div className="hero-lede">
+      <p className="lede">{renderInline(content.heroText, "passport-hero")}</p>
+      <div className="hero-ctas">
+        {content.ctas.map((cta) => (
+          <a key={cta.href} href={cta.href}>
+            {cta.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+
   return (
     <div className={chromeFontClass}>
       <div className="cvf-page">
@@ -32,23 +51,12 @@ export function PassportGuidePage({ content, config, route }: NativeRouteProps) 
         </a>
         <SiteHeader config={config} currentPath={route.path} />
         <main id="main">
-          <section className="container hero" aria-labelledby="page-title">
+          <section className={checkerFirst ? "container hero hero--home" : "container hero"} aria-labelledby="page-title">
             <div className="hero-head">
-              <p className="fine">
-                <a href="/countries/">All passports</a> · Entry policy guide
-              </p>
+              {!checkerFirst && breadcrumb}
               <h1 id="page-title">{content.h1}</h1>
             </div>
-            <div className="hero-lede">
-              <p className="lede">{renderInline(content.heroText, "passport-hero")}</p>
-              <div className="hero-ctas">
-                {content.ctas.map((cta) => (
-                  <a key={cta.href} href={cta.href}>
-                    {cta.label}
-                  </a>
-                ))}
-              </div>
-            </div>
+            {!checkerFirst && intro}
             <div className="hero-tool">
               {spec ? (
                 <>
@@ -62,6 +70,12 @@ export function PassportGuidePage({ content, config, route }: NativeRouteProps) 
                 </>
               ) : null}
             </div>
+            {checkerFirst && (
+              <div className="hero-rest">
+                {breadcrumb}
+                {intro}
+              </div>
+            )}
           </section>
 
           <ContentSections sections={content.sections} language={config.language} />
