@@ -312,7 +312,7 @@ export function TripPlannerTool({
           </div>
         </div>
 
-        <div className="quick-days" aria-label="Quick trip lengths">
+        <div role="group" className="quick-days" aria-label="Quick trip lengths">
           {QUICK_DAYS.map((preset) => (
             <button
               key={preset}
