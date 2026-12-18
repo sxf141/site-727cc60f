@@ -11,7 +11,9 @@ export function TravelGuidePage({ content, config, route }: NativeRouteProps) {
         <main id="main">
           <header className="container page-section">
             <h1>{content.h1}</h1>
-            <p className="lede">{renderInline(content.heroText, 'guide-intro')}</p>
+            {content.sections.some(section => section.id === "check-the-local-instructions") ? (
+              <div className="ss-flow"><p className="lede">{renderInline(content.heroText, 'guide-intro')}</p></div>
+            ) : <p className="lede">{renderInline(content.heroText, 'guide-intro')}</p>}
             <p>Updated <time dateTime={route.lastModified}>{route.lastModified}</time></p>
           </header>
           <ContentSections sections={content.sections} language={config.language} />

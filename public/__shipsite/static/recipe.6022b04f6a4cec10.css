@@ -487,14 +487,13 @@ select[aria-invalid="true"], input[aria-invalid="true"], textarea[aria-invalid="
 .answer-note--ok { color: var(--jade-deep); font-weight: 600; }
 .answer-actions { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; margin-top: 6px; }
 .quick-days { display: flex; flex-wrap: wrap; gap: 8px; }
+.trip-options summary { cursor: pointer; text-decoration: underline; }
 .day-pill {
-  min-height: 34px; padding: 4px 12px;
-  border: 1px solid var(--edge); border-radius: 999px;
-  background: var(--surface); color: var(--text);
+  min-height: 34px; padding: 4px; border: none; background: transparent;
+  color: var(--text); text-decoration: underline;
   font: inherit; font-size: var(--type-small); font-weight: 600; cursor: pointer;
 }
-.day-pill:hover { border-color: var(--text); background: var(--surface-alt); }
-.day-pill--active { background: var(--text); color: var(--surface); border-color: var(--text); }
+.day-pill:hover, .day-pill--active { text-decoration-thickness: 3px; }
 .advisory-box {
   margin-top: var(--space-2); padding: var(--space-2);
   border-left: 3px solid var(--jade); border-radius: var(--radius-control);

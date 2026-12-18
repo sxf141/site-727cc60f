@@ -270,10 +270,11 @@ function SectionBlock({
   }
 
   if (section.table) {
-    return (
+    const insetBand = section.id === "money-basics";
+    const band = (
       <div className="band">
         <section id={section.id} className="page-section">
-          <div className="container">
+          <div className={insetBand ? undefined : "container"}>
             <div className={section.id === "policy-summary" || ["limitations", "templates", "money-basics"].includes(section.id) ? "reading-col" : "reading-col reading-col-faq"}>
               <h2 id={section.headingId} tabIndex={section.headingId ? -1 : undefined}>{section.title}</h2>
               <div className="ss-flow">{paragraphs(section.body, section.id)}</div>
@@ -286,6 +287,7 @@ function SectionBlock({
         </section>
       </div>
     );
+    return insetBand ? <div className="container">{band}</div> : band;
   }
 
   return (

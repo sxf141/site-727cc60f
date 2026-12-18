@@ -41,7 +41,7 @@ export function TripPlannerPage({ route, content, config }: NativeRouteProps) {
             <div className="hero-lede">
               <p className="lede">{renderInline(content.heroText, "hero")}</p>
               <div className="hero-ctas">
-                {content.ctas.map((cta) => (
+                {content.ctas.filter((cta) => cta.href !== "#plan").map((cta) => (
                   <a key={cta.href} href={cta.href}>
                     {cta.label}
                   </a>

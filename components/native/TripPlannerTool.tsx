@@ -232,7 +232,7 @@ export function TripPlannerTool({
       {heading ? (
         <div className="tool-window-head">
           <h2>{spec.title}</h2>
-          <span className="fine">2–30 days · 12 cities</span>
+          <span className="fine">12 cities</span>
         </div>
       ) : null}
       <form
@@ -312,22 +312,25 @@ export function TripPlannerTool({
           </div>
         </div>
 
-        <div role="group" className="quick-days" aria-label="Quick trip lengths">
-          {QUICK_DAYS.map((preset) => (
-            <button
-              key={preset}
-              type="button"
-              className={days === String(preset) ? "day-pill day-pill--active" : "day-pill"}
-              onClick={() => {
-                const next = String(preset);
-                setDays(next);
-                run(next, undefined, true, hub, style);
-              }}
-            >
-              {preset} days
-            </button>
-          ))}
-        </div>
+        <details className="trip-options">
+          <summary>More options</summary>
+          <div role="group" className="quick-days" aria-label="Quick trip lengths">
+            {QUICK_DAYS.map((preset) => (
+              <button
+                key={preset}
+                type="button"
+                className={days === String(preset) ? "day-pill day-pill--active" : "day-pill"}
+                onClick={() => {
+                  const next = String(preset);
+                  setDays(next);
+                  run(next, undefined, true, hub, style);
+                }}
+              >
+                {preset} days
+              </button>
+            ))}
+          </div>
+        </details>
 
         <div className="capability-actions">
           <button
