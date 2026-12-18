@@ -7,11 +7,6 @@ import "./globals.css";
 
 import AnalyticsTags from "@/components/AnalyticsTags";
 
-export const metadata = {
-  title: "ChinaTips — China Visa-Free Checker & Trip Planner",
-  description: "Check China visa-free entry and 240-hour transit eligibility by passport and route, then plan your days in China.",
-};
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <>

@@ -15,8 +15,6 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const built = buildPortRouteAndContent(slug);
   if (!built) return {};
   return {
-    title: built.content.title,
-    description: (built.content.description ?? "").slice(0, 300),
     robots: isPreviewDeployment()
       ? { index: false, follow: false }
       : { index: true, follow: true },
@@ -27,5 +25,5 @@ export default async function PortPseoPage({ params }: { params: Promise<Params>
   const { slug } = await params;
   const built = buildPortRouteAndContent(slug);
   if (!built) return notFound();
-  return <PageRenderer route={built.route} content={built.content} config={siteConfig} />;
+  return <PageRenderer route={{ ...built.route, language: siteConfig.language }} content={built.content} config={siteConfig} />;
 }

@@ -1,6 +1,6 @@
 import { PaidCardViews } from "./PaidCardViews";
 import type { Route, SiteConfig, SiteLocale } from "../lib/site-config";
-import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
+import { absoluteSiteUrl, hreflangAlternates, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
 import type { PageContent } from "../lib/content";
 import { recipeStyles } from "./native/recipe-styles";
 import { staticAssetHref } from "../lib/static-assets";
@@ -248,7 +248,8 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // hreflang cluster for this page: empty on single-language sites and on
   // pages no locale translated, so those emit no alternate markup at all.
   const alternates = hreflangAlternates(route.path);
-  const pageLanguage = route.language ?? locale?.code ?? (config.language || "en");
+  const pageLanguage = route.language;
+  if (!pageLanguage || (locale && pageLanguage !== locale.code)) throw new Error(`Invalid language for ${route.path}`);
   const ogLocale = ogLocaleFor(pageLanguage, locale?.ogLocale);
   const ogLocaleAlternates = [...new Set(alternates
     .filter((alt) => alt.hrefLang !== "x-default")
@@ -262,7 +263,6 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   const renderConfig = locale
     ? { ...config, language: locale.code, nav: localeNav(locale), navGroups: localeNavGroups(locale), navMore: localeNavMore(locale) }
     : config;
-  const preview = isPreviewDeployment();
   const deployedVersionId = process.env.NEXT_PUBLIC_SHIPSITE_VERSION_ID ?? "unversioned";
   // No analytics, ads, sign-in or checkout script, preview notice or skip
   // link is stamped here (owner 2026-11-20): the site's own code adds each
@@ -382,13 +382,11 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   return (
     <html lang={pageLanguage}>
       <head>
-        {/* charset, viewport, title and description come from Next metadata
-            (generateMetadata, same fallback chain as pageTitle/pageDescription);
-            emitting them here too doubled every one of them (2026-10-10). */}
+        <title lang={pageLanguage}>{pageTitle}</title>
+        <meta name="description" lang={pageLanguage} content={pageDescription} />
         <meta name="shipsite-version" content={deployedVersionId} />
         <link rel="canonical" href={canonical} />
         {alternates.map((alt) => <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />)}
-        <meta name="robots" content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"} />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />

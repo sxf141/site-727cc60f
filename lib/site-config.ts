@@ -30,6 +30,7 @@ export type Route = {
  * `sourceHash` is localeSourceHash of the primary page's content when this
  * page was last written from it; a different hash today marks it stale. */
 export type LocaleRoute = {
+  language: string;
   path: string;
   contentKey: string;
   title: string;
@@ -314,12 +315,13 @@ export function resolveRoute(path: string): ResolvedRoute | null {
   }
   const localeRoute = locale.routes.find((route) => normalizeRoutePath(route.path) === basePath);
   if (!localeRoute) return null;
+  if (localeRoute.language !== locale.code) throw new Error(`Locale mismatch: ${path}`);
   const publicPath = localePublicPath(locale.code, basePath);
   return {
     locale,
     route: {
       path: publicPath,
-      language: locale.code,
+      language: localeRoute.language,
       contentKey: localeRoute.contentKey,
       title: localeRoute.title,
       description: localeRoute.description,
