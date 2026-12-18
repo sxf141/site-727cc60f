@@ -40,6 +40,7 @@ const primary = {
   visaRussiaNote: "Unilateral 30-day notice for ordinary Russian passports runs through 31 December 2027.",
   visaMutualNote: "Your passport enters under a bilateral mutual-exemption treaty — no onward third-country ticket is required.",
   visaNotCoveredTitle: "No visa-free route for this mode",
+  visaDirectNotCoveredBody: "{country} is not on the visa-free list for direct entry as of {date}. Check an eligible alternative below, or prepare a standard Chinese L tourist visa.",
   visaNotCoveredBody: "{country} is not covered for this entry mode as of {date}. Check an eligible alternative below, or prepare a standard Chinese L tourist visa.",
   visaAlternativeSwitch: "Check this route",
   visaSampleItineraryCta: "View China visa sample itinerary",

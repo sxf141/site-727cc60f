@@ -25,6 +25,14 @@ const TOOL_LINKS: Record<string, string> = {
  * (the legal pages), the exact phrases "the checker", "the trip planner"
  * and "the contact form" link into the tools, words unchanged. */
 export function renderInline(text: string, keyBase: string, linkifyTools = false): ReactNode {
+  const phrases = text.split(/\*\*([^*]+)\*\*/g);
+  if (phrases.length > 1) {
+    return phrases.map((phrase, i) => {
+      const key = `${keyBase}-phrase-${i}`;
+      const content = renderInline(phrase, key, linkifyTools);
+      return i % 2 ? <strong key={key}>{content}</strong> : <Fragment key={key}>{content}</Fragment>;
+    });
+  }
   const nodes: ReactNode[] = [];
   const link = /\[([^\]]+)\]\(([^)]+)\)/g;
   let last = 0;

@@ -559,7 +559,7 @@ export function VisaChecker({
             <div className="answer-body">
               <h3>{t.visaNotCoveredTitle}</h3>
               <p className="answer-note">
-                {formatMessage(t.visaNotCoveredBody, { country: noRoute.countryLabel, date: CHECKED_AT_DISPLAY })}
+                {formatMessage(mode === "direct-30" ? t.visaDirectNotCoveredBody : t.visaNotCoveredBody, { country: noRoute.countryLabel, date: CHECKED_AT_DISPLAY })}
               </p>
               {noRoute.alternatives.length ? (
                 <ul className="answer-routes">
