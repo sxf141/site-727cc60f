@@ -1,6 +1,8 @@
 import rawSiteConfig from "./site-config.json";
 
 export type Route = {
+  /** Always populated on resolved routes, including when consumed without locale. */
+  language?: string;
   path: string;
   contentKey: string;
   title: string;
@@ -300,7 +302,7 @@ function primaryPathOf(path: string): string | null {
   return pair && findRoute(pair) ? pair : null;
 }
 
-export type ResolvedRoute = { route: Route; locale: SiteLocale | null };
+export type ResolvedRoute = { route: Route & { language: string }; locale: SiteLocale | null };
 
 /** Resolve a public URL path to a renderable route: primary routes as-is,
  * locale routes materialized with their public `/{code}/...` path. */
@@ -308,7 +310,7 @@ export function resolveRoute(path: string): ResolvedRoute | null {
   const { locale, basePath } = splitLocalePath(path);
   if (!locale) {
     const route = findRoute(path);
-    return route ? { route, locale: null } : null;
+    return route ? { route: { ...route, language: siteConfig.language || "en" }, locale: null } : null;
   }
   const localeRoute = locale.routes.find((route) => normalizeRoutePath(route.path) === basePath);
   if (!localeRoute) return null;
@@ -317,6 +319,7 @@ export function resolveRoute(path: string): ResolvedRoute | null {
     locale,
     route: {
       path: publicPath,
+      language: locale.code,
       contentKey: localeRoute.contentKey,
       title: localeRoute.title,
       description: localeRoute.description,
