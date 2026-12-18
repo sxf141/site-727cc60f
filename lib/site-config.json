@@ -1,16 +1,16 @@
 {
-  "title": "Where to Go in China & How to Check Visa-Free Entry",
-  "description": "Explore the Great Wall, Xi’an’s Terracotta Warriors and the Li River. Check visa-free entry by passport and route, then plan your days in China.",
-  "brandName": "China Visa Free",
-  "domain": "site-727cc60f.shipsite-preview.dev",
+  "title": "ChinaTips — China Visa-Free Entry Checker & Trip Planner",
+  "description": "Check China visa-free entry and 240-hour transit rules by passport and route, then plan your days in China. Independent, ad-free, and dated to official notices.",
+  "brandName": "ChinaTips",
+  "domain": "chinatips.app",
   "language": "en",
   "locales": [],
   "routes": [
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Where to Go in China & How to Check Visa-Free Entry",
-      "description": "Explore the Great Wall, Xi’an’s Terracotta Warriors and the Li River. Check visa-free entry by passport and route, then plan your days in China.",
+      "title": "ChinaTips — China Visa-Free Entry Checker & Trip Planner",
+      "description": "Check China visa-free entry and 240-hour transit rules by passport and route, then plan your days in China. Independent, ad-free, and dated to official notices.",
       "index": true,
       "canonical": "/",
       "navLabel": "Visa Checker",
@@ -75,8 +75,8 @@
     {
       "path": "/contact/",
       "contentKey": "contact",
-      "title": "Contact China Visa Free",
-      "description": "Write to China Visa Free about a wrong visa-free result, a missing feature, or a privacy request. The form below reaches the owner directly.",
+      "title": "Contact ChinaTips",
+      "description": "Write to ChinaTips about a wrong visa-free result, a missing feature, or a privacy request. The form below reaches the owner directly.",
       "index": true,
       "canonical": "/contact/",
       "navLabel": "Contact",
@@ -103,8 +103,8 @@
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "Privacy Policy — China Visa Free",
-      "description": "China Visa Free runs without accounts or sign-in. This page explains what the site keeps: your contact form message, and nothing else.",
+      "title": "Privacy Policy — ChinaTips",
+      "description": "ChinaTips runs without accounts or sign-in. This page explains what the site keeps: your contact form message, and nothing else.",
       "index": true,
       "canonical": "/privacy/",
       "navLabel": "Privacy",
@@ -131,8 +131,8 @@
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "Terms of Use — China Visa Free",
-      "description": "Terms for using China Visa Free: the checker and trip planner are free information tools, not visa advice, and the site is independent of any government.",
+      "title": "Terms of Use — ChinaTips",
+      "description": "Terms for using ChinaTips: the checker and trip planner are free information tools, not visa advice, and the site is independent of any government.",
       "index": true,
       "canonical": "/terms/",
       "navLabel": "Terms",
@@ -204,7 +204,7 @@
       "path": "/how-we-verify/",
       "contentKey": "how-we-verify",
       "role": "guide",
-      "title": "China Visa Free Verification Method: Check Before Booking",
+      "title": "ChinaTips Verification Method: Check Before Booking",
       "description": "Find the official Chinese entry or transit notice for your trip, test its dates and limits against your tickets, and resolve conflicting guidance before booking.",
       "index": true,
       "navLabel": "Verify a rule",
@@ -226,8 +226,8 @@
       "path": "/about/",
       "contentKey": "about",
       "role": "article",
-      "title": "About China Visa Free",
-      "description": "Learn who provides China Visa Free, what a passport and route check can tell you, and where to confirm entry requirements before you travel.",
+      "title": "About ChinaTips",
+      "description": "Learn who provides ChinaTips, what a passport and route check can tell you, and where to confirm entry requirements before you travel.",
       "index": true,
       "navLabel": "About",
       "lastModified": "2026-12-15",
@@ -246,6 +246,10 @@
     {
       "label": "10-Day Itinerary",
       "href": "/itineraries/10-day-china-itinerary/"
+    },
+    {
+      "label": "Before You Go",
+      "href": "/before-you-go/"
     }
   ],
   "navGroups": [],
@@ -898,7 +902,7 @@
       ],
       "output": {
         "label": "Your visa-free answer",
-        "description": "One stamped answer card: the applicable exemption, the maximum stay in days, and the date the policy record was last checked (25 November 2026). Not covered passports get a plain honest line saying so"
+        "description": "One stamped answer card: the applicable exemption, the maximum stay in days, 240-hour route verification, and the date the policy record was last checked (18 December 2026). Not covered passports get a plain honest line saying so."
       },
       "acceptance": [
         {
@@ -918,7 +922,7 @@
             },
             {
               "kind": "contains",
-              "value": "25 November 2026"
+              "value": "18 December 2026"
             }
           ]
         },
@@ -939,7 +943,7 @@
             },
             {
               "kind": "contains",
-              "value": "25 November 2026"
+              "value": "18 December 2026"
             }
           ]
         },
@@ -973,7 +977,7 @@
             },
             {
               "kind": "contains",
-              "value": "25 November 2026"
+              "value": "18 December 2026"
             }
           ]
         },
@@ -1071,12 +1075,12 @@
         {
           "id": "out-of-range",
           "given": {
-            "days": "5"
+            "days": "1"
           },
           "expect": [
             {
               "kind": "contains",
-              "value": "between 10 and 30 days"
+              "value": "between 2 and 30 days"
             }
           ],
           "expectedState": "error"
@@ -1356,7 +1360,7 @@
       ]
     }
   ],
-  "footerNote": "China Visa Free is an independent site run by its owner. It is not affiliated with any government, and its answers are information, not visa advice — confirm your case with a Chinese embassy or consulate before you book.",
+  "footerNote": "ChinaTips is an independent, ad-free travel reference run by its owner. It is not affiliated with any government, and its answers are information, not visa advice — confirm your case with a Chinese embassy or consulate before you book.",
   "attribution": false,
   "analyticsTags": {
     "ga4": "G-27SYSRB9N6",

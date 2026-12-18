@@ -118,7 +118,7 @@ img { max-width: 100%; }
 
 /* Form controls — visible 2px edge at 3:1, jade focus. */
 .field-label { display: block; font-weight: 600; margin-bottom: 6px; }
-select, input[type="text"], input[type="email"], input[type="number"], textarea {
+select, input[type="text"], input[type="email"], input[type="number"], input[type="date"], textarea {
   width: 100%; min-height: 44px; padding: 10px 12px;
   background: var(--surface); color: var(--text);
   border: 2px solid var(--edge); border-radius: var(--radius-control);
@@ -468,3 +468,48 @@ select[aria-invalid="true"], input[aria-invalid="true"], textarea[aria-invalid="
 .reading-col-faq { max-width: 48rem; text-align: left; }
 .reading-col-faq h2 { text-align: center; }
 @media (max-width: 720px) { .reading-col-faq { max-width: 100%; } }
+
+/* ChinaTips 2.0 controls: passport filter, 240h transit route box, planner presets, advisories, and print PDF */
+.tool-fields--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tool-fields--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 720px) {
+  .tool-fields--two, .tool-fields--three { grid-template-columns: minmax(0, 1fr); }
+}
+.country-filter { margin-bottom: 8px; }
+.transit-box {
+  margin: 0; padding: var(--space-2);
+  border: 1px solid var(--line); border-radius: var(--radius-control);
+  background: var(--background);
+}
+.transit-box legend {
+  padding: 0 6px; font-weight: 600; font-size: var(--type-small); color: var(--jade-deep);
+}
+.answer-note--ok { color: var(--jade-deep); font-weight: 600; }
+.answer-actions { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; margin-top: 6px; }
+.quick-days { display: flex; flex-wrap: wrap; gap: 8px; }
+.day-pill {
+  min-height: 34px; padding: 4px 12px;
+  border: 1px solid var(--edge); border-radius: 999px;
+  background: var(--surface); color: var(--text);
+  font: inherit; font-size: var(--type-small); font-weight: 600; cursor: pointer;
+}
+.day-pill:hover { border-color: var(--text); background: var(--surface-alt); }
+.day-pill--active { background: var(--text); color: var(--surface); border-color: var(--text); }
+.advisory-box {
+  margin-top: var(--space-2); padding: var(--space-2);
+  border-left: 3px solid var(--jade); border-radius: var(--radius-control);
+  background: var(--background);
+}
+.advisory-box h4 { margin: 0 0 6px; font-size: var(--type-small); font-family: var(--font-display); color: var(--jade-deep); text-transform: uppercase; letter-spacing: 0.03em; }
+.advisory-box ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 4px; font-size: var(--type-small); color: var(--ink-soft); }
+.quick-table-filter--bar { max-width: none; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.quick-table-filter--bar > div { flex: 1 1 260px; max-width: 420px; }
+.print-header { display: none; }
+
+@media print {
+  .site-header, .site-footer, .no-print, .hero-head, .hero-lede, .doc-updated, .home-steps, .home-faq, .ss-feature, .page-section:not(.planner-home), .band { display: none !important; }
+  body, .cvf-page, .tool-card { background: #ffffff !important; color: #111111 !important; padding: 0 !important; margin: 0 !important; }
+  .print-header { display: flex; justify-content: space-between; border-bottom: 2px solid #111; padding-bottom: 8px; margin-bottom: 14px; font-size: 0.9rem; }
+  .day-grid li { background: #ffffff !important; border-bottom: 1px solid #d0d7de; border-radius: 0; page-break-inside: avoid; }
+  .advisory-box { background: #ffffff !important; border: 1px solid #d0d7de; border-left: 3px solid #111; page-break-inside: avoid; }
+}

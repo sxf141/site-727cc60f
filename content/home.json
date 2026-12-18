@@ -1,6 +1,6 @@
 {
-  "title": "Where to Go in China & How to Check Visa-Free Entry",
-  "description": "Explore the Great Wall, Xi’an’s Terracotta Warriors and the Li River. Check visa-free entry by passport and route, then plan your days in China.",
+  "title": "ChinaTips — China Visa-Free Entry Checker & Trip Planner",
+  "description": "Check China visa-free entry and 240-hour transit rules by passport and route, then plan your days in China. Independent, ad-free, and dated to official notices.",
   "h1": "Where in China would you spend your first day?",
   "heroText": "Walk between watchtowers near Beijing, meet an emperor’s clay soldiers in Xi’an, or follow the Li River through limestone peaks. Pick the stop you’d build a trip around.",
   "ctas": [
@@ -13,9 +13,9 @@
     {
       "id": "policy-summary",
       "title": "China visa policy at a glance",
-      "body": "Since 2024, China has widened access to visa-free travel. China Visa Free lists stay limits by route because the same passport can qualify for more than one. If China is a stopover, your next destination must differ from the place you arrived from.\n\nCompare [visa-free routes by passport country](/countries/), then [check the official notice for your travel dates](/how-we-verify/).",
+      "body": "Since 2024, China has widened access to visa-free travel. ChinaTips lists stay limits by route because the same passport can qualify for more than one. If China is a stopover, your next destination must differ from the place you arrived from.\n\nCompare [visa-free routes by passport country](/countries/), then [check the official notice for your travel dates](/how-we-verify/).",
       "table": {
-        "caption": "Source: [China Highlights policy guide](https://www.chinahighlights.com/travelguide/visa-application/china-visa-exemption.htm). Before booking a stopover, check the [National Immigration Administration’s transit rules and eligible ports](https://en.nia.gov.cn/n147418/n147463/c183412/content.html).",
+        "caption": "Sources: [Chinese Embassy unilateral extension notice](https://sa.china-embassy.gov.cn/eng/lsfw/202612/t20261201_12070884.htm) and [National Immigration Administration 240-hour transit rules](https://en.nia.gov.cn/n147418/n147463/c183412/content.html).",
         "columns": [
           "Entry route",
           "Who qualifies",
@@ -24,8 +24,8 @@
         "rows": [
           {
             "cells": [
-              "Direct entry",
-              "About 50 countries — most of the EU, Japan, Australia, Brazil, Canada and, through 31 December 2026, the UK (British citizens only). The US is not on this list.",
+              "Direct entry (unilateral)",
+              "About 50 countries — most of the EU, Japan, South Korea, Australia, New Zealand, Brazil, Canada (extended through 31 December 2028) and, through 31 December 2026, the UK (British citizens only). The US is not on this list.",
               "30 days"
             ],
             "recordKey": "unilateral-30d",
@@ -33,37 +33,37 @@
               "ev_056",
               "ev_095"
             ],
-            "observedAt": "2026-11-25",
-            "sourceUrl": "https://www.chinahighlights.com/travelguide/visa-application/china-visa-exemption.htm"
+            "observedAt": "2026-12-18",
+            "sourceUrl": "https://sa.china-embassy.gov.cn/eng/lsfw/202612/t20261201_12070884.htm"
           },
           {
             "cells": [
               "Visa-free transit",
-              "57 countries, including the US and the UK, entering and leaving via set open ports with an onward booking",
+              "57 countries, including the US and the UK, entering and leaving via 65 open ports across 24 provinces with a confirmed onward ticket to a third country or region (including Hong Kong, Macau, or Taiwan)",
               "240 hours (10 days)"
             ],
             "recordKey": "transit-10d",
             "evidenceRefs": [
               "ev_056"
             ],
-            "observedAt": "2026-11-25",
+            "observedAt": "2026-12-18",
             "sourceUrl": "https://en.nia.gov.cn/n147418/n147463/c183412/content.html"
           },
           {
             "cells": [
               "Mutual visa-exemption agreements",
-              "Passports of countries with a bilateral exemption treaty with China",
-              "Varies by treaty"
+              "Passports of 31 countries with a bilateral exemption treaty with China (including Singapore, Malaysia, Thailand, UAE, Qatar, Serbia, and more)",
+              "Varies by treaty (typically 30 days)"
             ],
             "recordKey": "mutual-agreements",
             "evidenceRefs": [
               "ev_056"
             ],
-            "observedAt": "2026-11-25",
+            "observedAt": "2026-12-18",
             "sourceUrl": "https://en.nia.gov.cn/"
           }
         ],
-        "lastCheckedAt": "2026-11-25"
+        "lastCheckedAt": "2026-12-18"
       }
     }
   ],
@@ -90,15 +90,15 @@
     "@graph": [
       {
         "@type": "WebSite",
-        "name": "China Visa Free",
-        "url": "https://site.example/"
+        "name": "ChinaTips",
+        "url": "https://chinatips.app/"
       },
       {
         "@type": "SoftwareApplication",
-        "name": "China Visa Free",
+        "name": "ChinaTips Visa-Free Checker",
         "applicationCategory": "TravelApplication",
         "operatingSystem": "Web browser",
-        "description": "Checks whether a passport qualifies for China visa free entry and returns the applicable exemption, maximum stay in days and the date the policy record was checked.",
+        "description": "Checks whether a passport and route qualify for China visa-free entry or 240-hour visa-free transit and returns the applicable exemption, maximum stay in days, and the date the policy record was checked.",
         "offers": {
           "@type": "Offer",
           "price": "0",

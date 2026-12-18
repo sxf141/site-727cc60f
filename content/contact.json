@@ -1,8 +1,8 @@
 {
-  "title": "Contact China Visa Free",
-  "description": "Write to China Visa Free about a wrong visa-free result, a missing feature, or a privacy request. The form below reaches the owner directly.",
-  "h1": "Contact China Visa Free",
-  "heroText": "This form reaches the owner of China Visa Free directly. Tell us what you need and what you were doing when the problem came up, and you will get an answer.",
+  "title": "Contact ChinaTips",
+  "description": "Write to ChinaTips about a wrong visa-free result, a missing feature, or a privacy request. The form below reaches the owner directly.",
+  "h1": "Contact ChinaTips",
+  "heroText": "This form reaches the owner of ChinaTips directly. Tell us what you need and what you were doing when the problem came up, and you will get an answer.",
   "ctas": [
     {
       "label": "Check my visa-free eligibility",
@@ -51,7 +51,7 @@
     {
       "id": "what-we-cannot-help",
       "title": "What we cannot help with",
-      "body": "China Visa Free is an independent information site run by its owner. It reads published visa-free policy records and returns what they say. It cannot decide your case.\n\n[About China Visa Free](/about/)",
+      "body": "ChinaTips is an independent information site run by its owner. It reads published visa-free policy records and returns what they say. It cannot decide your case.\n\n[About ChinaTips](/about/)",
       "items": [
         {
           "title": "Visa decisions and immigration advice",
@@ -67,6 +67,6 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Contact China Visa Free"
+    "name": "Contact ChinaTips"
   }
 }

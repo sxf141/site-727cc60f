@@ -1,16 +1,24 @@
-// The Trip Planner — the planner page's counter window, the same card
-// family as the checker. One number input (the visitor's visa-free days),
-// one primary action; the day-by-day draft lands in the card with a city
-// sequence and a share link. Computation is in-browser (lib/planner-engine
-// .mjs, driven by checks/measure-planner.mjs); the share link encodes only
-// the day count.
+// The Trip Planner — ChinaTips's itinerary drafting counter window.
+// Supports 2–30 days (covering 240-hour transit stopovers through 30-day
+// visa-free stays), 4 entry hubs, 4 trip focuses across 12 Chinese cities,
+// practical booking advisories, .txt download, shareable URL, and clean
+// border/visa printable PDF export.
 "use client";
 
 import { useEffect, useRef, useState } from "react";
 import type { ToolSpec } from "@/lib/site-config";
 import type { UiStrings } from "@/lib/ui-strings";
-import { draftTrip, MIN_DAYS, MAX_DAYS, type DraftResult } from "@/lib/trip-planner";
+import {
+  draftTrip,
+  MIN_DAYS,
+  MAX_DAYS,
+  PLANNER_HUBS,
+  PLANNER_STYLES,
+  type DraftResult,
+} from "@/lib/trip-planner";
 import { trackEvent, newAttemptId, holdToolJob, emitToolJob } from "@/lib/events";
+
+const QUICK_DAYS = [3, 5, 10, 14, 21, 30];
 
 export function TripPlannerTool({
   spec,
@@ -19,12 +27,11 @@ export function TripPlannerTool({
 }: {
   spec: ToolSpec;
   strings: UiStrings;
-  /** false when the page already shows its own heading for the card. */
   heading?: boolean;
 }) {
-  // Opens filled with the first acceptance sample's day count; the share
-  // link (?days=30 or #days=30) restores a shared plan on load.
   const [days, setDays] = useState("10");
+  const [hub, setHub] = useState("beijing");
+  const [style, setStyle] = useState("classic");
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
   const [outcome, setOutcome] = useState<DraftResult | null>(null);
   const [shareMessage, setShareMessage] = useState("");
@@ -39,8 +46,6 @@ export function TripPlannerTool({
   );
 
   useEffect(() => {
-    // An error on screen stays: it names the missing field (QA: the watcher
-    // wiped it back to idle while the field was still empty).
     if (state === "idle" || state === "error") return;
     const id = window.setInterval(() => {
       const live = (document.getElementById("cvf-days") as HTMLInputElement | null)?.value ?? "";
@@ -63,31 +68,35 @@ export function TripPlannerTool({
     setState("idle");
   }
 
-  function run(value: string, form?: HTMLFormElement, emit = true) {
+  function run(
+    value: string,
+    form?: HTMLFormElement,
+    emit = true,
+    overrideHub?: string,
+    overrideStyle?: string,
+  ) {
     if (state === "working") return;
-    // The live field is the truth at submit (a cleared or pasted value that
-    // reached the DOM without React's onChange is read here).
     const live = form?.querySelector<HTMLInputElement>('[data-tool-input="days"]')?.value ?? value;
+    const liveHub = overrideHub ?? hub;
+    const liveStyle = overrideStyle ?? style;
     if (live !== value) setDays(live);
     if (timer.current) window.clearTimeout(timer.current);
     setOutcome(null);
+
     const id = emit ? newAttemptId() : "";
     attemptRef.current = id;
-    if (emit) emitToolJob("run", live);
+    if (emit) emitToolJob("run", `${live}|${liveHub}|${liveStyle}`);
     if (emit) {
       const attempt = { attempt_id: id, tool: "trip-planner" };
       trackEvent("tool_start", attempt);
       trackEvent("task_start", attempt);
     }
-    // Busy first, compute after a yield: the synchronous draft never painted
-    // a working cue (QA orq_rim0nxu15h — the visitor could not tell the
-    // request was running). The button now shows "Drafting…" with a spinner
-    // and aria-busy before any result work starts.
+
     setState("working");
     if (emit) trackEvent("trip_plan_started");
     timer.current = window.setTimeout(() => {
       timer.current = null;
-      const result = draftTrip(live);
+      const result = draftTrip(live, { hub: liveHub, style: liveStyle });
       if (result.status === "error") {
         setOutcome(result);
         setState("error");
@@ -105,43 +114,57 @@ export function TripPlannerTool({
         if (emit) {
           trackEvent("trip_plan_success");
           trackEvent("task_complete", { attempt_id: id, outcome: "draft" });
-          holdToolJob({ tool: "trip-planner", input: live, outcome: "completed", ms: 420, numbers: { days: Number(days) } });
+          holdToolJob({
+            tool: "trip-planner",
+            input: `${live}|${liveHub}|${liveStyle}`,
+            outcome: "completed",
+            ms: 360,
+            numbers: { days: Number(live) },
+          });
         }
-      }, 420);
+      }, 320);
     }, 0);
   }
 
-  // The page opens with a real draft on screen: the visible default (10 days)
-  // is computed on load so the first screen shows the result, not an empty
-  // hint (QA tool-no-answer-on-arrival). A shared link's day count takes its
-  // place. The automatic first draft is not a visitor action, so it emits no
-  // analytics events.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const hash = window.location.hash.match(/days=(\d+)/);
-    const shared = params.get("days") ?? (hash ? hash[1] : null);
-    const initial = shared && /^\d+$/.test(shared) ? shared : "10";
-    setDays(initial);
-    run(initial, undefined, false);
+    const sharedDays = params.get("days") ?? (hash ? hash[1] : null);
+    const sharedHub = params.get("hub");
+    const sharedStyle = params.get("style");
+    const initialDays = sharedDays && /^\d+$/.test(sharedDays) ? sharedDays : "10";
+    const initialHub =
+      sharedHub && PLANNER_HUBS.some((h) => h.value === sharedHub) ? sharedHub : "beijing";
+    const initialStyle =
+      sharedStyle && PLANNER_STYLES.some((s) => s.value === sharedStyle) ? sharedStyle : "classic";
+    setDays(initialDays);
+    setHub(initialHub);
+    setStyle(initialStyle);
+    run(initialDays, undefined, false, initialHub, initialStyle);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const valid = /^\d+$/.test(days.trim()) && Number(days) >= MIN_DAYS && Number(days) <= MAX_DAYS;
   const draft = state === "success" && outcome?.status === "success" ? outcome : null;
   const rangeError = state === "error" && outcome?.status === "error" && outcome.reason === "range";
-  // The share link is derived from live state on every render, never stored:
-  // on a shared-link load the restored days are already in the input, so the
-  // link under the draft carries the full path and that day count from the
-  // first paint (QA: the old stored link could read "?days=" with no days and
-  // a bare-root href), and changing the days updates the link at once.
+
   const linkDays =
     /^\d+$/.test(days.trim()) && Number(days) >= MIN_DAYS && Number(days) <= MAX_DAYS
       ? days.trim()
       : draft
         ? String(draft.days)
         : "";
+  const queryParts = linkDays
+    ? [
+        `days=${linkDays}`,
+        hub !== "beijing" ? `hub=${hub}` : "",
+        style !== "classic" ? `style=${style}` : "",
+      ].filter(Boolean)
+    : [];
   const shareUrl =
-    linkDays && typeof window !== "undefined" ? `${window.location.origin}/trip-planner/?days=${linkDays}` : "";
+    queryParts.length && typeof window !== "undefined"
+      ? `${window.location.origin}/trip-planner/?${queryParts.join("&")}`
+      : "";
 
   async function copyShare() {
     if (!shareUrl) return;
@@ -150,29 +173,34 @@ export function TripPlannerTool({
       await navigator.clipboard.writeText(shareUrl);
       setShareMessage(t.plannerShareCopied);
       trackEvent("trip_plan_shared");
-      trackEvent("export", { attempt_id: attemptRef.current, format: "share-link", ...(draft ? { days: String(draft.days) } : {}) });
+      trackEvent("export", {
+        attempt_id: attemptRef.current,
+        format: "share-link",
+        ...(draft ? { days: String(draft.days) } : {}),
+      });
     } catch {
       setShareMessage(t.plannerShareFailed);
     }
   }
 
-  // The draft leaves the tool as a real file: a plain-text itinerary the
-  // visitor can keep offline. The browser builds the file from live state —
-  // nothing is fetched from a server — and the export is recorded like any
-  // other download.
   function downloadDraft() {
     if (!draft) return;
     const lines: string[] = [
-      `${draft.days}-day China trip draft`,
+      `ChinaTips — ${draft.days}-day China itinerary draft`,
       ...draft.cities.map((c) => `${c.name} — ${c.nights} nights`),
       "",
       ...draft.rows.map((r) => `Day ${r.day} — ${r.city}: ${r.text}`),
+      "",
+      "Practical booking & pacing notes:",
+      ...draft.advisories.map((note) => `- ${note}`),
+      "",
+      "Generated at https://chinatips.app/trip-planner/",
     ];
     const blob = new Blob([lines.join("\n") + "\n"], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `china-trip-draft-${draft.days}d.txt`;
+    a.download = `chinatips-itinerary-${draft.days}d.txt`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -180,6 +208,13 @@ export function TripPlannerTool({
     emitToolJob("download");
     setShareMessage(t.plannerDownloaded);
     trackEvent("export", { attempt_id: attemptRef.current, format: "txt", days: String(draft.days) });
+  }
+
+  function printPdf() {
+    if (!draft || typeof window === "undefined") return;
+    emitToolJob("download");
+    trackEvent("export", { attempt_id: attemptRef.current, format: "pdf-print", days: String(draft.days) });
+    window.print();
   }
 
   return (
@@ -194,16 +229,18 @@ export function TripPlannerTool({
       {heading ? (
         <div className="tool-window-head">
           <h2>{spec.title}</h2>
+          <span className="fine">2–30 days · 12 cities</span>
         </div>
       ) : null}
       <form
+        className="no-print"
         noValidate
         onSubmit={(event) => {
           event.preventDefault();
           run(days, event.currentTarget);
         }}
       >
-        <div className="tool-fields">
+        <div className="tool-fields tool-fields--three">
           <div>
             <label className="field-label" htmlFor="cvf-days">
               {t.plannerDaysLabel}
@@ -226,9 +263,78 @@ export function TripPlannerTool({
               }}
             />
           </div>
+          <div>
+            <label className="field-label" htmlFor="cvf-hub">
+              {t.plannerHubLabel}
+            </label>
+            <div className="select-wrap">
+              <select
+                id="cvf-hub"
+                value={hub}
+                onChange={(event) => {
+                  const next = event.target.value;
+                  setHub(next);
+                  resetAnswer();
+                }}
+              >
+                {PLANNER_HUBS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label className="field-label" htmlFor="cvf-style">
+              {t.plannerStyleLabel}
+            </label>
+            <div className="select-wrap">
+              <select
+                id="cvf-style"
+                value={style}
+                onChange={(event) => {
+                  const next = event.target.value;
+                  setStyle(next);
+                  resetAnswer();
+                }}
+              >
+                {PLANNER_STYLES.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
         </div>
+
+        <div className="quick-days" aria-label="Quick trip lengths">
+          {QUICK_DAYS.map((preset) => (
+            <button
+              key={preset}
+              type="button"
+              className={days === String(preset) ? "day-pill day-pill--active" : "day-pill"}
+              onClick={() => {
+                const next = String(preset);
+                setDays(next);
+                run(next, undefined, true, hub, style);
+              }}
+            >
+              {preset} days
+            </button>
+          ))}
+        </div>
+
         <div className="capability-actions">
-          <button type="submit" className="btn btn-primary" data-tool-action="draft-trip" data-ready={valid ? "true" : "false"} aria-busy={state === "working" ? true : undefined} disabled={state === "working"}>
+          <button
+            type="submit"
+            className="btn btn-primary"
+            data-tool-action="draft-trip"
+            data-ready={valid ? "true" : "false"}
+            aria-busy={state === "working" ? true : undefined}
+            disabled={state === "working"}
+          >
             {state === "working" ? (
               <>
                 <span className="spinner" aria-hidden="true" />
@@ -245,23 +351,28 @@ export function TripPlannerTool({
       </form>
 
       <div data-tool-output id="cvf-plan-output" data-state={state}>
-        {state === "idle" ? <p className="tool-hint">{t.plannerEmptyHint}</p> : null}
+        {state === "idle" ? <p className="tool-hint no-print">{t.plannerEmptyHint}</p> : null}
         {state === "working" ? (
-          <p className="tool-progress" role="status">
+          <p className="tool-progress no-print" role="status">
             <span className="spinner" aria-hidden="true" />
             {t.plannerWorking}
           </p>
         ) : null}
         {draft ? (
-          <div className="answer-body planner-output">
-            <h3>
-              {draft.days}-day China trip draft
-            </h3>
+          <div className="answer-body planner-output printable-itinerary">
+            <div className="print-header">
+              <strong>ChinaTips · Travel Itinerary Draft</strong>
+              <span>chinatips.app/trip-planner/</span>
+            </div>
+            <h3>{draft.days}-day China trip draft</h3>
             <p className="answer-lead">{t.plannerSequenceLabel}</p>
             <ol className="route-line">
               {draft.cities.map((city) => (
                 <li key={city.name}>
-                  {city.name} <span className="route-nights">{city.nights} {t.plannerNightsUnit}</span>
+                  {city.name}{" "}
+                  <span className="route-nights">
+                    {city.nights} {t.plannerNightsUnit}
+                  </span>
                 </li>
               ))}
             </ol>
@@ -274,8 +385,33 @@ export function TripPlannerTool({
                 </li>
               ))}
             </ol>
-            <div className="share-row">
-              <button type="button" className="btn-quiet" data-tool-action="download-plan" onClick={downloadDraft} disabled={!draft}>
+            {draft.advisories.length ? (
+              <div className="advisory-box">
+                <h4>{t.plannerAdvisoriesTitle}</h4>
+                <ul>
+                  {draft.advisories.map((note) => (
+                    <li key={note}>{note}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            <div className="share-row no-print">
+              <button
+                type="button"
+                className="btn-quiet"
+                data-tool-action="print-pdf"
+                onClick={printPdf}
+                disabled={!draft}
+              >
+                {t.plannerPrintPdf}
+              </button>
+              <button
+                type="button"
+                className="btn-quiet"
+                data-tool-action="download-plan"
+                onClick={downloadDraft}
+                disabled={!draft}
+              >
                 {t.plannerDownload}
               </button>
               <button type="button" className="btn-quiet" onClick={copyShare}>
@@ -285,7 +421,7 @@ export function TripPlannerTool({
                 {shareMessage}
               </span>
             </div>
-            <p className="share-link">
+            <p className="share-link no-print">
               <a href={shareUrl}>{shareUrl}</a>
             </p>
           </div>

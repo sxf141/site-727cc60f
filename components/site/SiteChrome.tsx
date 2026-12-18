@@ -133,7 +133,7 @@ export function SiteFooter({ config, policyDateInBody = false }: { config: SiteC
       <div className="container footer-small">
         {!policyDateInBody && <p>{t.footerCheckedLine}</p>}
         <p>
-          <a href="https://shipsite.ai" rel="noopener">
+          <a href="https://chinatips.app" rel="noopener">
             {t.footerCredit}
           </a>
         </p>

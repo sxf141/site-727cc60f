@@ -46,7 +46,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
           </section>
           <section id="how-it-works" className="container home-steps ss-lines" aria-labelledby="check-steps-title">
             <h2 id="check-steps-title">How the check works</h2>
-            <p>China Visa Free checks ordinary passports, so use the country that issued your travel document, not your country of residence.</p>
+            <p>ChinaTips checks ordinary passports, so use the country that issued your travel document, not your country of residence.</p>
             <ol className="steps-list">
               <li>Check your passport and arrival mode.</li>
               <li>If eligible, follow the planner link in your result.</li>
@@ -56,7 +56,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
           <ContentSections
             sections={content.sections}
             language={config.language}
-            extras={{ "policy-summary": <p><a href="/itineraries/10-day-china-itinerary/#passport-reference">Compare entry routes for all 12 passports</a></p> }}
+            extras={{ "policy-summary": <p><a href="/itineraries/10-day-china-itinerary/#passport-reference">Compare entry routes across all passports</a></p> }}
           />
           {plannerSpec ? (
             <section className="page-section planner-home" aria-labelledby="plan-home-title">
