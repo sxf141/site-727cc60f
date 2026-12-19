@@ -351,6 +351,9 @@ export function buildPassportRouteAndContent(slug: string): {
     lastModified: CHECKED_AT_ISO,
   };
 
+  const introSummary = slug === "united-states" && !directCovered && transitCovered
+    ? "China’s general 30-day visa waiver does not cover ordinary US passports. You may apply for up to 240 hours of visa-free transit if you have confirmed onward travel to a third country or region. You must use eligible ports, stay within permitted areas and leave within the approved time limit. A ticket alone does not guarantee entry."
+    : headlineSummary;
   const sampleOrigin = slug === "united-states" ? "United States" : countryLabel;
   const sampleThird =
     slug === "japan" ? "South Korea or Hong Kong" : slug === "south-korea" ? "Japan or Hong Kong" : "Japan, South Korea, or Hong Kong";
@@ -359,7 +362,7 @@ export function buildPassportRouteAndContent(slug: string): {
     title,
     description,
     h1: `China visa-free rules for ${countryLabel} passports`,
-    heroText: `${headlineSummary} Last verified ${CHECKED_AT_DISPLAY} against official Chinese consular and National Immigration Administration notices.`,
+    heroText: `${introSummary} Last verified ${CHECKED_AT_DISPLAY} against official Chinese consular and National Immigration Administration notices.`,
     ctas: [
       { label: `Plan a ${recommendedDays}-day China trip`, href: `/trip-planner/?days=${recommendedDays}`, primary: true },
       { label: "Prepare Alipay & eSIM", href: "/before-you-go/", primary: false },
