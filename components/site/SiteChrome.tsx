@@ -40,6 +40,8 @@ export function SiteHeader({
   const current = normalizeRoutePath(currentPath ?? pathname ?? "/");
   const t = uiStringsFor(config.language || "en");
   const isCurrent = (href: string) => normalizeRoutePath(href) === current;
+  const isLocaleHome = config.locales?.some(({ code }) => isCurrent(`/${code}/`));
+  const checkHref = isLocaleHome ? "#check" : "/#check";
   const links = [...(config.nav ?? []), { label: t.contactNavLink, href: "/contact/" }];
 
   const navList = (
@@ -64,7 +66,7 @@ export function SiteHeader({
         <nav className="site-nav" aria-label={t.navLabel}>
           {navList}
         </nav>
-        <a className="btn btn-secondary header-action" href="/#check">
+        <a className="btn btn-secondary header-action" href={checkHref}>
           {t.headerAction}
         </a>
         <details className="nav-menu">
@@ -77,7 +79,13 @@ export function SiteHeader({
           </summary>
           <div className="nav-menu-panel">
             {navList}
-            <a className="btn btn-secondary" href="/#check">
+            <a
+              className="btn btn-secondary"
+              href={checkHref}
+              onClick={(event) => {
+                if (isLocaleHome) event.currentTarget.closest("details")?.removeAttribute("open");
+              }}
+            >
               {t.headerAction}
             </a>
           </div>
