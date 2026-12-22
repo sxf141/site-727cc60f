@@ -1,0 +1,32 @@
+{
+  "title": "Planificateur de voyage en Chine (2–30 jours) : itinéraire & PDF — ChinaTips",
+  "description": "Créez gratuitement votre itinéraire jour par jour en Chine (2 à 30 jours, 12 villes) avec durées TGV, alerte fermeture du lundi et cartes taxi bilingues PDF.",
+  "h1": "Planificateur de voyage en Chine : 2 à 30 jours",
+  "heroText": "Transformez vos jours sans visa en un itinéraire réaliste sur 12 villes, avec choix libre des étapes, détection automatique des musées fermés le lundi et pack PDF bilingue chinois/anglais.",
+  "ctas": [
+    { "label": "Créer mon itinéraire", "href": "#plan", "primary": true },
+    { "label": "Vérifier mon passeport", "href": "/fr/", "primary": false }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "Comment utiliser le planificateur",
+      "body": "Saisissez votre durée (2 à 30 jours), choisissez votre ville d'arrivée ou sélectionnez vos propres villes, et ajoutez votre date de départ pour vérifier les fermetures du lundi et l'ouverture des billets TGV 12306 (J-15).",
+      "steps": [
+        { "title": "Durée & étapes", "body": "D'une escale de 3 jours jusqu'à un grand voyage de 30 jours." },
+        { "title": "Vérification calendrier", "body": "Détecte automatiquement les musées fermés le lundi (Cité interdite, musée de Shanghai…)." },
+        { "title": "Exporter PDF & cartes taxi", "body": "Imprimez votre itinéraire et les adresses en caractères chinois hors ligne." }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Le planificateur vend-il des circuits ?",
+      "answer": "Non. ChinaTips est indépendant et sans publicité pop-up : vous gardez le contrôle total de vos réservations de trains et d'hôtels."
+    },
+    {
+      "question": "Puis-je choisir moi-même mes villes ?",
+      "answer": "Oui, ouvrez « More options » dans l'outil et sélectionnez de 1 à 5 villes parmi nos 12 destinations."
+    }
+  ]
+}

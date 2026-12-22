@@ -6,11 +6,11 @@
   "ctas": [
     {
       "label": "旅行プランナーを開く",
-      "href": "/trip-planner/"
+      "href": "/ja/trip-planner/"
     },
     {
       "label": "出発前チェックリスト（Alipay・eSIM）",
-      "href": "/before-you-go/"
+      "href": "/ja/before-you-go/"
     }
   ],
   "sections": [

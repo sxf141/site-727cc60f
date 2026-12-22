@@ -225,6 +225,59 @@ export function ReadinessKit() {
               <strong>Watch out:</strong> {connectivity.watchOut}
             </p>
           </div>
+
+          <details className="alert-toggle">
+            <summary>Compare common China-roaming eSIM options (independent reference, no popups)</summary>
+            <figure className="table-fig" style={{ marginTop: "10px" }}>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Option</th>
+                    <th scope="col">Firewall routing</th>
+                    <th scope="col">Best for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Option">
+                      <strong>
+                        <a href="https://www.trip.com/things-to-do/detail/57042119/" rel="noopener noreferrer" target="_blank">
+                          Trip.com Greater China eSIM
+                        </a>
+                      </strong>
+                    </td>
+                    <td data-label="Firewall routing">Routes via HK/SG (no VPN needed on cellular)</td>
+                    <td data-label="Best for">Lowest per-day cost for 3–30 day trips, pairs with rail/hotel app</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Option">
+                      <strong>
+                        <a href="https://www.airalo.com/china-esim" rel="noopener noreferrer" target="_blank">
+                          Airalo China / Asia eSIM
+                        </a>
+                      </strong>
+                    </td>
+                    <td data-label="Firewall routing">Routes outside firewall on cellular</td>
+                    <td data-label="Best for">Easy top-ups and multi-country Asia transit (Japan/Korea/HK + China)</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Option">
+                      <strong>
+                        <a href="https://esim.holafly.com/esim-china/" rel="noopener noreferrer" target="_blank">
+                          Holafly Unlimited China eSIM
+                        </a>
+                      </strong>
+                    </td>
+                    <td data-label="Firewall routing">Routes outside firewall on cellular</td>
+                    <td data-label="Best for">Heavy map, video, and social-media users who do not want to count GB</td>
+                  </tr>
+                </tbody>
+              </table>
+            </figure>
+            <p className="fine" style={{ marginTop: "8px" }}>
+              Independent editorial reference — ChinaTips never runs display or popup ads. Always confirm your phone is carrier-unlocked before buying an eSIM.
+            </p>
+          </details>
         </div>
       </section>
 

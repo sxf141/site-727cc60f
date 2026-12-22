@@ -1,0 +1,27 @@
+{
+  "title": "Antes de viajar a China: Checklist, Alipay, WeChat Pay y eSIM — ChinaTips",
+  "description": "Checklist interactivo de 15 pasos antes de viajar a China, recomendador eSIM vs. VPN, guía de apps que sí funcionan y configuración de Alipay y WeChat Pay.",
+  "h1": "Antes de viajar a China: kit de preparación",
+  "heroText": "Deja listos los cinco esenciales antes de subir al avión: documentos de entrada, Alipay y WeChat Pay con tarjeta extranjera, eSIM internacional sin bloqueos, tren bala y mapas que funcionan en China.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "before-departure",
+      "title": "Configura Alipay y WeChat Pay antes de volar",
+      "body": "Instala Alipay y WeChat en casa, verifica tu pasaporte y vincula tu Visa o Mastercard. Los pagos individuales en comercios de hasta ¥200 están exentos del recargo internacional del 3 %.",
+      "table": {
+        "caption": "Dónde añadir tu tarjeta",
+        "columns": ["Alipay", "WeChat"],
+        "rows": [
+          { "cells": ["Account → Bank cards → Add card", "Services → Wallet → Cards → Add card"] }
+        ]
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Funciona WhatsApp y Google con una eSIM de viaje en China?",
+      "answer": "Sí por datos móviles: una eSIM de roaming internacional enruta fuera del cortafuegos sin necesidad de VPN. Solo necesitas VPN preinstalada si te conectas al Wi-Fi del hotel o trabajas con portátil."
+    }
+  ]
+}
