@@ -12,6 +12,7 @@ import {
   PASSPORT_COUNTRIES,
   TRANSIT_REGIONS,
   TRANSIT_OPEN_PORTS,
+  TRANSIT_PROVINCE_ZONES,
 } from "./policy-engine.mjs";
 
 export type PolicyNote = "transit" | "hainan" | "uk-temporary" | "russia-2027" | "mutual" | null;
@@ -31,6 +32,14 @@ export type TransitPort = {
   label: string;
   city: string;
   province: string;
+  kind?: string;
+};
+
+export type TransitProvinceZone = {
+  value: string;
+  label: string;
+  allowed: boolean;
+  note: string;
 };
 
 export type TransitWindow = {
@@ -43,6 +52,8 @@ export type TransitRouteResult = {
   status: "valid" | "invalid" | "incomplete" | "error";
   reason: string;
   port?: TransitPort | null;
+  exitPort?: TransitPort | null;
+  provinceZone?: TransitProvinceZone | null;
   window?: TransitWindow | null;
   summary?: string;
 };
@@ -64,10 +75,17 @@ export function validateTransitRoute(input: {
   countryId: string;
   originRegion: string;
   entryPortId: string;
+  exitPortId?: string;
+  plannedProvince?: string;
   onwardRegion: string;
   arrivalDate?: string;
 }): TransitRouteResult {
-  return checkTransitRoute({ ...input, arrivalDate: input.arrivalDate ?? "" }) as TransitRouteResult;
+  return checkTransitRoute({
+    ...input,
+    exitPortId: input.exitPortId ?? "",
+    plannedProvince: input.plannedProvince ?? "",
+    arrivalDate: input.arrivalDate ?? "",
+  }) as TransitRouteResult;
 }
 
 export {
@@ -79,4 +97,5 @@ export {
   PASSPORT_COUNTRIES,
   TRANSIT_REGIONS,
   TRANSIT_OPEN_PORTS,
+  TRANSIT_PROVINCE_ZONES,
 };

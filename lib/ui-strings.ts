@@ -13,7 +13,7 @@ const primary = {
   headerAction: "Check your passport",
   contactNavLink: "Contact",
   footerCredit: "ChinaTips · chinatips.app",
-  footerCheckedLine: "Policy records last checked 18 December 2026; unilateral 30-day waiver runs through 31 December 2028 (UK temporary notice through 31 December 2026).",
+  footerCheckedLine: "Policy records last checked 22 December 2026; unilateral 30-day waiver runs through 31 December 2028 (UK temporary notice through 31 December 2026).",
 
   // Visa Checker
   visaCountryLabel: "Passport country",
@@ -25,8 +25,8 @@ const primary = {
   visaEmptyHint: "Pick your passport country and arrival mode, then press check.",
   visaPrivacyLine: "Runs in your browser; nothing about your inputs leaves your device.",
   updatedLabel: "Last updated:",
-  updatedDate: "18 December 2026",
-  updatedIso: "2026-12-18",
+  updatedDate: "22 December 2026",
+  updatedIso: "2026-12-22",
   visaMaxStayLabel: "Maximum stay",
   visaCheckedLabel: "Policy record checked",
   visaExpiryLabel: "Policy validity",

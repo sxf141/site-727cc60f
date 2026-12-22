@@ -6,11 +6,11 @@
   "ctas": [
     {
       "label": "Zum China-Reiseplaner",
-      "href": "/trip-planner/"
+      "href": "/de/trip-planner/"
     },
     {
       "label": "Vor der Abreise (Alipay & eSIM)",
-      "href": "/before-you-go/"
+      "href": "/de/before-you-go/"
     }
   ],
   "sections": [

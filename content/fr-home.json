@@ -6,11 +6,11 @@
   "ctas": [
     {
       "label": "Ouvrir le planificateur",
-      "href": "/trip-planner/"
+      "href": "/fr/trip-planner/"
     },
     {
       "label": "Checklist avant départ (Alipay & eSIM)",
-      "href": "/before-you-go/"
+      "href": "/fr/before-you-go/"
     }
   ],
   "sections": [

@@ -1,0 +1,46 @@
+{
+  "title": "China High-Speed Rail Guide: 15-Day Release Calculator, Fares & 12306 vs. Trip.com — ChinaTips",
+  "description": "Calculate the exact 15-day Railway 12306 ticket release date, compare high-speed train times and fares across 18 China corridors (including Hong Kong West Kowloon), and learn passport boarding.",
+  "h1": "China high-speed rail: ticket release dates, times & booking",
+  "heroText": "High-speed G-trains link China's major cities in 1 to 5 hours, and your physical passport works as your ticket at the gate. Use the 15-day release calculator and corridor table below before booking.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "boarding-steps",
+      "title": "How foreigners board a Chinese high-speed train",
+      "steps": [
+        {
+          "title": "Verify passport name order",
+          "body": "Enter SURNAME GIVENNAME exactly as printed in the machine-readable zone at the bottom of your passport. No paper ticket pickup is needed."
+        },
+        {
+          "title": "Arrive 45–60 minutes before departure",
+          "body": "Major stations (Beijing South, Shanghai Hongqiao, Guangzhou South, Chengdu East) have airport-style bag X-rays and ID checks. Gates close 3–5 minutes before departure."
+        },
+        {
+          "title": "Scan passport at the gate",
+          "body": "Look for the blue passport-reader slot on automatic gates or use the rightmost staffed manual lane — hold your photo page flat on the glass."
+        }
+      ]
+    },
+    {
+      "id": "seat-classes",
+      "title": "Choosing between Second, First, and Business Class",
+      "body": "Second Class (3+2 seating) is clean, quiet, has power outlets, and is the standard choice for trips under 5 hours. First Class (2+2) adds wider legroom for ~60% more. Business Class offers lie-flat pods and lounge access on long trunk routes like Beijing–Shanghai.\n\nPair your rail legs with our [2–30 day China Trip Planner](/trip-planner/) or check [240-hour transit open ports](/ports/hong-kong-west-kowloon/) when riding from Hong Kong West Kowloon."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When do China high-speed train tickets go on sale?",
+      "answer": "Public sales open 15 days before departure (counting the travel date). Use the calculator above to find your exact release date; popular Friday/weekend trains sell out within minutes on holidays."
+    },
+    {
+      "question": "Do I need to print a paper ticket for China trains?",
+      "answer": "No. China's rail network uses electronic tickets tied directly to your passport number. Keep your booking screenshot for your carriage and seat number."
+    },
+    {
+      "question": "Can I use Hong Kong West Kowloon Station for 240-hour visa-free transit?",
+      "answer": "Yes. Hong Kong West Kowloon Station Port is on China's 65-port 240-hour visa-free transit list, provided your itinerary moves onward from mainland China to a third country or region (not straight back to Hong Kong)."
+    }
+  ]
+}

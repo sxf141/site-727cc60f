@@ -13,6 +13,7 @@ import {
   CHECKED_AT_ISO,
   PASSPORT_COUNTRIES,
   TRANSIT_OPEN_PORTS,
+  TRANSIT_PROVINCE_ZONES,
   TRANSIT_REGIONS,
   validateTransitRoute,
   type PolicyNote,
@@ -82,6 +83,8 @@ export function VisaChecker({
   // 240-hour transit route validator fields (revealed when mode === "transit-240")
   const [originRegion, setOriginRegion] = useState("");
   const [entryPortId, setEntryPortId] = useState(initialPortId || "PVG");
+  const [exitPortId, setExitPortId] = useState("");
+  const [plannedProvince, setPlannedProvince] = useState("");
   const [onwardRegion, setOnwardRegion] = useState("");
   const [arrivalDate, setArrivalDate] = useState("");
 
@@ -190,11 +193,13 @@ export function VisaChecker({
     }
 
     const transitCheck =
-      liveMode === "transit-240" && (originRegion || onwardRegion || arrivalDate)
+      liveMode === "transit-240" && (originRegion || onwardRegion || arrivalDate || plannedProvince || exitPortId)
         ? validateTransitRoute({
             countryId: liveCountry,
             originRegion,
             entryPortId,
+            exitPortId,
+            plannedProvince,
             onwardRegion,
             arrivalDate,
           })
@@ -399,7 +404,7 @@ export function VisaChecker({
               </div>
               <div>
                 <label className="field-label" htmlFor="cvf-port">
-                  {t.transitPortLabel}
+                  {t.transitPortLabel} ({TRANSIT_OPEN_PORTS.length} ports)
                 </label>
                 <div className="select-wrap">
                   <select
@@ -414,6 +419,50 @@ export function VisaChecker({
                     {TRANSIT_OPEN_PORTS.map((port) => (
                       <option key={port.id} value={port.id}>
                         {port.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label className="field-label" htmlFor="cvf-exit-port">
+                  Exit port (optional — may differ)
+                </label>
+                <div className="select-wrap">
+                  <select
+                    id="cvf-exit-port"
+                    value={exitPortId}
+                    onChange={(event) => {
+                      setExitPortId(event.target.value);
+                      resetAnswer();
+                    }}
+                  >
+                    <option value="">Same as entry or any open port…</option>
+                    {TRANSIT_OPEN_PORTS.map((port) => (
+                      <option key={port.id} value={port.id}>
+                        {port.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label className="field-label" htmlFor="cvf-province">
+                  Planned province / region (24-province check)
+                </label>
+                <div className="select-wrap">
+                  <select
+                    id="cvf-province"
+                    value={plannedProvince}
+                    onChange={(event) => {
+                      setPlannedProvince(event.target.value);
+                      resetAnswer();
+                    }}
+                  >
+                    <option value="">Check a province or restricted region…</option>
+                    {TRANSIT_PROVINCE_ZONES.map((zone) => (
+                      <option key={zone.value} value={zone.value}>
+                        {zone.label}
                       </option>
                     ))}
                   </select>
@@ -468,11 +517,21 @@ export function VisaChecker({
             />
             <div className="answer-body">
               <p className="answer-lead">
-                {countryLabel} · {originLabel} → {covered.transitCheck?.port?.city ?? "China"} → {onwardLabel}
+                {countryLabel} · {covered.transitCheck?.reason === "province-outside-zone"
+                  ? covered.transitCheck.provinceZone?.label
+                  : `${originLabel} → ${covered.transitCheck?.port?.city ?? "China"} → ${onwardLabel}`}
               </p>
-              <h3>{t.transitRoundTripTitle}</h3>
+              <h3>
+                {covered.transitCheck?.reason === "province-outside-zone"
+                  ? "Province outside 240-hour permitted zone"
+                  : t.transitRoundTripTitle}
+              </h3>
               <p className="answer-note">{covered.transitCheck?.summary}</p>
-              <p className="fine">{t.transitRoundTripFix}</p>
+              <p className="fine">
+                {covered.transitCheck?.reason === "province-outside-zone"
+                  ? "Stick to the 24 participating provinces under 240-hour transit, or apply for a standard Chinese L visa (or check 30-day direct visa-free eligibility)."
+                  : t.transitRoundTripFix}
+              </p>
               <div className="answer-actions">
                 <a className="btn-quiet" href="/how-we-verify/#transit-ticket-check">
                   See valid vs invalid transit tickets

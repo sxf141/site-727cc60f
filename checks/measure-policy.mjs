@@ -6,6 +6,8 @@ import {
   CHECKED_AT_DISPLAY,
   CHECKED_AT_ISO,
   PASSPORT_COUNTRIES,
+  TRANSIT_OPEN_PORTS,
+  TRANSIT_PROVINCE_ZONES,
 } from "../lib/policy-engine.mjs";
 
 const cases = [
@@ -129,7 +131,56 @@ logMeasure(
   "57-country list",
 );
 
-const datedOk = CHECKED_AT_DISPLAY === "18 December 2026" && CHECKED_AT_ISO === "2026-12-18";
+const datedOk = CHECKED_AT_DISPLAY === "22 December 2026" && CHECKED_AT_ISO === "2026-12-22";
 logMeasure("policy record date", datedOk, `${CHECKED_AT_DISPLAY} / ${CHECKED_AT_ISO}`, "unified dated answer");
+
+// P3-1: 65 open ports + West Kowloon / HZMB + 24-province compliance blocker
+logMeasure(
+  "65 open ports catalog",
+  TRANSIT_OPEN_PORTS.length === 65 &&
+    TRANSIT_OPEN_PORTS.some((p) => p.id === "WESTKOWLOON") &&
+    TRANSIT_OPEN_PORTS.some((p) => p.id === "HZMB"),
+  `${TRANSIT_OPEN_PORTS.length} ports (West Kowloon + HZMB included)`,
+  "NIA 65-port coverage",
+);
+
+const allowedProvinces = TRANSIT_PROVINCE_ZONES.filter((z) => z.allowed).length;
+const restrictedProvinces = TRANSIT_PROVINCE_ZONES.filter((z) => !z.allowed).length;
+logMeasure(
+  "24-province transit zone catalog",
+  allowedProvinces === 24 && restrictedProvinces === 7,
+  `${allowedProvinces} allowed / ${restrictedProvinces} restricted`,
+  "NIA 24-province zone",
+);
+
+const tibetBlocked = checkTransitRoute({
+  countryId: "united-states",
+  originRegion: "united-states",
+  entryPortId: "TFU",
+  plannedProvince: "tibet",
+  onwardRegion: "japan",
+});
+logMeasure(
+  "transit blocks Tibet (outside 24-province zone)",
+  tibetBlocked.status === "invalid" && tibetBlocked.reason === "province-outside-zone",
+  `${tibetBlocked.status}:${tibetBlocked.reason}`,
+  "24-province compliance",
+);
+
+const westKowloonValid = checkTransitRoute({
+  countryId: "united-states",
+  originRegion: "hong-kong",
+  entryPortId: "WESTKOWLOON",
+  exitPortId: "CAN",
+  plannedProvince: "guangdong",
+  onwardRegion: "thailand",
+  arrivalDate: "2027-03-01",
+});
+logMeasure(
+  "transit valid HK -> West Kowloon -> CAN -> Thailand",
+  westKowloonValid.status === "valid" && westKowloonValid.window?.latestExit === "2027-03-11 23:59",
+  `${westKowloonValid.status} exit=${westKowloonValid.window?.latestExit ?? "-"}`,
+  "West Kowloon HSR + cross-port exit",
+);
 
 process.exitCode = failed === 0 ? 0 : 1;

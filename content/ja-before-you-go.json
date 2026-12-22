@@ -1,0 +1,27 @@
+{
+  "title": "中国渡航前の準備キット：Alipay・eSIM vs VPN・必須アプリ15項目 — ChinaTips",
+  "description": "中国旅行の出発前に必須の15項目チェックリスト、eSIMとVPNの診断ツール、現地で使える地図・配車アプリ一覧、Alipay・WeChat Payのカード登録手順。",
+  "h1": "中国渡航前の準備キット（決済・eSIM・必須アプリ）",
+  "heroText": "搭乗前に5つの必須準備を完了しましょう：入国書類、Alipay・WeChat Payのカード登録、規制を受けないローミングeSIM、高速鉄道予約、そして中国で正確に動く地図アプリ。",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "before-departure",
+      "title": "出国前にAlipayとWeChat Payを登録する",
+      "body": "日本にいる間にアプリをインストールし、パスポート認証と国際クレジットカード（Visa/Mastercard等）の紐付けを済ませましょう。1回¥200以下の店舗決済は3%の海外カード手数料が免除されます。",
+      "table": {
+        "caption": "カード登録メニューの場所",
+        "columns": ["Alipayアプリ", "WeChat"],
+        "rows": [
+          { "cells": ["Account → Bank cards → Add card", "Services → Wallet → Cards → Add card"] }
+        ]
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "ローミングeSIMを使えばVPNなしでLINEやGoogleが使えますか？",
+      "answer": "はい、モバイル回線では香港やシンガポール経由で通信されるためVPN不要で使えます。ホテルのWi-FiやPCで使う場合のみ、出国前にVPNを準備しておくと安心です。"
+    }
+  ]
+}

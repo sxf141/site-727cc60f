@@ -6,11 +6,13 @@
 import "./globals.css";
 
 import AnalyticsTags from "@/components/AnalyticsTags";
+import { PwaRegister } from "@/components/PwaRegister";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       {children}
+      <PwaRegister />
       {/* The site's measurement (lib/site-config.json analyticsTags), production only. */}
       <AnalyticsTags />
     </>

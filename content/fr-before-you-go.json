@@ -1,0 +1,27 @@
+{
+  "title": "Avant de partir en Chine : Checklist, Alipay, WeChat Pay & eSIM — ChinaTips",
+  "description": "Checklist interactive en 15 points avant départ pour la Chine, outil de choix eSIM vs VPN, guide des applications indispensables et configuration d'Alipay/WeChat Pay.",
+  "h1": "Avant de partir en Chine : kit de préparation",
+  "heroText": "Préparez les cinq essentiels avant d'embarquer : documents d'entrée, Alipay et WeChat Pay avec carte étrangère, eSIM internationale sans blocage, trains rapides et cartes hors ligne.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "before-departure",
+      "title": "Configurer Alipay et WeChat Pay avant le vol",
+      "body": "Installez Alipay et WeChat depuis votre boutique officielle avant le départ, vérifiez votre passeport et ajoutez votre carte Visa ou Mastercard. Les paiements commerçants ≤ ¥200 sont exemptés de la commission de 3 %.",
+      "table": {
+        "caption": "Où ajouter votre carte bancaire",
+        "columns": ["Alipay", "WeChat"],
+        "rows": [
+          { "cells": ["Account → Bank cards → Add card", "Services → Wallet → Cards → Add card"] }
+        ]
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Une eSIM internationale évite-t-elle un VPN en Chine ?",
+      "answer": "Oui sur le réseau mobile : les données en itinérance internationale contournent le pare-feu automatiquement. Gardez un VPN préinstallé uniquement si vous utilisez le Wi-Fi de l'hôtel ou un ordinateur portable."
+    }
+  ]
+}
