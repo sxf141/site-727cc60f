@@ -19,29 +19,7 @@
           "index": true,
           "navLabel": "Visa-Check",
           "translates": "/",
-          "lastModified": "2026-12-22"
-        },
-        {
-          "path": "/trip-planner/",
-          "language": "de",
-          "contentKey": "de-trip-planner",
-          "title": "China-Reiseplaner (2–30 Tage): Route nach Visumfreiheit erstellen — ChinaTips",
-          "description": "Erstellen Sie kostenlos Ihren China-Reiseplan für 2 bis 30 Tage mit 12 Städten, Schnellzug-Zeiten, Montags-Schließungswarnung und zweisprachigen Taxi-Karten als PDF.",
-          "index": true,
-          "navLabel": "Reiseplaner",
-          "translates": "/trip-planner/",
-          "lastModified": "2026-12-22"
-        },
-        {
-          "path": "/before-you-go/",
-          "language": "de",
-          "contentKey": "de-before-you-go",
-          "title": "Vor der China-Reise: Alipay, WeChat Pay, eSIM vs. VPN & Checkliste — ChinaTips",
-          "description": "15-Punkte-Checkliste vor der Abreise nach China, 3-Fragen-eSIM/VPN-Berater, App-Ersatzliste und Schritt-für-Schritt-Anleitung für Alipay und WeChat Pay.",
-          "index": true,
-          "navLabel": "Vor der Abreise",
-          "translates": "/before-you-go/",
-          "lastModified": "2026-12-22"
+          "lastModified": "2026-12-18"
         }
       ]
     },
@@ -59,29 +37,7 @@
           "index": true,
           "navLabel": "Vérifier mon passeport",
           "translates": "/",
-          "lastModified": "2026-12-22"
-        },
-        {
-          "path": "/trip-planner/",
-          "language": "fr",
-          "contentKey": "fr-trip-planner",
-          "title": "Planificateur de voyage en Chine (2–30 jours) : itinéraire & PDF — ChinaTips",
-          "description": "Créez gratuitement votre itinéraire jour par jour en Chine (2 à 30 jours, 12 villes) avec durées TGV, alerte fermeture du lundi et cartes taxi bilingues PDF.",
-          "index": true,
-          "navLabel": "Planificateur",
-          "translates": "/trip-planner/",
-          "lastModified": "2026-12-22"
-        },
-        {
-          "path": "/before-you-go/",
-          "language": "fr",
-          "contentKey": "fr-before-you-go",
-          "title": "Avant de partir en Chine : Checklist, Alipay, WeChat Pay & eSIM — ChinaTips",
-          "description": "Checklist interactive en 15 points avant départ pour la Chine, outil de choix eSIM vs VPN, guide des applications indispensables et configuration d'Alipay/WeChat Pay.",
-          "index": true,
-          "navLabel": "Avant de partir",
-          "translates": "/before-you-go/",
-          "lastModified": "2026-12-22"
+          "lastModified": "2026-12-18"
         }
       ]
     },
@@ -99,29 +55,7 @@
           "index": true,
           "navLabel": "Verificar pasaporte",
           "translates": "/",
-          "lastModified": "2026-12-22"
-        },
-        {
-          "path": "/trip-planner/",
-          "language": "es",
-          "contentKey": "es-trip-planner",
-          "title": "Planificador de viaje a China (2–30 días): itinerario y PDF — ChinaTips",
-          "description": "Genera gratis tu itinerario día por día en China (2 a 30 días, 12 ciudades) con tiempos de tren bala, alerta de museos cerrados los lunes y tarjetas bilingües de taxi en PDF.",
-          "index": true,
-          "navLabel": "Planificador",
-          "translates": "/trip-planner/",
-          "lastModified": "2026-12-22"
-        },
-        {
-          "path": "/before-you-go/",
-          "language": "es",
-          "contentKey": "es-before-you-go",
-          "title": "Antes de viajar a China: Checklist, Alipay, WeChat Pay y eSIM — ChinaTips",
-          "description": "Checklist interactivo de 15 pasos antes de viajar a China, recomendador eSIM vs. VPN, guía de apps que sí funcionan y configuración de Alipay y WeChat Pay.",
-          "index": true,
-          "navLabel": "Antes de viajar",
-          "translates": "/before-you-go/",
-          "lastModified": "2026-12-22"
+          "lastModified": "2026-12-18"
         }
       ]
     },
@@ -139,29 +73,7 @@
           "index": true,
           "navLabel": "ビザ免除チェック",
           "translates": "/",
-          "lastModified": "2026-12-22"
-        },
-        {
-          "path": "/trip-planner/",
-          "language": "ja",
-          "contentKey": "ja-trip-planner",
-          "title": "中国旅行プランナー（2〜30日）：旅程作成＆中国語タクシーカードPDF — ChinaTips",
-          "description": "中国のビザ免除滞在（2〜30日）に合わせた日別旅程を12都市から無料作成。高速鉄道の所要時間、月曜休館アラート、中国語・英語タクシーカードPDF出力に対応。",
-          "index": true,
-          "navLabel": "旅行プランナー",
-          "translates": "/trip-planner/",
-          "lastModified": "2026-12-22"
-        },
-        {
-          "path": "/before-you-go/",
-          "language": "ja",
-          "contentKey": "ja-before-you-go",
-          "title": "中国渡航前の準備キット：Alipay・eSIM vs VPN・必須アプリ15項目 — ChinaTips",
-          "description": "中国旅行の出発前に必須の15項目チェックリスト、eSIMとVPNの診断ツール、現地で使える地図・配車アプリ一覧、Alipay・WeChat Payのカード登録手順。",
-          "index": true,
-          "navLabel": "渡航前準備",
-          "translates": "/before-you-go/",
-          "lastModified": "2026-12-22"
+          "lastModified": "2026-12-18"
         }
       ]
     },
@@ -179,29 +91,7 @@
           "index": true,
           "navLabel": "무비자 조회",
           "translates": "/",
-          "lastModified": "2026-12-22"
-        },
-        {
-          "path": "/trip-planner/",
-          "language": "ko",
-          "contentKey": "ko-trip-planner",
-          "title": "중국 여행 일정 플래너 (2~30일): 맞춤 코스 & 중국어 택시 카드 PDF — ChinaTips",
-          "description": "중국 무비자 체류 기간(2~30일)에 맞춰 12개 주요 도시의 일별 일정을 무료로 생성하세요. 고속철도 소요시간, 월요일 휴관 알림, 중영 택시 카드 PDF 출력을 지원합니다.",
-          "index": true,
-          "navLabel": "일정 플래너",
-          "translates": "/trip-planner/",
-          "lastModified": "2026-12-22"
-        },
-        {
-          "path": "/before-you-go/",
-          "language": "ko",
-          "contentKey": "ko-before-you-go",
-          "title": "중국 출국 전 준비 키트: 알리페이·위챗페이·eSIM vs VPN 체크리스트 — ChinaTips",
-          "description": "중국 여행 출국 전 필수 15단계 체크리스트, eSIM vs VPN 3문항 추천기, 중국 현지 필수 앱 대체표 및 알리페이·위챗페이 해외 카드 등록 가이드.",
-          "index": true,
-          "navLabel": "출국 전 준비",
-          "translates": "/before-you-go/",
-          "lastModified": "2026-12-22"
+          "lastModified": "2026-12-18"
         }
       ]
     }
@@ -398,7 +288,7 @@
       "description": "Compare mainland China’s visa-free rules for selected passport countries. See how a return flight differs from onward transit and check the official notice for each route.",
       "index": true,
       "navLabel": "Passport countries",
-      "lastModified": "2026-12-10",
+      "lastModified": "2026-12-19",
       "canonical": "/countries/"
     },
     {
@@ -422,50 +312,6 @@
       "navLabel": "China visa itinerary sample",
       "lastModified": "2026-12-11",
       "canonical": "/itineraries/china-visa-sample-itinerary/"
-    },
-    {
-      "path": "/trains/",
-      "contentKey": "trains",
-      "role": "tool",
-      "title": "China High-Speed Rail Guide: 15-Day Release Calculator, Fares & 12306 vs. Trip.com — ChinaTips",
-      "description": "Calculate the exact 15-day Railway 12306 ticket release date, compare high-speed train times and fares across 18 China corridors (including Hong Kong West Kowloon), and learn passport boarding.",
-      "index": true,
-      "navLabel": "Trains",
-      "lastModified": "2026-12-22",
-      "canonical": "/trains/"
-    },
-    {
-      "path": "/arrival-card/",
-      "contentKey": "arrival-card",
-      "role": "guide",
-      "title": "China Digital Arrival Card Guide for Foreigners (Visa-Free & 240h Transit) — ChinaTips",
-      "description": "Step-by-step walkthrough of China's Arrival Card for Foreigners at airport kiosks and online: exact fields for 30-day visa-free entry vs. 240-hour transit and common mistakes to avoid.",
-      "index": true,
-      "navLabel": "Arrival Card",
-      "lastModified": "2026-12-22",
-      "canonical": "/arrival-card/"
-    },
-    {
-      "path": "/budget/",
-      "contentKey": "budget",
-      "role": "tool",
-      "title": "China Travel Budget Calculator (2026–2027): Daily Costs, Rail & Alipay Fees — ChinaTips",
-      "description": "Estimate your mainland China trip budget in CNY, USD, and EUR across hotels, food, high-speed rail, metro, eSIM, and learn how to avoid the 3% Alipay/WeChat foreign card fee.",
-      "index": true,
-      "navLabel": "Budget",
-      "lastModified": "2026-12-22",
-      "canonical": "/budget/"
-    },
-    {
-      "path": "/changelog/",
-      "contentKey": "changelog",
-      "role": "guide",
-      "title": "China Visa-Free Policy Changelog & Verification Log — ChinaTips",
-      "description": "Dated audit trail of every official China visa-free entry and 240-hour transit rule update verified by ChinaTips against NIA and Chinese Embassy notices.",
-      "index": true,
-      "navLabel": "Policy Changelog",
-      "lastModified": "2026-12-22",
-      "canonical": "/changelog/"
     },
     {
       "path": "/about/",
@@ -1555,14 +1401,6 @@
         {
           "label": "Trip Planner",
           "href": "/trip-planner/"
-        },
-        {
-          "label": "High-Speed Rail Calculator",
-          "href": "/trains/"
-        },
-        {
-          "label": "Trip Budget Estimator",
-          "href": "/budget/"
         }
       ]
     },
@@ -1570,28 +1408,24 @@
       "title": "Travel guides",
       "links": [
         {
-          "label": "Before You Go Readiness Kit",
-          "href": "/before-you-go/"
-        },
-        {
-          "label": "Digital Arrival Card Guide",
-          "href": "/arrival-card/"
-        },
-        {
-          "label": "Visa-free countries (65 guides)",
-          "href": "/countries/"
-        },
-        {
-          "label": "240-hour transit ports (17 guides)",
-          "href": "/countries/#open-ports"
-        },
-        {
           "label": "Two-week China itinerary",
           "href": "/itineraries/2-week-china-itinerary/"
         },
         {
           "label": "China visa itinerary sample",
           "href": "/itineraries/china-visa-sample-itinerary/"
+        },
+        {
+          "label": "Before You Go Readiness Kit",
+          "href": "/before-you-go/"
+        },
+        {
+          "label": "Visa-free countries (65 guides)",
+          "href": "/countries/"
+        },
+        {
+          "label": "240-hour transit ports (15 guides)",
+          "href": "/countries/#open-ports"
         },
         {
           "label": "How to verify a visa rule",
@@ -1602,10 +1436,6 @@
     {
       "title": "Trust",
       "links": [
-        {
-          "label": "Policy Changelog",
-          "href": "/changelog/"
-        },
         {
           "label": "About",
           "href": "/about/"

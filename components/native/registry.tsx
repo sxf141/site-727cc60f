@@ -14,8 +14,6 @@ import { BeforeYouGoPage } from "./BeforeYouGoPage";
 import { CountriesIndexPage } from "./CountriesIndexPage";
 import { PassportGuidePage } from "./PassportGuidePage";
 import { PortGuidePage } from "./PortGuidePage";
-import { TrainsPage } from "./TrainsPage";
-import { BudgetPage } from "./BudgetPage";
 
 export type NativeRouteProps = {
   route: Route;
@@ -34,10 +32,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/itineraries/china-visa-sample-itinerary/": TravelGuidePage,
   "/before-you-go/": BeforeYouGoPage,
   "/countries/": CountriesIndexPage,
-  "/trains/": TrainsPage,
-  "/arrival-card/": TravelGuidePage,
-  "/budget/": BudgetPage,
-  "/changelog/": TravelGuidePage,
   "/about/": TravelGuidePage,
   "/how-we-verify/": TravelGuidePage,
 };
@@ -47,8 +41,6 @@ export function resolveNativeRoute(path: string): ComponentType<NativeRouteProps
   if (nativeRoutes[normalized]) return nativeRoutes[normalized];
   if (nativeRoutes[path]) return nativeRoutes[path];
   if (/^\/(de|fr|es|ja|ko)\/$/.test(normalized)) return HomePage;
-  if (/^\/(de|fr|es|ja|ko)\/trip-planner\/$/.test(normalized)) return TripPlannerPage;
-  if (/^\/(de|fr|es|ja|ko)\/before-you-go\/$/.test(normalized)) return BeforeYouGoPage;
   if (normalized.startsWith("/visa-free/")) return PassportGuidePage;
   if (normalized.startsWith("/ports/")) return PortGuidePage;
   return undefined;

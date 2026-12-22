@@ -6,11 +6,11 @@
   "ctas": [
     {
       "label": "Abrir el planificador",
-      "href": "/es/trip-planner/"
+      "href": "/trip-planner/"
     },
     {
       "label": "Guía antes de viajar (Alipay y eSIM)",
-      "href": "/es/before-you-go/"
+      "href": "/before-you-go/"
     }
   ],
   "sections": [

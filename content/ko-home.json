@@ -6,11 +6,11 @@
   "ctas": [
     {
       "label": "여행 플래너 열기",
-      "href": "/ko/trip-planner/"
+      "href": "/trip-planner/"
     },
     {
       "label": "출국 전 준비 키트 (알리페이·eSIM)",
-      "href": "/ko/before-you-go/"
+      "href": "/before-you-go/"
     }
   ],
   "sections": [

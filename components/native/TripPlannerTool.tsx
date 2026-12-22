@@ -1,8 +1,8 @@
 // The Trip Planner — ChinaTips's itinerary drafting counter window.
-// Supports 2–30 days, 4 hubs × 4 focuses OR custom city selection (1–5 of 12 cities),
-// real arrival date with automatic Monday museum-closure warnings + 15-day HSR
-// ticket release date, real intercity rail times/fares, Reddit r/chinatravel
-// Markdown export, .txt download, shareable URL, and bilingual Survival Pack PDF.
+// Supports 2–30 days (covering 240-hour transit stopovers through 30-day
+// visa-free stays), 4 entry hubs, 4 trip focuses across 12 Chinese cities,
+// practical booking advisories, .txt download, shareable URL, and clean
+// border/visa printable PDF export.
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -10,10 +10,8 @@ import type { ToolSpec } from "@/lib/site-config";
 import type { UiStrings } from "@/lib/ui-strings";
 import {
   draftTrip,
-  formatRedditSummary,
   MIN_DAYS,
   MAX_DAYS,
-  ALL_CITIES,
   PLANNER_HUBS,
   PLANNER_STYLES,
   type DraftResult,
@@ -35,8 +33,6 @@ export function TripPlannerTool({
   const [days, setDays] = useState("10");
   const [hub, setHub] = useState("beijing");
   const [style, setStyle] = useState("classic");
-  const [startDate, setStartDate] = useState("");
-  const [customCities, setCustomCities] = useState<string[]>([]);
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
   const [outcome, setOutcome] = useState<DraftResult | null>(null);
   const [shareMessage, setShareMessage] = useState("");
@@ -80,15 +76,11 @@ export function TripPlannerTool({
     emit = true,
     overrideHub?: string,
     overrideStyle?: string,
-    overrideCities?: string[],
-    overrideStart?: string,
   ) {
     if (state === "working") return;
     const live = form?.querySelector<HTMLInputElement>('[data-tool-input="days"]')?.value ?? value;
     const liveHub = overrideHub ?? hub;
     const liveStyle = overrideStyle ?? style;
-    const liveCities = overrideCities ?? customCities;
-    const liveStart = overrideStart ?? startDate;
     if (live !== value) setDays(live);
     if (timer.current) window.clearTimeout(timer.current);
     setOutcome(null);
@@ -106,12 +98,7 @@ export function TripPlannerTool({
     if (emit) trackEvent("trip_plan_started");
     timer.current = window.setTimeout(() => {
       timer.current = null;
-      const result = draftTrip(live, {
-        hub: liveHub,
-        style: liveStyle,
-        cities: liveCities.length ? liveCities : undefined,
-        startDate: liveStart || undefined,
-      });
+      const result = draftTrip(live, { hub: liveHub, style: liveStyle });
       if (result.status === "error") {
         setOutcome(result);
         setState("error");
@@ -147,15 +134,6 @@ export function TripPlannerTool({
     const sharedDays = params.get("days") ?? (hash ? hash[1] : null);
     const sharedHub = params.get("hub");
     const sharedStyle = params.get("style");
-    const sharedStart = params.get("start") ?? "";
-    const sharedCitiesRaw = params.get("cities");
-    const initialCities = sharedCitiesRaw
-      ? sharedCitiesRaw
-          .split(",")
-          .map((c) => c.trim())
-          .filter((c) => ALL_CITIES.includes(c))
-          .slice(0, 5)
-      : [];
     const initialDays = sharedDays && /^\d+$/.test(sharedDays) ? sharedDays : "10";
     const initialHub =
       sharedHub && PLANNER_HUBS.some((h) => h.value === sharedHub) ? sharedHub : "beijing";
@@ -164,20 +142,9 @@ export function TripPlannerTool({
     setDays(initialDays);
     setHub(initialHub);
     setStyle(initialStyle);
-    setStartDate(sharedStart);
-    setCustomCities(initialCities);
-    run(initialDays, undefined, false, initialHub, initialStyle, initialCities, sharedStart);
+    run(initialDays, undefined, false, initialHub, initialStyle);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  function toggleCustomCity(cityName: string) {
-    setCustomCities((prev) => {
-      if (prev.includes(cityName)) return prev.filter((c) => c !== cityName);
-      if (prev.length >= 5) return prev;
-      return [...prev, cityName];
-    });
-    resetAnswer();
-  }
 
   const valid = /^\d+$/.test(days.trim()) && Number(days) >= MIN_DAYS && Number(days) <= MAX_DAYS;
   const draft = state === "success" && outcome?.status === "success" ? outcome : null;
@@ -193,10 +160,8 @@ export function TripPlannerTool({
   const queryParts = linkDays
     ? [
         `days=${linkDays}`,
-        customCities.length ? `cities=${encodeURIComponent(customCities.join(","))}` : "",
-        !customCities.length && hub !== "beijing" ? `hub=${hub}` : "",
-        !customCities.length && style !== "classic" ? `style=${style}` : "",
-        startDate ? `start=${encodeURIComponent(startDate)}` : "",
+        hub !== "beijing" ? `hub=${hub}` : "",
+        style !== "classic" ? `style=${style}` : "",
       ].filter(Boolean)
     : [];
   const shareUrl =
@@ -221,31 +186,13 @@ export function TripPlannerTool({
     }
   }
 
-  async function copyReddit() {
-    if (!draft) return;
-    try {
-      emitToolJob("download");
-      await navigator.clipboard.writeText(formatRedditSummary(draft));
-      setShareMessage("Copied Markdown summary — ready to paste into r/chinatravel.");
-      trackEvent("export", { attempt_id: attemptRef.current, format: "reddit-md", days: String(draft.days) });
-    } catch {
-      setShareMessage(t.plannerShareFailed);
-    }
-  }
-
   function downloadDraft() {
     if (!draft) return;
     const lines: string[] = [
       `ChinaTips — ${draft.days}-day China itinerary draft`,
-      ...(draft.startDate ? [`Start date: ${draft.startDate}`] : []),
       ...draft.cities.map((c) => `${c.name} — ${c.nights} nights`),
       "",
-      ...draft.rows.map((r) => {
-        const dPart = r.dateLabel ? ` (${r.dateLabel})` : "";
-        const lPart = r.legMeta ? ` [${r.legMeta}]` : "";
-        const wPart = r.mondayWarning ? " [WARNING: Monday museum closure]" : "";
-        return `Day ${r.day}${dPart} — ${r.city}: ${r.text}${lPart}${wPart}`;
-      }),
+      ...draft.rows.map((r) => `Day ${r.day} — ${r.city}: ${r.text}`),
       "",
       "Practical booking & pacing notes:",
       ...draft.advisories.map((note) => `- ${note}`),
@@ -285,7 +232,7 @@ export function TripPlannerTool({
       {heading ? (
         <div className="tool-window-head">
           <h2>{spec.title}</h2>
-          <span className="fine">2–30 days · 12 cities · offline ready</span>
+          <span className="fine">12 cities</span>
         </div>
       ) : null}
       <form
@@ -327,7 +274,6 @@ export function TripPlannerTool({
               <select
                 id="cvf-hub"
                 value={hub}
-                disabled={customCities.length > 0}
                 onChange={(event) => {
                   const next = event.target.value;
                   setHub(next);
@@ -350,7 +296,6 @@ export function TripPlannerTool({
               <select
                 id="cvf-style"
                 value={style}
-                disabled={customCities.length > 0}
                 onChange={(event) => {
                   const next = event.target.value;
                   setStyle(next);
@@ -368,78 +313,22 @@ export function TripPlannerTool({
         </div>
 
         <details className="trip-options">
-          <summary>
-            More options: start date (Monday museum check), custom cities ({customCities.length}/5), quick presets
-          </summary>
-          <div className="trip-options-body">
-            <div>
-              <label className="field-label" htmlFor="cvf-start-date">
-                Start date (checks Monday museum closures &amp; 15-day 12306 rail release)
-              </label>
-              <input
-                id="cvf-start-date"
-                type="date"
-                value={startDate}
-                onChange={(event) => {
-                  setStartDate(event.target.value);
-                  resetAnswer();
+          <summary>More options</summary>
+          <div role="group" className="quick-days" aria-label="Quick trip lengths">
+            {QUICK_DAYS.map((preset) => (
+              <button
+                key={preset}
+                type="button"
+                className={days === String(preset) ? "day-pill day-pill--active" : "day-pill"}
+                onClick={() => {
+                  const next = String(preset);
+                  setDays(next);
+                  run(next, undefined, true, hub, style);
                 }}
-              />
-            </div>
-
-            <div>
-              <span className="field-label">Quick trip lengths</span>
-              <div role="group" className="quick-days" aria-label="Quick trip lengths">
-                {QUICK_DAYS.map((preset) => (
-                  <button
-                    key={preset}
-                    type="button"
-                    className={days === String(preset) ? "day-pill day-pill--active" : "day-pill"}
-                    onClick={() => {
-                      const next = String(preset);
-                      setDays(next);
-                      run(next, undefined, true, hub, style, customCities, startDate);
-                    }}
-                  >
-                    {preset} days
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <div className="custom-city-head">
-                <span className="field-label">Custom city sequence (optional — click 1 to 5 cities in order)</span>
-                {customCities.length > 0 ? (
-                  <button
-                    type="button"
-                    className="btn-quiet"
-                    onClick={() => {
-                      setCustomCities([]);
-                      resetAnswer();
-                    }}
-                  >
-                    Clear custom cities
-                  </button>
-                ) : null}
-              </div>
-              <div role="group" className="quick-days" aria-label="Custom cities">
-                {ALL_CITIES.map((cityName) => {
-                  const idx = customCities.indexOf(cityName);
-                  const active = idx >= 0;
-                  return (
-                    <button
-                      key={cityName}
-                      type="button"
-                      className={active ? "day-pill day-pill--active" : "day-pill"}
-                      onClick={() => toggleCustomCity(cityName)}
-                    >
-                      {active ? `${idx + 1}. ${cityName}` : cityName}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+              >
+                {preset} days
+              </button>
+            ))}
           </div>
         </details>
 
@@ -481,10 +370,7 @@ export function TripPlannerTool({
               <strong>ChinaTips · Travel Itinerary Draft</strong>
               <span>chinatips.app/trip-planner/</span>
             </div>
-            <h3>
-              {draft.days}-day China trip draft
-              {draft.startDate ? ` (from ${draft.startDate})` : ""}
-            </h3>
+            <h3>{draft.days}-day China trip draft</h3>
             <p className="answer-lead">{t.plannerSequenceLabel}</p>
             <ol className="route-line">
               {draft.cities.map((city) => (
@@ -498,21 +384,10 @@ export function TripPlannerTool({
             </ol>
             <ol className="day-grid">
               {draft.rows.map((row) => (
-                <li key={row.day} className={row.mondayWarning ? "day-row--warn" : undefined}>
-                  <span className="day-cell">
-                    Day {row.day}
-                    {row.dateLabel ? <span className="day-date">{row.dateLabel}</span> : null}
-                  </span>
-                  <span className={row.travel ? "city-cell travel-day" : "city-cell"}>
-                    {row.city}
-                    {row.legMeta ? <span className="leg-meta">{row.legMeta}</span> : null}
-                  </span>
-                  <span className="text-cell">
-                    {row.text}
-                    {row.mondayWarning ? (
-                      <span className="monday-badge"> ⚠ Monday museum closure — swap day</span>
-                    ) : null}
-                  </span>
+                <li key={row.day}>
+                  <span className="day-cell">Day {row.day}</span>
+                  <span className={row.travel ? "city-cell travel-day" : "city-cell"}>{row.city}</span>
+                  <span className="text-cell">{row.text}</span>
                 </li>
               ))}
             </ol>
@@ -544,15 +419,6 @@ export function TripPlannerTool({
                 disabled={!draft}
               >
                 {showSurvivalPack ? "Print / Save Survival Pack PDF" : t.plannerPrintPdf}
-              </button>
-              <button
-                type="button"
-                className="btn-quiet"
-                data-tool-action="copy-reddit"
-                onClick={copyReddit}
-                disabled={!draft}
-              >
-                Copy for Reddit (r/chinatravel)
               </button>
               <button
                 type="button"

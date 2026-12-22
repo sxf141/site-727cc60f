@@ -3,15 +3,7 @@
 // day count, repeat deterministically, never repeat a day's text verbatim,
 // place every eve-of-travel line immediately before its own travel row, and
 // keep "Slow last day" on the final row only.
-import {
-  buildDraft,
-  formatRedditSummary,
-  hsrBookingOpenDate,
-  MIN_DAYS,
-  MAX_DAYS,
-  PLANNER_HUBS,
-  PLANNER_STYLES,
-} from "../lib/planner-engine.mjs";
+import { buildDraft, MIN_DAYS, MAX_DAYS, PLANNER_HUBS, PLANNER_STYLES } from "../lib/planner-engine.mjs";
 
 let failed = 0;
 const measure = (name, ok, value, detail) => {
@@ -120,31 +112,5 @@ measure("plan negative rejected", buildDraft(-4).status === "error", "error", "n
 const once = JSON.stringify(buildDraft(15, { hub: "shanghai", style: "modern" }));
 const twice = JSON.stringify(buildDraft(15, { hub: "shanghai", style: "modern" }));
 measure("plan deterministic", once === twice, "same JSON twice", "share link");
-
-// P3-2: Custom cities + Monday museum closure detection + 15-day HSR release + Reddit export
-const custom = buildDraft(12, {
-  cities: ["Beijing", "Zhangjiajie", "Chongqing"],
-  startDate: "2027-04-12", // 2027-04-12 is a Monday!
-});
-measure(
-  "custom 3-city route + Monday Forbidden City warning",
-  custom.status === "success" &&
-    custom.cities.map((c) => c.name).join(",") === "Beijing,Zhangjiajie,Chongqing" &&
-    custom.rows[0].mondayWarning === true &&
-    custom.mondayAlerts.length >= 1,
-  `${custom.cities?.map((c) => c.name).join(" → ")} · mondayAlerts=${custom.mondayAlerts?.length ?? 0}`,
-  "custom cities + Monday closure detector",
-);
-
-const openDate = hsrBookingOpenDate("2027-05-01");
-measure("15-day 12306 rail release date", openDate === "2027-04-16", openDate, "HSR calculator");
-
-const redditMd = formatRedditSummary(custom);
-measure(
-  "Reddit Markdown summary export",
-  redditMd.includes("r/chinatravel") || (redditMd.includes("Beijing") && redditMd.includes("chinatips.app")),
-  `${redditMd.length} chars`,
-  "community export",
-);
 
 process.exitCode = failed === 0 ? 0 : 1;
