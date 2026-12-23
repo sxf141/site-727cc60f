@@ -37,9 +37,6 @@ export function TripPlannerPage({ route, content, config }: NativeRouteProps) {
           <section className="container hero hero--planner" aria-labelledby="page-title">
             <div className="hero-head">
               <h1 id="page-title">{content.h1}</h1>
-            </div>
-            <div className="hero-lede">
-              <p className="lede">{renderInline(content.heroText, "hero")}</p>
               <div className="hero-ctas">
                 {content.ctas.filter((cta) => cta.href !== "#plan").map((cta) => (
                   <a key={cta.href} href={cta.href}>
@@ -49,6 +46,10 @@ export function TripPlannerPage({ route, content, config }: NativeRouteProps) {
               </div>
             </div>
             <div className="hero-tool">{spec ? <TripPlannerTool spec={spec} strings={t} /> : null}</div>
+            <div className="hero-lede">
+              <p className="lede">{renderInline(content.heroText, "hero")}</p>
+              <p className="fine">{t.plannerPrivacyLine}</p>
+            </div>
           </section>
           <ContentSections sections={content.sections} extras={extras} language={config.language} />
           <FaqList tabular faq={content.faq} language={config.language} closing={{ line: "Your day count is all the planner needs.", label: "Draft my itinerary", href: "#plan" }} />

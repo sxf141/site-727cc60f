@@ -80,14 +80,14 @@
 /* Give the planner its own layout, independent of the destination grid. */
 .hero.hero--planner {
   grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
-  grid-template-areas: "head tool" "lede tool";
+  grid-template-areas: "head tool" "lede lede";
   grid-template-rows: auto 1fr;
   align-items: start;
 }
 @media (max-width: 800px) {
   .hero.hero--planner {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "head" "lede" "tool";
+    grid-template-areas: "head" "tool" "lede";
     grid-template-rows: auto;
   }
 }

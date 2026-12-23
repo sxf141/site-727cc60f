@@ -464,7 +464,7 @@ export function TripPlannerTool({
             )}
           </button>
         </div>
-        <p className="fine">{t.plannerPrivacyLine}</p>
+        {!heading ? <p className="fine">{t.plannerPrivacyLine}</p> : null}
       </form>
 
       <div data-tool-output id="cvf-plan-output" data-state={state}>
