@@ -471,7 +471,9 @@ export function buildPassportRouteAndContent(slug: string): {
                 },
                 {
                   title: `Multi-stop Asia · ${sampleOrigin} → Shanghai → ${sampleThird}`,
-                  body: "Also covered. Keep your hotel confirmation and return/onward flight details ready at immigration.",
+                  body: slug === "new-zealand"
+                    ? "**Hong Kong to Beijing is a new mainland entry.** You need to qualify separately for that visit. Leaving Shanghai for Hong Kong ends your first stay, even if the airline issued one ticket for the whole trip. Keep your hotel confirmations and return or onward flight details ready for immigration."
+                    : "Also covered. Keep your hotel confirmation and return/onward flight details ready at immigration.",
                 },
               ]
             : transitCovered
@@ -497,6 +499,60 @@ export function buildPassportRouteAndContent(slug: string): {
                 ],
         },
       ]),
+      ...(slug === "new-zealand" ? [
+        {
+          id: "shanghai-visit",
+          title: "Auckland → Shanghai → Hong Kong",
+          body: `Suppose you leave Auckland on 2 May 2027 and clear immigration in Shanghai on **3 May**. Mark 3 May as your first mainland entry and tourism as your purpose. You spend a few days sightseeing and leave Shanghai on **8 May** for Hong Kong. That’s your first mainland exit.
+
+Use local dates at the border, not the departure date printed at the top of your Auckland booking. Under the [Chinese Embassy in New Zealand’s visa waiver FAQ](https://nz.china-embassy.gov.cn/lsfw/zytz/202612/t20261202_12071512.htm), counting begins the day after entry. Count 4 May as day one and 8 May as day five. Check Hong Kong’s own entry requirements separately.`,
+        },
+        {
+          id: "beijing-visit",
+          title: "Hong Kong → Beijing → Auckland",
+          body: `On **12 May 2027** you enter Beijing to visit friends. Your flight home leaves Beijing on **20 May** and reaches Auckland the next day. Count 13 through 20 May inclusive: 20 − 13 + 1 = **eight days**. Neither the nights in Hong Kong nor the flight time after leaving Beijing belongs in this count.
+
+The embassy notice covers both tourism and visiting friends on an ordinary New Zealand passport through 31 December 2028. Its FAQ allows multiple qualifying visits. Compare five days and eight days individually with the 30-day limit. Both visits fit on these facts. Border officers decide admission each time.`,
+          table: {
+            caption: "What if you change the flight home but still enter Beijing on 12 May?",
+            columns: ["Beijing departure", "Days counted", "Decision"],
+            rows: [
+              { cells: ["11 June", "19 in May + 11 in June = 30", "At the limit. Fly earlier to leave room for delays."] },
+              { cells: ["12 June", "19 in May + 12 in June = 31", "Too long. Shorten the visit or arrange the appropriate visa before travel."] },
+            ],
+            lastCheckedAt: CHECKED_AT_ISO,
+          },
+        },
+        {
+          id: "transit-by-leg",
+          title: "If the ordinary exemption is unavailable, could you use transit?",
+          body: `Only consider 240-hour transit for a visit that doesn’t qualify for ordinary visa-free entry. Check the rules in force on that date. Transit cannot cover a 31-day stay or authorise employment. For each visit, compare the place immediately before mainland China with the first place after it. Then check the [National Immigration Administration’s ports and permitted areas](https://en.nia.gov.cn/n147418/n147463/c183412/content.html).`,
+          items: [
+            {
+              title: "Shanghai: New Zealand in, Hong Kong out",
+              body: "These are different places for transit purposes. If you use Shanghai Pudong (PVG) both ways, verify it for entry and exit, keep your sightseeing within the permitted Shanghai area and show a confirmed 8 May ticket with a seat to Hong Kong. The five days fit the transit limit.",
+            },
+            {
+              title: "Beijing: Hong Kong in, New Zealand out",
+              body: "For direct flights via Beijing Capital (PEK), check that airport for both crossings and your friends’ address against the permitted Beijing area. The eight days fit, and your confirmed 20 May seat to Auckland shows onward travel to a different country. The Shanghai ticket proves nothing about this departure.",
+            },
+          ],
+        },
+        {
+          id: "passport-comparison",
+          title: "What the passport checker tells you",
+          body: `For an ordinary passport, [select New Zealand in the checker above](#cvf-country), choose direct entry and run the check. Our result was **${direct.exemption}**, with a stay of **${direct.days}** and an expiry date of **${direct.expiry}**. That date refers to the policy, not permission to remain until then.
+
+You supply the comparison with your bookings. If the airline reroutes Beijing → Auckland through Hong Kong, the Beijing transit comparison becomes Hong Kong → mainland China → Hong Kong. That fails the different-region test even though you still end up in Auckland. It doesn’t disqualify an otherwise eligible ordinary visit.`,
+        },
+        {
+          id: "travel-documents",
+          title: "What to take to each check-in",
+          body: `Check the passport you’ll actually present. Living in Auckland doesn’t make a foreign passport eligible under New Zealand’s rules. If a companion holds another passport, run a separate check for its issuing country. For an emergency travel document, ask the embassy rather than relying on the ordinary passport result.
+
+Save the Shanghai hotel address and booking offline. For Beijing, bring your host’s contact details and invitation so you can explain where you’ll stay. If your plans change from visiting friends to taking a job, ask the embassy which visa for China you need before flying. A short contract is still work.`,
+        },
+      ] : []),
       {
         id: "next-steps",
         title: "Next steps before you fly",

@@ -24,7 +24,7 @@ export function PassportGuidePage({ content, config, route }: NativeRouteProps) 
 
   const relatedPassports = PSEO_PASSPORT_SLUGS.filter((s) => s !== slug).slice(0, 12);
 
-  const checkerFirst = slug === "united-states";
+  const checkerFirst = slug === "united-states" || slug === "new-zealand";
   const breadcrumb = (
     <p className="fine">
       <a href="/countries/">All passports</a> · Entry policy guide
