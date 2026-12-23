@@ -285,11 +285,10 @@ export function TripPlannerTool({
       {heading ? (
         <div className="tool-window-head">
           <h2>{spec.title}</h2>
-          <span className="fine">2–30 days · 12 cities · offline ready</span>
         </div>
       ) : null}
       <form
-        className="no-print"
+        className="no-print ss-stack"
         noValidate
         onSubmit={(event) => {
           event.preventDefault();
@@ -369,9 +368,10 @@ export function TripPlannerTool({
 
         <details className="trip-options">
           <summary>
-            More options: start date (Monday museum check), custom cities ({customCities.length}/5), quick presets
+            More options{customCities.length > 0 ? `: custom cities (${customCities.length}/5)` : null}
           </summary>
           <div className="trip-options-body">
+            {heading ? <span className="fine">2–30 days · 12 cities · offline ready</span> : null}
             <div>
               <label className="field-label" htmlFor="cvf-start-date">
                 Start date (checks Monday museum closures &amp; 15-day 12306 rail release)
@@ -476,7 +476,7 @@ export function TripPlannerTool({
           </p>
         ) : null}
         {draft ? (
-          <div className="answer-body planner-output printable-itinerary">
+          <div className="answer-body planner-output printable-itinerary ss-stack">
             <div className="print-header">
               <strong>ChinaTips · Travel Itinerary Draft</strong>
               <span>chinatips.app/trip-planner/</span>
@@ -496,7 +496,7 @@ export function TripPlannerTool({
                 </li>
               ))}
             </ol>
-            <ol className="day-grid">
+            <ol className="day-grid ss-stack">
               {draft.rows.map((row) => (
                 <li key={row.day} className={row.mondayWarning ? "day-row--warn" : undefined}>
                   <span className="day-cell">
