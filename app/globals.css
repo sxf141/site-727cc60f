@@ -54,7 +54,7 @@
 .steps-list h3 { margin: 0 0 var(--space-1); }
 .steps-list p { margin: 0; max-width: 60ch; }
 @media (min-width: 1021px) {
-  .steps-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  .steps-list { grid-column: full; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); padding-inline: var(--space-3); }
 }
 
 /* Collapsed per-passport quick reference on the home policy table. */

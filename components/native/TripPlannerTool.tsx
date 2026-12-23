@@ -288,7 +288,7 @@ export function TripPlannerTool({
         </div>
       ) : null}
       <form
-        className="no-print ss-stack"
+        className={heading ? "no-print ss-stack" : "no-print ss-flow"}
         noValidate
         onSubmit={(event) => {
           event.preventDefault();
