@@ -576,7 +576,21 @@ Save the Shanghai hotel address and booking offline. For Beijing, bring your hos
       },
       {
         question: "How is the stay duration counted on arrival?",
-        answer: "For 240-hour transit, the 10-day clock starts at 00:00 on the calendar day after you enter mainland China. Always allow a buffer before 23:59 on your final permitted day and double-check the exact stamp date given by immigration.",
+        answer: slug === "united-states"
+          ? `For Los Angeles–Shanghai–Tokyo, start with the [passport checker](#cvf-country). Select United States under Passport country and 240-hour visa-free transit under How you arrive. Press **Check my passport**. The result identifies 240-hour visa-free transit as a possible pathway for a US passport. It doesn’t approve a particular flight.
+
+**Count from the entry date.** [Shanghai’s border inspection authority](https://english.shanghai.gov.cn/en-FAQ/20240513/b72110cf85b1442ea49a45360f3c1fb3.html) starts the clock at 00:00 on the day after entry. Use Shanghai local time, not the date you left Los Angeles. If you land late at night, check which date immigration recorded on your temporary entry permit.
+
+Say you enter Shanghai on January 5. The remaining hours that evening don’t count toward the 240 hours. Start at 00:00 on January 6 and add ten full days by hand. January 6 is day one and January 15 is day ten. The window ends at midnight between January 15 and 16 (00:00 on January 16).
+
+**January 15 at 18:00:** If you clear outbound immigration then, 234 hours have elapsed. You’re within the window with six hours to spare.
+
+**January 16 at 18:00:** That’s 258 hours after the clock started. You’re 18 hours too late. Look for an earlier connection to Tokyo.
+
+Those times refer to clearing outbound immigration, not scheduled takeoff. Before booking, check that your confirmed onward ticket shows a departure date and seat that meet the transit requirements. Don’t assume you can book a flight outside the permitted period by going through passport control early.
+
+Work backward from your airline’s check-in and boarding deadlines. Leave room for traffic, bag drop and lines at immigration. Follow the deadline on your permit. If a cancellation puts it at risk, contact immigration before it expires rather than assuming a new booking extends your stay.`
+          : "For 240-hour transit, the 10-day clock starts at 00:00 on the calendar day after you enter mainland China. Always allow a buffer before 23:59 on your final permitted day and double-check the exact stamp date given by immigration.",
       },
     ],
   };

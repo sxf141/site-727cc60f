@@ -51,10 +51,11 @@ export function PassportGuidePage({ content, config, route }: NativeRouteProps) 
         </a>
         <SiteHeader config={config} currentPath={route.path} />
         <main id="main">
-          <section className={checkerFirst ? "container hero hero--home" : "container hero"} aria-labelledby="page-title">
+          <section className={slug === "united-states" ? "container ss-stack" : checkerFirst ? "container hero hero--home" : "container hero"} aria-labelledby="page-title">
             <div className="hero-head">
               {!checkerFirst && breadcrumb}
               <h1 id="page-title">{content.h1}</h1>
+              {slug === "united-states" && <span className="fine">Check how you’ll arrive.</span>}
             </div>
             {!checkerFirst && intro}
             <div className="hero-tool">
