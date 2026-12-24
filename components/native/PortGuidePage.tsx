@@ -5,7 +5,7 @@ import { SiteFooter, SiteHeader, UpdatedLine, chromeFontClass } from "../site/Si
 import { ContentSections, FaqList, renderInline } from "./ContentSections";
 import { VisaChecker } from "./VisaChecker";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { PSEO_PORTS, getPortBySlug } from "@/lib/pseo-data";
+import { PSEO_PORTS, getPortBySlug, isIndexedPortSlug } from "@/lib/pseo-data";
 import type { NativeRouteProps } from "./registry";
 
 export function PortGuidePage({ content, config, route }: NativeRouteProps) {
@@ -13,7 +13,7 @@ export function PortGuidePage({ content, config, route }: NativeRouteProps) {
   const spec = config.toolSpecs?.find((tool) => tool.id === "visa-checker");
   const slug = route.path.replace(/^\/ports\//, "").replace(/\/$/, "");
   const port = getPortBySlug(slug);
-  const otherPorts = PSEO_PORTS.filter((p) => p.slug !== slug);
+  const otherPorts = PSEO_PORTS.filter((p) => p.slug !== slug && isIndexedPortSlug(p.slug));
 
   return (
     <div className={chromeFontClass}>

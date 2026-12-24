@@ -90,16 +90,57 @@ export function VisaChecker({
 
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
   const [outcome, setOutcome] = useState<Outcome>(null);
+  // Defer rendering the 400+ select <option> tags until client hydration so SSR
+  // HTML stays lean and avoids near-duplicate markup bloat across pSEO pages.
+  const [hydrated, setHydrated] = useState(false);
   const timer = useRef<number | null>(null);
   const attempt = useRef("");
 
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
+
   const filteredPassports = useMemo(() => {
+    if (!hydrated) {
+      const selected = PASSPORT_COUNTRIES.find((item) => item.value === country);
+      return selected ? [selected] : [];
+    }
     const q = countryQuery.trim().toLowerCase();
     if (!q) return PASSPORT_COUNTRIES;
     return PASSPORT_COUNTRIES.filter(
       (item) => item.label.toLowerCase().includes(q) || item.value.includes(q),
     );
-  }, [countryQuery]);
+  }, [countryQuery, hydrated, country]);
+
+  const visibleOriginRegions = useMemo(() => {
+    if (hydrated) return TRANSIT_REGIONS;
+    const selected = TRANSIT_REGIONS.find((r) => r.value === originRegion);
+    return selected ? [selected] : [];
+  }, [hydrated, originRegion]);
+
+  const visibleOnwardRegions = useMemo(() => {
+    if (hydrated) return TRANSIT_REGIONS;
+    const selected = TRANSIT_REGIONS.find((r) => r.value === onwardRegion);
+    return selected ? [selected] : [];
+  }, [hydrated, onwardRegion]);
+
+  const visibleEntryPorts = useMemo(() => {
+    if (hydrated) return TRANSIT_OPEN_PORTS;
+    const selected = TRANSIT_OPEN_PORTS.find((p) => p.id === entryPortId);
+    return selected ? [selected] : [];
+  }, [hydrated, entryPortId]);
+
+  const visibleExitPorts = useMemo(() => {
+    if (hydrated) return TRANSIT_OPEN_PORTS;
+    const selected = TRANSIT_OPEN_PORTS.find((p) => p.id === exitPortId);
+    return selected ? [selected] : [];
+  }, [hydrated, exitPortId]);
+
+  const visibleProvinces = useMemo(() => {
+    if (hydrated) return TRANSIT_PROVINCE_ZONES;
+    const selected = TRANSIT_PROVINCE_ZONES.find((z) => z.value === plannedProvince);
+    return selected ? [selected] : [];
+  }, [hydrated, plannedProvince]);
 
   useEffect(
     () => () => {
@@ -372,7 +413,7 @@ export function VisaChecker({
                     }}
                   >
                     <option value="">{t.transitSelectPlaceholder}</option>
-                    {TRANSIT_REGIONS.map((region) => (
+                    {visibleOriginRegions.map((region) => (
                       <option key={region.value} value={region.value}>
                         {region.label}
                       </option>
@@ -394,7 +435,7 @@ export function VisaChecker({
                     }}
                   >
                     <option value="">{t.transitSelectPlaceholder}</option>
-                    {TRANSIT_REGIONS.map((region) => (
+                    {visibleOnwardRegions.map((region) => (
                       <option key={region.value} value={region.value}>
                         {region.label}
                       </option>
@@ -416,7 +457,7 @@ export function VisaChecker({
                     }}
                   >
                     <option value="">{t.transitPortPlaceholder}</option>
-                    {TRANSIT_OPEN_PORTS.map((port) => (
+                    {visibleEntryPorts.map((port) => (
                       <option key={port.id} value={port.id}>
                         {port.label}
                       </option>
@@ -438,7 +479,7 @@ export function VisaChecker({
                     }}
                   >
                     <option value="">Same as entry or any open port…</option>
-                    {TRANSIT_OPEN_PORTS.map((port) => (
+                    {visibleExitPorts.map((port) => (
                       <option key={port.id} value={port.id}>
                         {port.label}
                       </option>
@@ -460,7 +501,7 @@ export function VisaChecker({
                     }}
                   >
                     <option value="">Check a province or restricted region…</option>
-                    {TRANSIT_PROVINCE_ZONES.map((zone) => (
+                    {visibleProvinces.map((zone) => (
                       <option key={zone.value} value={zone.value}>
                         {zone.label}
                       </option>

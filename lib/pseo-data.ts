@@ -84,6 +84,56 @@ export const PSEO_PASSPORT_SLUGS: readonly string[] = [
   "south-africa",
 ];
 
+/**
+ * Curated flagship passport guides kept indexable in Google & sitemap.xml.
+ * Remaining passport pages stay live (200 OK) for visitors with `noindex, follow`
+ * to prevent thin/scaled-content dampening on a young domain.
+ */
+export const INDEXED_PSEO_PASSPORT_SLUGS: readonly string[] = [
+  "united-states",
+  "united-kingdom",
+  "canada",
+  "australia",
+  "new-zealand",
+  "ireland",
+  "germany",
+  "france",
+  "spain",
+  "italy",
+  "netherlands",
+  "switzerland",
+  "japan",
+  "south-korea",
+  "singapore",
+  "malaysia",
+  "brazil",
+  "india",
+];
+
+const INDEXED_PASSPORT_SET = new Set<string>(INDEXED_PSEO_PASSPORT_SLUGS);
+
+export function isIndexedPassportSlug(slug: string): boolean {
+  return INDEXED_PASSPORT_SET.has(slug);
+}
+
+/** Top 8 high-volume 240-hour transit open ports kept indexable in Google & sitemap.xml. */
+export const INDEXED_PSEO_PORT_SLUGS: readonly string[] = [
+  "shanghai-pvg",
+  "beijing-pek",
+  "beijing-pkx",
+  "guangzhou-can",
+  "shenzhen-szx",
+  "hong-kong-west-kowloon",
+  "chengdu-tfu",
+  "xian-xiy",
+];
+
+const INDEXED_PORT_SET = new Set<string>(INDEXED_PSEO_PORT_SLUGS);
+
+export function isIndexedPortSlug(slug: string): boolean {
+  return INDEXED_PORT_SET.has(slug);
+}
+
 export type PseoPort = {
   slug: string;
   portId: string;
@@ -363,7 +413,7 @@ export function buildPassportRouteAndContent(slug: string): {
       : `${countryLabel} ordinary passport holders currently require a Chinese visa in advance for tourism or transit.`;
 
   const path = `/visa-free/${slug}/`;
-  const title = `China Visa-Free Policy for ${countryLabel} Passports (Checked ${CHECKED_AT_DISPLAY}) — ChinaTips`;
+  const title = `China Visa-Free Rules for ${countryLabel} Passports (2026–2027)`;
   const description = `${headlineSummary} Compare direct 30-day entry, 240-hour transit, and Hainan rules for ${countryLabel} citizens — verified ${CHECKED_AT_DISPLAY}.`;
 
   const route: Route = {
@@ -371,7 +421,7 @@ export function buildPassportRouteAndContent(slug: string): {
     contentKey: `visa-free-${slug}`,
     title,
     description,
-    index: true,
+    index: isIndexedPassportSlug(slug),
     canonical: path,
     navLabel: `${countryLabel} passport`,
     lastModified: CHECKED_AT_ISO,
@@ -615,7 +665,7 @@ export function buildPortRouteAndContent(slug: string): {
     contentKey: `port-${port.slug}`,
     title,
     description,
-    index: true,
+    index: isIndexedPortSlug(port.slug),
     canonical: path,
     navLabel: `${port.city} (${port.code})`,
     lastModified: CHECKED_AT_ISO,

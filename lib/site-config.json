@@ -1,6 +1,6 @@
 {
-  "title": "ChinaTips — China Visa-Free Entry Checker & Trip Planner",
-  "description": "Check China visa-free entry and 240-hour transit rules by passport and route, then plan your days in China. Independent, ad-free, and dated to official notices.",
+  "title": "Where to Go in China & Visa-Free Entry Checker — ChinaTips",
+  "description": "Decide where to go in China and check 30-day visa-free entry or 240-hour transit rules by passport and route. Independent, ad-free, and dated to official notices.",
   "brandName": "ChinaTips",
   "domain": "chinatips.app",
   "language": "en",
@@ -210,8 +210,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "ChinaTips — China Visa-Free Entry Checker & Trip Planner",
-      "description": "Check China visa-free entry and 240-hour transit rules by passport and route, then plan your days in China. Independent, ad-free, and dated to official notices.",
+      "title": "Where to Go in China & Visa-Free Entry Checker — ChinaTips",
+      "description": "Decide where to go in China and check 30-day visa-free entry or 240-hour transit rules by passport and route. Independent, ad-free, and dated to official notices.",
       "index": true,
       "canonical": "/",
       "navLabel": "Visa Checker",
@@ -383,11 +383,11 @@
       "path": "/before-you-go/",
       "contentKey": "before-you-go",
       "role": "guide",
-      "title": "Before You Go to China: Arrival Readiness Kit, eSIM vs. VPN & Alipay Setup — ChinaTips",
-      "description": "Interactive 15-step China arrival checklist, 3-question eSIM vs. VPN recommender, China app swap guide, and Alipay/WeChat Pay foreign card setup.",
+      "title": "Alipay & WeChat Pay in China: Tourist Setup & Arrival Kit",
+      "description": "Set up Alipay and WeChat Pay with a foreign card before flying to China, plus an interactive 15-step arrival checklist, eSIM vs. VPN recommender, and app swap guide.",
       "index": true,
       "navLabel": "Before You Go",
-      "lastModified": "2026-12-18",
+      "lastModified": "2026-12-24",
       "canonical": "/before-you-go/"
     },
     {
