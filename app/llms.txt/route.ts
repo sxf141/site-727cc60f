@@ -1,6 +1,6 @@
 import { absoluteSiteUrl, siteConfig } from "../../lib/site-config";
 import { loadPageContent } from "../../lib/content-loader";
-import { PSEO_PASSPORT_SLUGS, PSEO_PORTS, getPassportLabel } from "../../lib/pseo-data";
+import { INDEXED_PSEO_PASSPORT_SLUGS, PSEO_PORTS, getPassportLabel, isIndexedPortSlug } from "../../lib/pseo-data";
 
 export const dynamic = "force-static";
 
@@ -21,12 +21,12 @@ export async function GET(): Promise<Response> {
     }),
   );
 
-  const passportLines = PSEO_PASSPORT_SLUGS.map((slug) => {
+  const passportLines = INDEXED_PSEO_PASSPORT_SLUGS.map((slug) => {
     const label = getPassportLabel(slug) ?? slug;
     return `- [China Visa-Free Rules for ${label} Passports](${absoluteSiteUrl(`/visa-free/${slug}/`)})`;
   });
 
-  const portLines = PSEO_PORTS.map(
+  const portLines = PSEO_PORTS.filter((port) => isIndexedPortSlug(port.slug)).map(
     (port) =>
       `- [${port.name} (${port.code}) 240-Hour Transit Guide](${absoluteSiteUrl(`/ports/${port.slug}/`)}): ${port.city}, ${port.province}.`,
   );

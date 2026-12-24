@@ -17,7 +17,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     robots: isPreviewDeployment()
       ? { index: false, follow: false }
-      : { index: true, follow: true },
+      : built.route.index === false
+        ? { index: false, follow: true }
+        : { index: true, follow: true },
   };
 }
 

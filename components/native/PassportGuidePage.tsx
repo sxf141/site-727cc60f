@@ -5,7 +5,7 @@ import { SiteFooter, SiteHeader, UpdatedLine, chromeFontClass } from "../site/Si
 import { ContentSections, FaqList, renderInline } from "./ContentSections";
 import { VisaChecker } from "./VisaChecker";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { PSEO_PASSPORT_SLUGS, PSEO_PORTS, getPassportLabel } from "@/lib/pseo-data";
+import { INDEXED_PSEO_PASSPORT_SLUGS, PSEO_PORTS, getPassportLabel, isIndexedPortSlug } from "@/lib/pseo-data";
 import { checkVisaEntry } from "@/lib/visa-policy";
 import type { NativeRouteProps } from "./registry";
 
@@ -22,7 +22,8 @@ export function PassportGuidePage({ content, config, route }: NativeRouteProps) 
         ? "transit-240"
         : "direct-30";
 
-  const relatedPassports = PSEO_PASSPORT_SLUGS.filter((s) => s !== slug).slice(0, 12);
+  const relatedPassports = INDEXED_PSEO_PASSPORT_SLUGS.filter((s) => s !== slug).slice(0, 12);
+  const featuredPorts = PSEO_PORTS.filter((port) => isIndexedPortSlug(port.slug));
 
   const checkerFirst = slug === "united-states" || slug === "new-zealand";
   const breadcrumb = (
@@ -84,7 +85,7 @@ export function PassportGuidePage({ content, config, route }: NativeRouteProps) 
           <section className="container page-section" aria-labelledby="popular-ports-heading">
             <h2 id="popular-ports-heading">Popular 240-hour transit entry ports</h2>
             <ul className="pseo-chip-grid">
-              {PSEO_PORTS.slice(0, 10).map((port) => (
+              {featuredPorts.map((port) => (
                 <li key={port.slug}>
                   <a href={`/ports/${port.slug}/`}>
                     {port.city} ({port.code})

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { absoluteSiteUrl, localePublicPath, normalizeRoutePath, siteConfig } from "../lib/site-config";
-import { PSEO_PASSPORT_SLUGS, PSEO_PORTS } from "../lib/pseo-data";
+import { INDEXED_PSEO_PASSPORT_SLUGS, PSEO_PORTS, isIndexedPortSlug } from "../lib/pseo-data";
 import { CHECKED_AT_ISO } from "../lib/visa-policy";
 
 export const dynamic = "force-static";
@@ -15,14 +15,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: route.path === "/" ? 1 : 0.7,
     }));
 
-  const passports: MetadataRoute.Sitemap = PSEO_PASSPORT_SLUGS.map((slug) => ({
+  const passports: MetadataRoute.Sitemap = INDEXED_PSEO_PASSPORT_SLUGS.map((slug) => ({
     url: absoluteSiteUrl(`/visa-free/${slug}/`),
     lastModified: CHECKED_AT_ISO,
     changeFrequency: "monthly",
     priority: 0.8,
   }));
 
-  const ports: MetadataRoute.Sitemap = PSEO_PORTS.map((port) => ({
+  const ports: MetadataRoute.Sitemap = PSEO_PORTS.filter((port) => isIndexedPortSlug(port.slug)).map((port) => ({
     url: absoluteSiteUrl(`/ports/${port.slug}/`),
     lastModified: CHECKED_AT_ISO,
     changeFrequency: "monthly",
