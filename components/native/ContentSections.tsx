@@ -270,7 +270,7 @@ function SectionBlock({
   }
 
   if (section.table) {
-    const insetBand = section.id === "money-basics";
+    const insetBand = section.id === "money-basics" || section.id === "limitations";
     const band = (
       <div className="band">
         <section id={section.id} className="page-section">
