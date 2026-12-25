@@ -22,7 +22,7 @@
         },
         {
           "title": "Everything else",
-          "body": "The checker and the trip planner do not ask for your name, email, passport number, or travel dates tied to you. A shared itinerary template is a plain link to the plan you built; whoever you send it to sees the draft, not anything about you."
+          "body": "The checker and trip planner do not ask for your name, email or passport number. If you enter an optional start date or custom cities, those details are included in the full share link and can be read by anyone who receives it. You can copy a link without the start date."
         }
       ]
     },

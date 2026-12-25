@@ -16,6 +16,7 @@ import {
   ALL_CITIES,
   PLANNER_HUBS,
   PLANNER_STYLES,
+  STATION_RELEASE_URL,
   type DraftResult,
 } from "@/lib/trip-planner";
 import { buildSurvivalPack } from "@/lib/survival-pack.mjs";
@@ -196,19 +197,22 @@ export function TripPlannerTool({
         customCities.length ? `cities=${encodeURIComponent(customCities.join(","))}` : "",
         !customCities.length && hub !== "beijing" ? `hub=${hub}` : "",
         !customCities.length && style !== "classic" ? `style=${style}` : "",
-        startDate ? `start=${encodeURIComponent(startDate)}` : "",
       ].filter(Boolean)
     : [];
-  const shareUrl =
+  const shareUrlWithoutDate =
     queryParts.length && typeof window !== "undefined"
       ? `${window.location.origin}/trip-planner/?${queryParts.join("&")}`
       : "";
+  const shareUrl = startDate && shareUrlWithoutDate
+    ? `${shareUrlWithoutDate}&start=${encodeURIComponent(startDate)}`
+    : shareUrlWithoutDate;
 
-  async function copyShare() {
-    if (!shareUrl) return;
+  async function copyShare(includeDate = true) {
+    const url = includeDate ? shareUrl : shareUrlWithoutDate;
+    if (!url) return;
     try {
       emitToolJob("download");
-      await navigator.clipboard.writeText(shareUrl);
+      await navigator.clipboard.writeText(url);
       setShareMessage(t.plannerShareCopied);
       trackEvent("trip_plan_shared");
       trackEvent("export", {
@@ -523,6 +527,9 @@ export function TripPlannerTool({
                   {draft.advisories.map((note) => (
                     <li key={note}>{note}</li>
                   ))}
+                  {draft.rows.some((row) => row.travelMode === "rail") ? (
+                    <li><a href={STATION_RELEASE_URL}>Check your departure station’s release time on 12306</a>.</li>
+                  ) : null}
                 </ul>
               </div>
             ) : null}
@@ -563,9 +570,14 @@ export function TripPlannerTool({
               >
                 {t.plannerDownload}
               </button>
-              <button type="button" className="btn-quiet" onClick={copyShare}>
+              <button type="button" className="btn-quiet" onClick={() => copyShare()} aria-describedby="share-link-scope">
                 {t.plannerShareLink}
               </button>
+              {startDate ? (
+                <button type="button" className="btn-quiet" onClick={() => copyShare(false)} aria-describedby="share-link-scope">
+                  Copy without start date
+                </button>
+              ) : null}
               <span className="fine" role="status">
                 {shareMessage}
               </span>
@@ -600,6 +612,7 @@ export function TripPlannerTool({
                 </div>
               </div>
             ) : null}
+            <p className="fine no-print" id="share-link-scope">{t.plannerPrivacyLine}</p>
             <p className="share-link no-print">
               <a href={shareUrl}>{shareUrl}</a>
             </p>

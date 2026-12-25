@@ -71,7 +71,7 @@ const primary = {
   plannerWorking: "Drafting…",
   plannerNotReady: "Enter 2–30 days",
   plannerEmptyHint: "Choose your days (2–30), starting city, and trip focus, then press draft.",
-  plannerPrivacyLine: "Drafted in your browser; the share link encodes only your days, hub, and focus.",
+  plannerPrivacyLine: "Drafted in your browser. Share links include trip length and your route settings, including custom city order and start date if entered.",
   plannerRangeError: "The planner drafts trips between 2 and 30 days — enter a whole number in that range.",
   plannerEmptyError: "Enter your trip length (2–30 days) first.",
   plannerSequenceLabel: "City sequence",

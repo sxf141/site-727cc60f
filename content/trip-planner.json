@@ -31,7 +31,7 @@
         },
         {
           "title": "Share the draft as a link",
-          "body": "The link carries your day count, so it opens on the same plan."
+          "body": "The link can include your start date and custom city order. Use the no-date option if you do not want to share your start date."
         }
       ]
     },
@@ -148,7 +148,7 @@
     },
     {
       "question": "What does the share link carry?",
-      "answer": "Only your trip settings — days, entry hub, and focus. A link like /trip-planner/?days=17&hub=beijing&style=classic holds no personal data — opening it rebuilds the same draft on the spot. The full link is shown under the draft, so you can also copy it out by hand."
+      "answer": "The link includes trip length, entry hub and focus (or your custom city order), and the start date if you entered one. The full link appears under the draft. Choose Copy without start date to share the route without the exact date."
     }
   ],
   "schema": {
