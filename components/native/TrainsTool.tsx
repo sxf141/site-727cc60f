@@ -5,7 +5,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { HSR_CORRIDORS, hsrBookingOpenDate } from "@/lib/trip-planner";
+import { HSR_CORRIDORS, STATION_RELEASE_URL, hsrBookingOpenDate } from "@/lib/trip-planner";
 
 export function TrainsTool() {
   const [departureDate, setDepartureDate] = useState("");
@@ -33,7 +33,7 @@ export function TrainsTool() {
             <span className="fine">China Railway 12306 window</span>
           </div>
           <p className="fine">
-            Chinese high-speed train tickets open for public sale 15 days before departure (including departure day). Enter your planned train date to see when to book.
+            12306 normally sells tickets up to 15 days ahead, counting the travel day as day 15. Enter your train date to estimate the first day of sales.
           </p>
           <div className="tool-fields tool-fields--two">
             <div>
@@ -48,13 +48,13 @@ export function TrainsTool() {
               />
             </div>
             <div className="calc-readout" role="status">
-              <span className="field-label">12306 public booking opens</span>
+              <span className="field-label">Estimated 12306 release date</span>
               {releaseDate ? (
                 <p className="answer-note answer-note--ok">
-                  <strong>{releaseDate}</strong> — set a reminder for 08:00–12:00 China Standard Time (UTC+8) depending on departure station.
+                  <strong>{releaseDate}</strong>. <a href={STATION_RELEASE_URL}>Check your station’s release time on 12306</a> (China Standard Time). The railway may adjust the window.
                 </p>
               ) : (
-                <p className="fine">Pick a date to calculate the exact 15-day booking release day.</p>
+                <p className="fine">Pick a travel date to estimate the first day of sales.</p>
               )}
             </div>
           </div>

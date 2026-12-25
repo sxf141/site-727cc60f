@@ -137,7 +137,20 @@ measure(
 );
 
 const openDate = hsrBookingOpenDate("2027-05-01");
-measure("15-day 12306 rail release date", openDate === "2027-04-16", openDate, "HSR calculator");
+measure("15-day 12306 rail release date", openDate === "2027-04-17", openDate, "HSR calculator");
+
+const janRelease = hsrBookingOpenDate("2027-01-05");
+measure("12306 inclusive window across New Year", janRelease === "2026-12-22", janRelease, "HSR calculator");
+measure("invalid travel date is rejected", hsrBookingOpenDate("2027-02-30") === null, "invalid date", "HSR calculator");
+const datedRail = buildDraft(10, { cities: ["Beijing", "Shanghai"], startDate: "2027-01-05" });
+const railNotes = (draft) => draft.advisories.filter((note) => note.startsWith("12306 rail booking alert:"));
+const notes = railNotes(datedRail);
+measure("rail reminder uses departure leg, not trip start", notes.length === 1 && /Day 6.*2027-01-10.*2026-12-27/.test(notes[0]), notes.join("; "), "dated planner");
+const datedFlight = buildDraft(6, { cities: ["Yunnan (Dali)", "Beijing"], startDate: "2027-01-05" });
+measure("flight-only route has no rail advisory", datedFlight.rows.some((row) => row.travelMode === "flight") && !datedFlight.advisories.some((note) => note.includes("12306")), datedFlight.advisories.join("; "), "dated planner");
+const mixedLegs = buildDraft(12, { cities: ["Beijing", "Shanghai", "Hangzhou"], startDate: "2027-01-05" });
+const multiple = railNotes(mixedLegs);
+measure("two rail legs get distinct date reminders", multiple.length === 2 && /2027-01-10.*2026-12-27/.test(multiple[0]) && /2027-01-14.*2026-12-31/.test(multiple[1]), multiple.join("; "), "dated planner");
 
 const redditMd = formatRedditSummary(custom);
 measure(

@@ -17,10 +17,13 @@ export type DraftRow = {
   city: string;
   text: string;
   travel?: boolean;
+  travelMode?: "rail" | "flight";
   legMeta?: string;
   dateLabel?: string;
   mondayWarning?: boolean;
 };
+
+export const STATION_RELEASE_URL = "https://www.12306.cn/index/view/infos/sale_time.html";
 
 export type DraftCity = { name: string; nights: number; tag: string };
 

@@ -1,6 +1,6 @@
 {
   "title": "China High-Speed Rail Guide: 15-Day Release Calculator, Fares & 12306 vs. Trip.com — ChinaTips",
-  "description": "Calculate the exact 15-day Railway 12306 ticket release date, compare high-speed train times and fares across 18 China corridors (including Hong Kong West Kowloon), and learn passport boarding.",
+  "description": "Estimate the Railway 12306 ticket release date, compare high-speed train times and fares across 18 China corridors (including Hong Kong West Kowloon), and learn passport boarding.",
   "h1": "China high-speed rail: ticket release dates, times & booking",
   "heroText": "High-speed G-trains link China's major cities in 1 to 5 hours, and your physical passport works as your ticket at the gate. Use the 15-day release calculator and corridor table below before booking.",
   "ctas": [],
@@ -32,7 +32,7 @@
   "faq": [
     {
       "question": "When do China high-speed train tickets go on sale?",
-      "answer": "Public sales open 15 days before departure (counting the travel date). Use the calculator above to find your exact release date; popular Friday/weekend trains sell out within minutes on holidays."
+      "answer": "The normal 12306 internet presale window is 15 days including the travel day, so sales usually begin 14 calendar days before departure. Check the departure station’s release time and any temporary changes with 12306."
     },
     {
       "question": "Do I need to print a paper ticket for China trains?",
