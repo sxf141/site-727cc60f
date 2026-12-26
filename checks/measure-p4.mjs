@@ -20,6 +20,7 @@ function measure(name, ok, value, detail) {
 // 1. Arrival card official NIA accuracy
 const arrivalCard = JSON.parse(readFileSync("content/arrival-card.json", "utf8"));
 const arrivalRaw = JSON.stringify(arrivalCard);
+const arrivalRoute = JSON.parse(readFileSync("lib/site-config.json", "utf8")).routes?.find((route) => route.path === "/arrival-card/");
 const hasMobilePortal = arrivalRaw.includes("https://s.nia.gov.cn/ArrivalCardFillingPhone/");
 const hasPcPortal = arrivalRaw.includes("https://s.nia.gov.cn/ArrivalCardFillingPC/");
 const hasMiniProgram = arrivalRaw.includes("NIA 12367");
@@ -44,6 +45,7 @@ measure(
     && exemptionSection.body.includes("seven situations")
     && exemptionSection.title === "Who is exempt from filling out the Digital Arrival Card?"
     && arrivalCard.description.includes("the seven official exemptions")
+    && arrivalRoute?.description === arrivalCard.description
     && !/\b8 official\b/i.test(arrivalRaw)),
   `exemptions=${actualCategories.length}, paper fallback=${hasPaperFallback}`,
   "P4-1 official source and exact category identities",
