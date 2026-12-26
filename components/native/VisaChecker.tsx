@@ -487,7 +487,7 @@ export function VisaChecker({
               </div>
               <div>
                 <label className="field-label" htmlFor="cvf-province">
-                  Planned province / region (24-province check)
+                  Planned province / region (<a href="/countries/#transit-zone-map">view 24-province map</a>)
                 </label>
                 <div className="select-wrap">
                   <select

@@ -11,6 +11,7 @@ import {
   recommendConnectivity,
 } from "@/lib/readiness-engine.mjs";
 import { trackEvent } from "@/lib/events";
+import { OfflineSaveButton } from "./OfflineSaveButton";
 
 const STORAGE_KEY = "chinatips.readiness.v1";
 
@@ -135,6 +136,7 @@ export function ReadinessKit() {
           </div>
 
           <div className="share-row">
+            <OfflineSaveButton />
             <a className="btn-quiet" href="/#check">
               Check visa-free entry
             </a>

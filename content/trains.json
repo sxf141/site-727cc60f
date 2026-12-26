@@ -24,6 +24,12 @@
       ]
     },
     {
+      "id": "12306-foreigner-tips",
+      "preserveParagraphs": true,
+      "title": "12306 pitfalls for foreign travelers (Gmail, waitlist & staggered release)",
+      "body": "**Gmail OTP delays:** When registering on Railway 12306 with an overseas email, Gmail verification codes frequently arrive late or get filtered. Try an Outlook/iCloud address or mobile SMS verification — or book through Trip.com if 12306 verification stalls.\n\n**Staggered station release times:** Even though sales open 15 days ahead (including the travel day), different Chinese departure stations release tickets at different half-hour slots between 08:00 and 18:00 China Standard Time (for example, Beijing South and Shanghai Hongqiao release at different hours). Always verify your departure station's exact slot on 12306.\n\n**Sold-out trains & Waitlist (候补):** On peak Friday evenings and Chinese public holidays, popular routes sell out within minutes. Official 12306 lets you join the **Waitlist (候补)** queue for cancelled seats at face value, while Trip.com offers automated ticket-grabbing before release."
+    },
+    {
       "id": "seat-classes",
       "title": "Choosing between Second, First, and Business Class",
       "body": "Second Class (3+2 seating) is clean, quiet, has power outlets, and is the standard choice for trips under 5 hours. First Class (2+2) adds wider legroom for ~60% more. Business Class offers lie-flat pods and lounge access on long trunk routes like Beijing–Shanghai.\n\nPair your rail legs with our [2–30 day China Trip Planner](/trip-planner/) or check [240-hour transit open ports](/ports/hong-kong-west-kowloon/) when riding from Hong Kong West Kowloon."

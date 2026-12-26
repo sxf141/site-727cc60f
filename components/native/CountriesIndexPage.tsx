@@ -4,6 +4,7 @@
 // 240-hour open port guides (/ports/[slug]/).
 import { SiteFooter, SiteHeader, UpdatedLine, chromeFontClass } from "../site/SiteChrome";
 import { ContentSections, FaqList, renderInline } from "./ContentSections";
+import { TransitZoneMap } from "./TransitZoneMap";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { PSEO_PASSPORT_SLUGS, PSEO_PORTS, getPassportLabel } from "@/lib/pseo-data";
 import { checkVisaEntry } from "@/lib/visa-policy";
@@ -43,6 +44,8 @@ export function CountriesIndexPage({ content, config, route }: NativeRouteProps)
               Updated <time dateTime={route.lastModified}>{route.lastModified}</time>
             </p>
           </header>
+
+          <TransitZoneMap />
 
           <section className="container page-section" id="passport-directory" aria-labelledby="passport-dir-title">
             <h2 id="passport-dir-title">Visa-free guides by passport ({passportCards.length} countries)</h2>

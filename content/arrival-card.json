@@ -1,39 +1,85 @@
 {
-  "title": "China Digital Arrival Card Guide for Foreigners (Visa-Free & 240h Transit) — ChinaTips",
-  "description": "Step-by-step walkthrough of China's Arrival Card for Foreigners at airport kiosks and online: exact fields for 30-day visa-free entry vs. 240-hour transit and common mistakes to avoid.",
-  "h1": "China arrival card for foreigners: how to fill it out",
-  "heroText": "Foreign visitors entering mainland China complete either the standard Arrival Card (30-day visa-free or standard visa) or the Temporary Entry Card (240-hour visa-free transit). Prepare these exact details before landing.",
+  "title": "China Digital Arrival Card Guide for Foreigners (NIA Online & 240h Transit) — ChinaTips",
+  "description": "Free official NIA Digital Arrival Card links (s.nia.gov.cn & NIA 12367), 5-step passport OCR walkthrough, QR receipt screenshot guide, and all 8 official exemptions.",
+  "h1": "China digital arrival card for foreigners: official online guide",
+  "heroText": "China's National Immigration Administration (NIA) now provides a **100% free** national online Digital Arrival Card portal ahead of immigration. Pre-fill it before boarding, save the QR receipt screenshot offline, and never pay third-party lookalike websites.",
   "ctas": [
     { "label": "Check visa-free eligibility", "href": "/#check", "primary": true },
+    { "label": "View 24-province transit map", "href": "/countries/#transit-zone-map", "primary": false },
     { "label": "Before You Go checklist", "href": "/before-you-go/", "primary": false }
   ],
   "sections": [
     {
-      "id": "which-card",
-      "title": "Which arrival card do you fill out?",
-      "body": "Major airports (PVG, PEK, PKX, CAN, TFU, SZX) offer QR-code pre-declaration and self-service kiosks ahead of immigration, alongside paper forms at the desks.",
+      "id": "official-channels",
+      "title": "Official free NIA channels (beware paid lookalike sites)",
+      "body": "The China Digital Arrival Card is an **entry declaration form, not a visa**, and is **100% free** on official National Immigration Administration channels. Ignore third-party commercial sites charging service fees.\n\n- **Official Mobile Web Portal:** [s.nia.gov.cn/ArrivalCardFillingPhone/](https://s.nia.gov.cn/ArrivalCardFillingPhone/)\n- **Official Desktop Web Portal:** [s.nia.gov.cn/ArrivalCardFillingPC/](https://s.nia.gov.cn/ArrivalCardFillingPC/)\n- **Official Mobile App & Mini-Programs:** Search **NIA 12367** on iOS/Android app stores or inside **WeChat** and **Alipay**.\n- **On-site fallback:** If you cannot pre-file before flying, scan the NIA QR posters in the arrival hall, use a self-service kiosk, or complete a traditional paper card at the desk.",
       "table": {
-        "caption": "Match the card to your entry route",
+        "caption": "Match the arrival form to your entry route",
         "columns": ["Entry route", "Form required", "Where to submit"],
         "rows": [
-          { "cells": ["30-day unilateral or mutual visa-free", "Standard Arrival Card for Foreigners (digital QR or paper)", "Regular Foreigners immigration queue"] },
-          { "cells": ["240-hour visa-free transit (TWOV)", "Temporary Entry Permit / Arrival Card for Foreigners (blue/white)", "Dedicated 24/240-Hour Visa-Free Transit counter BEFORE regular immigration"] },
-          { "cells": ["Standard L / M / Q Chinese visa", "Standard Arrival Card for Foreigners", "Regular Foreigners immigration queue"] }
+          { "cells": ["30-day unilateral or mutual visa-free", "National Digital Arrival Card QR (or paper card)", "Regular Foreigners immigration queue"] },
+          { "cells": ["240-hour visa-free transit (TWOV)", "240-Hour Temporary Entry Permit + Arrival Card (blue/white or digital)", "Dedicated 24/240-Hour Visa-Free Transit counter BEFORE regular immigration"] },
+          { "cells": ["Standard L / M / Q / X / Z Chinese visa", "National Digital Arrival Card QR (or paper card)", "Regular Foreigners immigration queue"] }
         ]
       }
     },
     {
+      "id": "online-steps",
+      "title": "How to submit online before you fly (5 steps)",
+      "steps": [
+        {
+          "title": "Open an official NIA channel",
+          "body": "Open s.nia.gov.cn/ArrivalCardFillingPhone/ on your phone (or the NIA 12367 mini-program in Alipay/WeChat) and accept the privacy terms."
+        },
+        {
+          "title": "Scan your passport data page with OCR",
+          "body": "Use your phone camera to scan the photo page of your physical passport. Verify the auto-filled surname, given names, passport number, and expiry date character-for-character."
+        },
+        {
+          "title": "Enter arrival flight/train and first hotel address",
+          "body": "Input your exact inbound flight/train number, purpose of visit (e.g., Tourism / Transit), and your first hotel's name, street address, and phone number."
+        },
+        {
+          "title": "Submit and screenshot the QR code receipt",
+          "body": "After submitting, the NIA portal generates an Entry Declaration Receipt containing a QR code. Take a screenshot into your photo library so it works offline without airport Wi-Fi."
+        },
+        {
+          "title": "Show passport + QR screenshot at immigration",
+          "body": "Present your physical passport and the saved QR receipt screenshot to the border officer (plus printed onward ticket if entering under 240-hour transit)."
+        }
+      ]
+    },
+    {
       "id": "field-walkthrough",
-      "title": "Field-by-field answers (and what confuses travelers most)",
+      "title": "Field-by-field answers (what confuses travelers most)",
       "table": {
         "caption": "Keep these answers saved offline before your plane lands",
         "columns": ["Form field", "What to enter"],
         "rows": [
-          { "cells": ["Surname & Given Names", "Match your passport MRZ exactly in English capitals (include middle names if on the passport)."] },
-          { "cells": ["Visa Number", "Leave blank or write 'Visa-Free' / '240h Transit' as prompted by the digital kiosk."] },
-          { "cells": ["Cities / Address in China", "Enter your first hotel's full name and street address (having it saved in Chinese characters helps officers verify quickly)."] },
-          { "cells": ["Inviting Entity / Contact in China", "For independent tourists, write your first hotel's name and phone number — you do not need a personal sponsor."] },
+          { "cells": ["Surname & Given Names", "Match your passport MRZ exactly in English capitals (include middle names if printed on your passport)."] },
+          { "cells": ["Visa Number", "Leave blank or select 'Visa-Free' / '240h Transit' as prompted by the portal."] },
+          { "cells": ["Cities / Address in China", "Enter your first hotel's full name and street address (saving it in Chinese characters helps officers verify quickly)."] },
+          { "cells": ["Inviting Entity / Contact in China", "For independent tourists, enter your first hotel's name and telephone number — you do not need a personal sponsor."] },
           { "cells": ["Onward Flight & Next Country (240h Transit)", "Must show a confirmed seat and departure date to a third country or region within 240 hours (Hong Kong, Macau, and Taiwan qualify)."] }
+        ]
+      }
+    },
+    {
+      "id": "exemptions",
+      "title": "Who is exempt from filling out the Digital Arrival Card? (8 official NIA categories)",
+      "body": "Most short-term foreign tourists, business visitors, and 240-hour transit travelers leaving the airport must complete the declaration. Under official NIA rules, you are exempt only if you fall into one of these 8 categories:",
+      "table": {
+        "caption": "Official NIA Digital Arrival Card exemption categories",
+        "columns": ["Category", "Who qualifies for exemption"],
+        "rows": [
+          { "cells": ["1. Permanent Residents", "Holders of a valid Foreign Permanent Resident ID Card of the PRC."] },
+          { "cells": ["2. HK/Macau Non-Chinese Permit", "Holders of a valid Mainland Travel Permit for Hong Kong and Macao Residents (Non-Chinese Citizens)."] },
+          { "cells": ["3. Group Visa / Group Visa-Free", "Foreign tour group members entering under group visas or group visa-free policies."] },
+          { "cells": ["4. 24h Airside Direct Transit", "Transit passengers staying strictly inside the port's restricted airside transit zone without clearing immigration."] },
+          { "cells": ["5. Same-Ship Cruise Passengers", "Cruise visitors who enter and exit mainland China aboard the same cruise vessel."] },
+          { "cells": ["6. E-Channel Users", "Eligible travelers cleared to use automated E-channel fast-track immigration lanes."] },
+          { "cells": ["7. Cross-Border Crew", "Foreign crew members, drivers, and staff operating cross-border transport vehicles."] },
+          { "cells": ["8. Centralized Submission", "Individuals covered by approved centralized entry/exit document submission."] }
         ]
       }
     },
@@ -41,21 +87,29 @@
       "id": "common-mistakes",
       "title": "Four arrival-hall mistakes to avoid",
       "items": [
-        { "title": "Queuing at regular immigration on 240h transit", "body": "Look for the 24/240-Hour Visa-Free Transit permit window first — regular desks will send you back to get the temporary entry sticker." },
-        { "title": "Relying on airport Wi-Fi for hotel bookings", "body": "Screenshot or print your hotel confirmation and onward flight PDF before takeoff; foreign email apps may stall on airport Wi-Fi." },
-        { "title": "Forgetting fingerprint pre-registration kiosks", "body": "Most major Chinese airports ask visitors aged 14–70 to scan fingerprints at self-service kiosks before approaching the booth — keep the printed slip." },
-        { "title": "Entering a restricted province on 240h transit", "body": "Confirm your planned provinces are inside China's 24 permitted transit regions using our [Visa & 24-Province Checker](/#check)." }
+        { "title": "Paying a third-party 'arrival card' website", "body": "The NIA Digital Arrival Card is 100% free. Only use s.nia.gov.cn, the official NIA 12367 app/mini-program, or free airport kiosks and paper cards." },
+        { "title": "Queuing at regular immigration on 240h transit", "body": "Look for the 24/240-Hour Visa-Free Transit permit counter first — regular immigration lanes will send you back for the temporary entry sticker." },
+        { "title": "Relying on airport Wi-Fi for QR receipts or hotel bookings", "body": "Screenshot your NIA QR receipt, hotel confirmation, and onward flight PDF before takeoff; foreign email apps often stall on airport Wi-Fi." },
+        { "title": "Planning a restricted province on 240h transit", "body": "Confirm your planned provinces sit inside China's 24 permitted transit regions using our [interactive 24-province transit map](/countries/#transit-zone-map)." }
       ]
     }
   ],
   "faq": [
     {
       "question": "Can I fill out China's arrival card online before flying?",
-      "answer": "Many major Chinese ports now support QR-code mobile pre-fill upon arrival or via port-specific mini-programs, and paper cards remain available at every international arrival hall. Always carry a pen and offline booking screenshots."
+      "answer": "Yes. Use the official National Immigration Administration mobile portal (s.nia.gov.cn/ArrivalCardFillingPhone/), desktop portal (s.nia.gov.cn/ArrivalCardFillingPC/), or the NIA 12367 mini-program inside WeChat or Alipay. Save a screenshot of the generated QR code receipt for offline display at immigration."
+    },
+    {
+      "question": "Does China's Digital Arrival Card cost money or replace a visa?",
+      "answer": "No. It is 100% free and is strictly an entry declaration form — it does not replace visa requirements or visa-free entry eligibility. Never pay commercial third-party websites to file it."
+    },
+    {
+      "question": "What if I forget to submit it before my flight lands?",
+      "answer": "You can still fill it out upon landing by scanning the NIA QR posters in the arrival hall, using the self-service smart kiosks, or completing a standard paper arrival card before reaching the officer."
     },
     {
       "question": "What do I write for 'Inviter in China' if I am a solo tourist?",
-      "answer": "Write your first hotel's name, address, and telephone number. Independent tourists do not need a local host or travel agency invitation for visa-free entry."
+      "answer": "Write your first hotel's name, street address, and telephone number. Independent tourists do not need a personal sponsor or travel agency invitation for visa-free entry."
     }
   ]
 }
