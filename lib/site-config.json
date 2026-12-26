@@ -1,6 +1,6 @@
 {
   "title": "Where to Go in China & Visa-Free Entry Checker — ChinaTips",
-  "description": "Decide where to go in China and check 30-day visa-free entry or 240-hour transit rules by passport and route. Independent, ad-free, and dated to official notices.",
+  "description": "Decide where to go in China and check 30-day visa-free entry or 240-hour transit rules by passport and route. Independent, no popup ads, and dated to official notices.",
   "brandName": "ChinaTips",
   "domain": "chinatips.app",
   "language": "en",
@@ -211,7 +211,7 @@
       "path": "/",
       "contentKey": "home",
       "title": "Where to Go in China & Visa-Free Entry Checker — ChinaTips",
-      "description": "Decide where to go in China and check 30-day visa-free entry or 240-hour transit rules by passport and route. Independent, ad-free, and dated to official notices.",
+      "description": "Decide where to go in China and check 30-day visa-free entry or 240-hour transit rules by passport and route. Independent, no popup ads, and dated to official notices.",
       "index": true,
       "canonical": "/",
       "navLabel": "Visa Checker",
@@ -305,7 +305,7 @@
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy — ChinaTips",
-      "description": "ChinaTips runs without accounts or sign-in. This page explains what the site keeps: your contact form message, and nothing else.",
+      "description": "ChinaTips runs without accounts or sign-in. This page explains what data the site keeps, how browser storage works, and how Google AdSense and analytics use cookies.",
       "index": true,
       "canonical": "/privacy/",
       "navLabel": "Privacy",
@@ -327,7 +327,7 @@
       "copyContractRef": "copy:a04bb4db04eff5f8a2c6da50be51001168c025692a344177f2de7f7c0b7cc265",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-29"
+      "lastModified": "2026-12-26"
     },
     {
       "path": "/terms/",
@@ -1625,7 +1625,7 @@
       ]
     }
   ],
-  "footerNote": "ChinaTips is an independent, ad-free travel reference run by its owner. It is not affiliated with any government, and its answers are information, not visa advice — confirm your case with a Chinese embassy or consulate before you book.",
+  "footerNote": "ChinaTips is an independent travel reference run by its owner with zero popup ads. It is not affiliated with any government, and its answers are information, not visa advice — confirm your case with a Chinese embassy or consulate before you book.",
   "attribution": false,
   "analyticsTags": {
     "ga4": "G-27SYSRB9N6",
