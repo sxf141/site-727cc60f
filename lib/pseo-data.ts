@@ -430,6 +430,11 @@ export function buildPassportRouteAndContent(slug: string): {
   const introSummary = slug === "united-states" && !directCovered && transitCovered
     ? "China’s general 30-day visa waiver does not cover ordinary US passports. You may apply for up to 240 hours of visa-free transit if you have confirmed onward travel to a third country or region. You must use eligible ports, stay within permitted areas and leave within the approved time limit. A ticket alone does not guarantee entry."
     : headlineSummary;
+  const extensionSource = slug === "united-kingdom"
+    ? "https://gb.china-embassy.gov.cn/eng/visa/qzxz/202612/t20261207_12074556.htm"
+    : slug === "russia"
+      ? "https://ru.china-embassy.gov.cn/chn/lsfw/zytz_142816/202612/t20261202_12072099.htm"
+      : null;
   const sampleOrigin = slug === "united-states" ? "United States" : countryLabel;
   const sampleThird =
     slug === "japan" ? "South Korea or Hong Kong" : slug === "south-korea" ? "Japan or Hong Kong" : "Japan, South Korea, or Hong Kong";
@@ -447,7 +452,9 @@ export function buildPassportRouteAndContent(slug: string): {
       {
         id: "eligibility-matrix",
         title: `${countryLabel} passport: all three visa-free routes compared`,
-        body: `Ordinary passport holders from ${countryLabel} should match the exact rule below to their flight ticket. Holding an eligible passport alone does not override ticket or port requirements.`,
+        body: extensionSource
+          ? `See the [Chinese Embassy extension notice](${extensionSource}) for qualifying visits and dates.${slug === "united-kingdom" ? " This result is for British citizens with an ordinary UK passport. If you hold a different type of British passport, confirm eligibility with the Chinese embassy before travelling." : ""} Verify any ticket or port requirements for the entry route you use.`
+          : `Ordinary passport holders from ${countryLabel} should match the exact rule below to their flight ticket. Holding an eligible passport alone does not override ticket or port requirements.`,
         table: {
           caption: `Policy record checked ${CHECKED_AT_DISPLAY} — verify with your local Chinese embassy or the [National Immigration Administration](https://en.nia.gov.cn/n147418/n147463/c183412/content.html).`,
           columns: ["Entry route", "Eligibility", "Max stay & key condition"],
@@ -515,7 +522,10 @@ export function buildPassportRouteAndContent(slug: string): {
               : `Because ${countryLabel} is not on China's current visa-free lists, plan ahead for a standard L tourist visa:`,
           items: directCovered
             ? [
-                {
+                slug === "canada" ? {
+                  title: "Round trip · Vancouver → Shanghai → Vancouver",
+                  body: "**You don’t need to buy a ticket to a third destination** if you travel on an ordinary Canadian passport and meet the [tourism waiver conditions](https://ca.china-embassy.gov.cn/eng/zytz_0/202612/t20261202_12072086.htm) while the policy is in force. You can fly nonstop from Vancouver to Shanghai, spend seven days sightseeing and fly nonstop back to Vancouver. The same ticket fails the [240-hour transit test](https://en.nia.gov.cn/n147418/n147463/c183412/content.html) because the country on both sides of mainland China is Canada, not a third country or region. That doesn’t mean you need a visa. In the [passport checker](#check), Canada is preselected. Use the country that issued your passport, not the country you fly from. Choose **Direct entry (30-day waiver)** and click **Check my passport**. The result shows a 30-day maximum for eligible visits, so seven days of tourism fits within the limit. The [Foreign Ministry’s extension](https://cs.mfa.gov.cn/zyxx/202612/t20261201_12070696.html) runs through December 31, 2028.",
+                } : {
                   title: `Round trip · ${sampleOrigin} → Beijing / Shanghai → ${sampleOrigin}`,
                   body: `Covered under your 30-day entry rule (${direct.expiry ?? "check current notice"}). No third-country onward ticket is required.`,
                 },

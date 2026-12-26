@@ -53,12 +53,14 @@ const PORT_TO_HUB: Record<string, string> = {
 export function VisaChecker({
   spec,
   strings: t,
+  headingAfterForm = false,
   initialCountry,
   initialMode,
   initialPortId,
 }: {
   spec: ToolSpec;
   strings: UiStrings;
+  headingAfterForm?: boolean;
   initialCountry?: string;
   initialMode?: string;
   initialPortId?: string;
@@ -285,13 +287,11 @@ export function VisaChecker({
       ? t.visaTransitCondition
       : covered?.note === "hainan"
         ? t.visaHainanCondition
-        : covered?.note === "uk-temporary"
-          ? t.visaUkTemporaryNote
-          : covered?.note === "russia-2027"
-            ? t.visaRussiaNote
-            : covered?.note === "mutual"
-              ? t.visaMutualNote
-              : "";
+        : covered?.note === "uk-passport"
+          ? t.visaUkPassportNote
+          : covered?.note === "mutual"
+            ? t.visaMutualNote
+            : "";
 
   const plannerHub = mode === "transit-240" && entryPortId && PORT_TO_HUB[entryPortId]
     ? `&hub=${PORT_TO_HUB[entryPortId]}`
@@ -299,6 +299,13 @@ export function VisaChecker({
 
   const originLabel = TRANSIT_REGIONS.find((r) => r.value === originRegion)?.label.replace(/\s*\(.*\)$/, "") ?? "";
   const onwardLabel = TRANSIT_REGIONS.find((r) => r.value === onwardRegion)?.label.replace(/\s*\(.*\)$/, "") ?? "";
+
+  const heading = (
+      <div className="tool-window-head">
+        <h2>{spec.title}</h2>
+        <span className="fine">{PASSPORT_COUNTRIES.length} passports · checked {CHECKED_AT_DISPLAY}</span>
+      </div>
+  );
 
   return (
     <section
@@ -309,10 +316,7 @@ export function VisaChecker({
       data-state={state}
       aria-label={spec.title}
     >
-      <div className="tool-window-head">
-        <h2>{spec.title}</h2>
-        <span className="fine">{PASSPORT_COUNTRIES.length} passports · checked {CHECKED_AT_DISPLAY}</span>
-      </div>
+      {!headingAfterForm && heading}
       <form
         noValidate
         onSubmit={(event) => {
@@ -489,7 +493,7 @@ export function VisaChecker({
               </div>
               <div>
                 <label className="field-label" htmlFor="cvf-province">
-                  Planned province / region (24-province check)
+                  Planned province / region (<a href="/countries/#transit-zone-map">view 24-province map</a>)
                 </label>
                 <div className="select-wrap">
                   <select
@@ -538,6 +542,7 @@ export function VisaChecker({
           </button>
         </div>
       </form>
+      {headingAfterForm && heading}
 
       <div data-tool-output id="cvf-output">
         {state === "idle" ? <p className="tool-hint">{t.visaEmptyHint}</p> : null}

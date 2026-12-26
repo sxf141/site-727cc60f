@@ -4,6 +4,8 @@
 import { SiteFooter, SiteHeader, UpdatedLine, chromeFontClass } from "../site/SiteChrome";
 import { ContentSections, FaqList, renderInline } from "./ContentSections";
 import { ReadinessKit } from "./ReadinessKit";
+import { SurvivalCardsTool } from "./SurvivalCardsTool";
+import { PaymentQrDiagram } from "./PaymentQrDiagram";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
@@ -23,6 +25,7 @@ export function BeforeYouGoPage({ content, config, route }: NativeRouteProps) {
             <p className="lede">{renderInline(content.heroText, "byg-intro")}</p>
             <div className="hero-ctas">
               <a href="#readiness-checklist">15-step checklist</a>
+              <a href="#survival-cards">Allergy &amp; taxi cards</a>
               <a href="#connectivity-tool">eSIM vs. VPN tool</a>
               <a href="#china-apps">App swap guide</a>
               <a href="#before-departure">Alipay &amp; WeChat Pay setup</a>
@@ -30,6 +33,12 @@ export function BeforeYouGoPage({ content, config, route }: NativeRouteProps) {
           </header>
 
           <ReadinessKit />
+
+          <SurvivalCardsTool />
+
+          <section className="container page-section" aria-label="Merchant QR vs Personal Transfer QR diagram">
+            <PaymentQrDiagram />
+          </section>
 
           <ContentSections sections={content.sections} language={config.language} />
           <FaqList faq={content.faq} language={config.language} centred />

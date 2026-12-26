@@ -21,6 +21,7 @@ import {
 } from "@/lib/trip-planner";
 import { buildSurvivalPack } from "@/lib/survival-pack.mjs";
 import { trackEvent, newAttemptId, holdToolJob, emitToolJob } from "@/lib/events";
+import { OfflineSaveButton } from "./OfflineSaveButton";
 
 const QUICK_DAYS = [3, 5, 10, 14, 21, 30];
 
@@ -561,6 +562,7 @@ export function TripPlannerTool({
               >
                 Copy for Reddit (r/chinatravel)
               </button>
+              <OfflineSaveButton />
               <button
                 type="button"
                 className="btn-quiet"

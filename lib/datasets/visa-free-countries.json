@@ -7,20 +7,20 @@
    "name": "China 30-Day Visa-Free Policy",
    "fields": {
     "stay-duration": "30 days",
-    "countries-covered": "50 countries (later notice covers 48 countries)",
+    "countries-covered": "49 countries in the extension notice; Brunei separately has no specified expiry",
     "current-notice-expiry": "December 31, 2028",
-    "temporary-uk-addition": "United Kingdom added from 17 February 2026 through December 31, 2026 — British citizens only (re-checked December 18, 2026)",
+    "temporary-uk-addition": "United Kingdom added from 17 February 2026; extension applies to ordinary UK passport holders through December 31, 2028",
     "passport-type-required": "Ordinary passport only",
     "allowed-purposes": "Tourism, business, family visits, exchange visits, or transit",
     "purposes-still-requiring-visa": "Work, study, and news reporting",
     "europe-countries": "35 (France, Germany, Italy, Netherlands, Spain, Switzerland, Ireland, Hungary, Austria, Belgium, Luxembourg, Poland, Slovenia, Portugal, Greece, Cyprus, Slovakia, Norway, Finland, Denmark, Iceland, Andorra, Monaco, Liechtenstein, Bulgaria, Romania, Croatia, Montenegro, North Macedonia, Malta, Estoni",
     "asia-pacific-countries": "9 (South Korea, Japan, Saudi Arabia, Oman, Kuwait, Bahrain, Australia, New Zealand, Brunei)",
     "americas-countries": "6 (Brazil, Argentina, Chile, Peru, Uruguay, Canada)",
-    "russia-validity": "Valid to December 31, 2027",
+    "russia-validity": "Valid to December 31, 2028",
     "asia-pacific-validity": "Brunei has no end date",
-    "extension-status": "Extended through December 31, 2028 by the 1 December 2026 official consular notice; UK temporary addition runs through December 31, 2026"
+    "extension-status": "Extended through December 31, 2028 for 49 countries, including the United Kingdom, Russia and Canada"
    },
-   "sourceUrl": "https://sa.china-embassy.gov.cn/eng/lsfw/202612/t20261201_12070884.htm"
+   "sourceUrl": "https://gb.china-embassy.gov.cn/eng/visa/qzxz/202612/t20261207_12074556.htm"
   },
   {
    "name": "China Mutual Visa-Exemption Agreements",

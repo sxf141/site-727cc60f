@@ -25,7 +25,8 @@ export function PassportGuidePage({ content, config, route }: NativeRouteProps) 
   const relatedPassports = INDEXED_PSEO_PASSPORT_SLUGS.filter((s) => s !== slug).slice(0, 12);
   const featuredPorts = PSEO_PORTS.filter((port) => isIndexedPortSlug(port.slug));
 
-  const checkerFirst = slug === "united-states" || slug === "new-zealand";
+  const stacked = slug === "united-states" || slug === "canada";
+  const checkerFirst = stacked || slug === "new-zealand";
   const breadcrumb = (
     <p className="fine">
       <a href="/countries/">All passports</a> · Entry policy guide
@@ -52,10 +53,11 @@ export function PassportGuidePage({ content, config, route }: NativeRouteProps) 
         </a>
         <SiteHeader config={config} currentPath={route.path} />
         <main id="main">
-          <section className={slug === "united-states" ? "container ss-stack" : checkerFirst ? "container hero hero--home" : "container hero"} aria-labelledby="page-title">
+          <section className={stacked ? "container ss-stack" : checkerFirst ? "container hero hero--home" : "container hero"} aria-labelledby="page-title">
             <div className="hero-head">
               {!checkerFirst && breadcrumb}
               <h1 id="page-title">{content.h1}</h1>
+              {slug === "canada" && <span className="fine">For tourism, choose Direct entry.</span>}
               {slug === "united-states" && <span className="fine">Check how you’ll arrive.</span>}
             </div>
             {!checkerFirst && intro}
@@ -65,6 +67,7 @@ export function PassportGuidePage({ content, config, route }: NativeRouteProps) 
                   <VisaChecker
                     spec={spec}
                     strings={t}
+                    headingAfterForm={slug === "canada"}
                     initialCountry={slug}
                     initialMode={initialMode}
                   />

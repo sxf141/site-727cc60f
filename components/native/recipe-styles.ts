@@ -624,6 +624,51 @@ select[aria-invalid="true"], input[aria-invalid="true"], textarea[aria-invalid="
 .monday-badge { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 4px; background: var(--accent-soft); color: var(--accent-deep); font-size: 0.8rem; font-weight: 700; }
 .calc-readout { display: grid; align-content: start; gap: 4px; }
 
+/* P4: Interactive 24-province SVG map, Payment QR diagram, Offline Bilingual Survival Cards, Quiet PWA save */
+.qr-diagram-fig { margin: 0; display: grid; gap: 10px; }
+.qr-diagram-svg { width: 100%; height: auto; display: block; border-radius: var(--radius-card); }
+
+.map-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.map-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; color: var(--ink-soft); }
+.map-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.map-swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.map-swatch--ok { background: #e3f1ee; border: 1.5px solid #17685a; }
+.map-swatch--no { background: #f8e7e6; border: 1.5px dashed #a82a26; }
+.map-swatch--third { background: #ecf1f2; border: 1px solid #6c7d87; }
+
+.map-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr); gap: var(--space-3); align-items: start; margin-top: 8px; }
+@media (max-width: 900px) { .map-layout { grid-template-columns: minmax(0, 1fr); } }
+.map-svg-wrap { overflow-x: auto; padding: 8px; border-radius: var(--radius-control); background: var(--background); border: 1px solid var(--line); }
+.transit-map-svg { width: 100%; min-width: 560px; height: auto; display: block; }
+.map-tile { cursor: pointer; transition: opacity 150ms ease; }
+.map-tile:focus-visible rect { outline: none; stroke-width: 3; }
+.map-inspector { padding: var(--space-2); border-radius: var(--radius-control); background: var(--background); border: 1px solid var(--line); display: grid; gap: 10px; align-content: start; }
+.map-inspector h3 { margin: 0; font-size: 1.15rem; }
+.map-ports-list ul { margin: 6px 0 0; padding-left: 1.15rem; display: grid; gap: 4px; font-size: 0.9rem; color: var(--ink-soft); }
+
+.survival-subblock { display: grid; gap: 10px; padding-top: var(--space-2); border-top: 1px solid var(--line); }
+.survival-subblock h3 { margin: 0; font-size: 1.05rem; }
+.dietary-preview { padding: var(--space-2); border-radius: var(--radius-control); background: var(--background); border-left: 3px solid var(--accent); display: grid; gap: 8px; }
+.dietary-zh-list { margin: 0; padding-left: 1.25rem; display: grid; gap: 4px; font-size: 1.15rem; font-weight: 700; color: var(--text); }
+
+.flashcard-overlay {
+  position: fixed; inset: 0; z-index: 9999; background: rgba(15, 23, 28, 0.86);
+  display: grid; place-items: center; padding: 16px;
+}
+.flashcard-sheet {
+  width: min(760px, 100%); max-height: 92vh; overflow-y: auto;
+  background: #ffffff; color: #0f171c; border-radius: 14px; padding: 24px;
+  display: grid; gap: 16px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+.flashcard-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.flashcard-zh { font-size: clamp(1.75rem, 4.5vw, 2.5rem); font-weight: 800; line-height: 1.3; color: #0f171c; }
+.flashcard-subzh { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 800; line-height: 1.35; color: #a82a26; white-space: pre-line; }
+.flashcard-bullets { margin: 0; padding-left: 1.3rem; display: grid; gap: 12px; font-size: clamp(1.35rem, 3.6vw, 1.9rem); font-weight: 700; line-height: 1.35; color: #0f171c; }
+.flashcard-en { margin: 0; font-size: 1rem; color: #465661; border-top: 1px solid var(--line); padding-top: 12px; }
+
+.offline-save-wrap { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.offline-save-hint { max-width: 48ch; }
+
 @media print {
   .site-header, .site-footer, .no-print, .hero-head, .hero-lede, .doc-updated, .home-steps, .home-faq, .ss-feature, .page-section:not(.planner-home), .band { display: none !important; }
   body, .cvf-page, .tool-card { background: #ffffff !important; color: #111111 !important; padding: 0 !important; margin: 0 !important; }

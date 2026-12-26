@@ -28,8 +28,14 @@
     {
       "id": "verification",
       "preserveParagraphs": true,
-      "title": "Before you link a card: check your phone and passport",
-      "body": "Register with your mobile number and country code. Check that you can receive texts abroad; a travel data SIM may not receive messages sent to your home number.\n\nIf asked to verify your identity, select passport. Copy the number, surname and given names from the passport you’ll carry, including middle names where requested. For spelling or renewal mismatches, contact in-app support rather than opening another account."
+      "title": "Before you link a card: check your phone, passport & WeChat prompt",
+      "body": "Register with your home mobile number and country code while you can still receive SMS OTPs from your bank. A data-only travel eSIM will not receive SMS codes sent to your home SIM.\n\nIf asked to verify your identity, select passport and scan the photo page. Match the surname, given names, and middle names exactly as printed in the machine-readable zone. **WeChat signup tip:** if WeChat asks for a friend-referral QR scan, look for the bank-card or SMS fallback option — and always finish **Alipay first**, since Alipay rarely blocks new international accounts and includes built-in English translation across mini-programs."
+    },
+    {
+      "id": "fees-limits",
+      "preserveParagraphs": true,
+      "title": "Foreign card fees: the ¥200 single-transaction fee waiver rule",
+      "body": "Both Alipay and WeChat Pay waive their international card processing fee on **single merchant payments of ¥200 RMB (~$28 USD) or less**. On single transactions above ¥200, a **3% platform fee** generally applies (shown transparently on the confirmation screen before you tap Pay), on top of whatever foreign-transaction rate your home card issuer charges.\n\nFor everyday coffees, metro rides, street food, and Didi trips under ¥200, you pay 0% platform fee. For larger hotel deposits or shopping bills over ¥200, ask whether the merchant accepts a physical Visa/Mastercard directly, split eligible separate items cleanly, or budget the 3% fee in our [China Budget Calculator](/budget/)."
     },
     {
       "id": "cards",
@@ -79,6 +85,12 @@
           }
         ]
       }
+    },
+    {
+      "id": "maps-didi-registration",
+      "preserveParagraphs": true,
+      "title": "Maps, taxis & 24-hour accommodation registration",
+      "body": "**Navigation (Amap / 高德地图 English Mode):** Google Maps is outdated and offset in mainland China. Download **Amap (Gaode Maps)** on iOS/Android and switch it to English (*Settings → General → Language → English*), or use **Apple Maps** on iPhone — both show live metro exits, walking routes, and accurate pins inside China.\n\n**Ride-hailing without a Chinese phone number:** Open **Alipay → DiDi Travel** mini-program. It runs in English, accepts your linked foreign card directly, translates driver chat messages automatically, and requires no local Chinese SIM.\n\n**24-hour Temporary Residence Registration:** Foreign visitors must register their address with local police within 24 hours of arrival. Licensed hotels do this automatically when they scan your passport at check-in. If you stay in a private apartment or with friends, register within 24 hours via the city's official police mini-program (e.g., Beijing/Shanghai/Guangdong WeChat portals) or at the nearest local police station (派出所) with your passport and host's details."
     },
     {
       "id": "fallback",

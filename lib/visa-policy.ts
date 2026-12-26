@@ -7,15 +7,13 @@ import {
   CHECKED_AT_DISPLAY,
   CHECKED_AT_ISO,
   NOTICE_EXPIRY_DISPLAY,
-  UK_EXPIRY_DISPLAY,
-  RUSSIA_EXPIRY_DISPLAY,
   PASSPORT_COUNTRIES,
   TRANSIT_REGIONS,
   TRANSIT_OPEN_PORTS,
   TRANSIT_PROVINCE_ZONES,
 } from "./policy-engine.mjs";
 
-export type PolicyNote = "transit" | "hainan" | "uk-temporary" | "russia-2027" | "mutual" | null;
+export type PolicyNote = "transit" | "hainan" | "uk-passport" | "mutual" | null;
 
 export type VisaCheckResult = {
   status: "success" | "error";
@@ -92,8 +90,6 @@ export {
   CHECKED_AT_DISPLAY,
   CHECKED_AT_ISO,
   NOTICE_EXPIRY_DISPLAY,
-  UK_EXPIRY_DISPLAY,
-  RUSSIA_EXPIRY_DISPLAY,
   PASSPORT_COUNTRIES,
   TRANSIT_REGIONS,
   TRANSIT_OPEN_PORTS,
