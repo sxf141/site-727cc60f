@@ -1,19 +1,23 @@
 {
-  "title": "Where to Go in China & Visa-Free Entry Checker — ChinaTips",
-  "description": "Decide where to go in China and check 30-day visa-free entry or 240-hour transit rules by passport and route. Independent, no popup ads, and dated to official notices.",
-  "h1": "Where in China would you spend your first day?",
-  "heroText": "Walk between watchtowers near Beijing, meet an emperor’s clay soldiers in Xi’an, or follow the Li River through limestone peaks. Pick the stop you’d build a trip around.",
+  "title": "China Visa-Free Checker (2026–2027): 30-Day & 240h Transit",
+  "description": "Check China 30-day visa-free entry and 240-hour visa-free transit rules across 194 passports, 65 open ports, and 24 permitted provinces. Dated to official notices.",
+  "h1": "China visa-free entry & 240-hour transit checker",
+  "heroText": "Check whether your ordinary passport qualifies for China's 30-day visa-free waiver (extended through 31 December 2028) or 240-hour (10-day) visa-free transit across 65 open ports and 24 permitted provinces — then draft a matching itinerary in one click.",
   "ctas": [
     {
       "label": "Open the trip planner",
       "href": "/trip-planner/"
+    },
+    {
+      "label": "24-province transit map",
+      "href": "/countries/#transit-zone-map"
     }
   ],
   "sections": [
     {
       "id": "policy-summary",
-      "title": "China visa policy at a glance",
-      "body": "Since 2024, China has widened access to visa-free travel. ChinaTips lists stay limits by route because the same passport can qualify for more than one. If China is a stopover, your next destination must differ from the place you arrived from.\n\nCompare [visa-free routes by passport country](/countries/), then [check the official notice for your travel dates](/how-we-verify/).",
+      "title": "China visa-free policy at a glance (2026–2028)",
+      "body": "Since 2024, China has widened access to visa-free travel across three separate tracks. ChinaTips lists stay limits by entry route because the same passport can qualify for more than one. For 240-hour visa-free transit, your country or region immediately after leaving mainland China must differ from where you arrived from.\n\nCompare [visa-free routes by passport country and inspect the 24-province map](/countries/), or [verify the official notice for your travel dates](/how-we-verify/).",
       "table": {
         "caption": "Sources: [Chinese Embassy unilateral extension notice](https://sa.china-embassy.gov.cn/eng/lsfw/202612/t20261201_12070884.htm) and [National Immigration Administration 240-hour transit rules](https://en.nia.gov.cn/n147418/n147463/c183412/content.html).",
         "columns": [
@@ -33,56 +37,60 @@
               "ev_056",
               "ev_095"
             ],
-            "observedAt": "2026-12-18",
+            "observedAt": "2026-12-22",
             "sourceUrl": "https://sa.china-embassy.gov.cn/eng/lsfw/202612/t20261201_12070884.htm"
           },
           {
             "cells": [
               "Visa-free transit",
-              "57 countries, including the US and the UK. Use one of the 65 listed entry ports, confirm your exit port and onward ticket to a third country or region, and stay only in the official designated areas.",
+              "57 countries, including the US and the UK. Use one of the 65 listed entry ports, confirm your exit port and onward ticket to a third country or region, and stay only in the official designated areas across 24 provinces.",
               "240 hours (10 days)"
             ],
             "recordKey": "transit-10d",
             "evidenceRefs": [
               "ev_056"
             ],
-            "observedAt": "2026-12-18",
+            "observedAt": "2026-12-22",
             "sourceUrl": "https://en.nia.gov.cn/n147418/n147463/c183412/content.html"
           },
           {
             "cells": [
               "Mutual visa-exemption agreements",
-              "Passports of 31 countries with a bilateral exemption treaty with China (including Singapore, Malaysia, Thailand, UAE, Qatar, Serbia, and more)",
+              "Passports of 31 countries with a bilateral exemption treaty with China (including Singapore, Malaysia, Thailand, UAE, Qatar, Serbia, and more).",
               "Varies by treaty (typically 30 days)"
             ],
             "recordKey": "mutual-agreements",
             "evidenceRefs": [
               "ev_056"
             ],
-            "observedAt": "2026-12-18",
+            "observedAt": "2026-12-22",
             "sourceUrl": "https://en.nia.gov.cn/"
           }
         ],
-        "lastCheckedAt": "2026-12-18"
+        "lastCheckedAt": "2026-12-22"
       }
     }
   ],
   "faq": [
     {
-      "question": "Where would I go in ten days?",
-      "answer": "Explore the stops and rail legs in the [day-by-day itinerary](/itineraries/10-day-china-itinerary/#day-by-day)."
+      "question": "Which countries have 30-day visa-free entry to China in 2026–2027?",
+      "answer": "About 50 countries hold a unilateral 30-day waiver through 31 December 2028 — including the UK, Canada, Australia, New Zealand, Japan, South Korea, Brazil, Russia, and most EU countries — plus 31 countries with permanent bilateral treaties such as Singapore, Malaysia, Thailand, and the UAE. Use the checker above or compare rules on our [passport directory](/countries/)."
     },
     {
-      "question": "Can I plan a shorter stay?",
-      "answer": "Yes. Choose fewer days in the planner. See the [Trip planner FAQ](/trip-planner/#common-questions) for day-count limits."
+      "question": "Do US citizens qualify for China visa-free entry or 240-hour transit?",
+      "answer": "Ordinary US passports are not on China's direct 30-day visa-free list, so a round-trip flight back to the US requires a visa. However, US citizens qualify for 240-hour (10-day) visa-free transit when flying onward to a confirmed third country or region (such as Japan, South Korea, or Hong Kong). See our [US passport entry guide](/visa-free/united-states/)."
     },
     {
-      "question": "Is there a fee?",
-      "answer": "The tools are free. [What the tools cost](/terms/#using-the-tools) explains which travel expenses are separate."
+      "question": "Do Hong Kong, Macau, and Taiwan count as a third country for 240-hour transit?",
+      "answer": "Yes. Under National Immigration Administration rules, Hong Kong SAR, Macau SAR, and Taiwan qualify as distinct third regions outside mainland China. For example, USA → Shanghai → Hong Kong qualifies, whereas Hong Kong → Shanghai → Hong Kong fails the third-region test."
     },
     {
-      "question": "What should I arrange before booking a longer trip?",
-      "answer": "If your permitted stay covers 14 days, use the [two-week itinerary](/itineraries/2-week-china-itinerary/) to choose overnight bases. Before flying, [set up a payment app for China](/before-you-go/) and pack a backup."
+      "question": "How is the 240-hour (10-day) or 30-day stay limit counted?",
+      "answer": "In both cases, the official clock starts at 00:00 on the calendar day after you clear mainland China immigration (local China time), not on the date your flight departed home. Always verify the exact exit deadline stamped on your entry permit."
+    },
+    {
+      "question": "Which provinces are outside China's 240-hour visa-free transit zone?",
+      "answer": "Seven mainland regions sit outside the 24-province 240-hour transit zone: Tibet, Xinjiang, Qinghai, Gansu, Inner Mongolia, Ningxia, and Jilin. Some permitted provinces (such as Sichuan, Yunnan, and Guangxi) also limit stays to specific designated cities — inspect the [interactive 24-province transit map](/countries/#transit-zone-map) before booking."
     }
   ],
   "schema": {
@@ -95,10 +103,10 @@
       },
       {
         "@type": "SoftwareApplication",
-        "name": "ChinaTips Visa-Free Checker",
+        "name": "ChinaTips China Visa-Free & 240-Hour Transit Checker",
         "applicationCategory": "TravelApplication",
         "operatingSystem": "Web browser",
-        "description": "Checks whether a passport and route qualify for China visa-free entry or 240-hour visa-free transit and returns the applicable exemption, maximum stay in days, and the date the policy record was checked.",
+        "description": "Checks whether any of 194 ordinary passports and flight routes qualify for China 30-day visa-free entry or 240-hour visa-free transit across 65 open ports and 24 permitted provinces, dated to official notices.",
         "offers": {
           "@type": "Offer",
           "price": "0",

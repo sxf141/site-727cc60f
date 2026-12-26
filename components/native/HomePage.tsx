@@ -16,6 +16,28 @@ const DEFAULT_PASSPORT_BY_LOCALE: Record<string, string> = {
   ko: "south-korea",
 };
 
+const FEATURED_HOME_PASSPORTS = [
+  { slug: "united-states", label: "United States (240h transit)" },
+  { slug: "united-kingdom", label: "United Kingdom (30d)" },
+  { slug: "canada", label: "Canada (30d)" },
+  { slug: "australia", label: "Australia (30d)" },
+  { slug: "new-zealand", label: "New Zealand (30d)" },
+  { slug: "germany", label: "Germany (30d)" },
+  { slug: "france", label: "France (30d)" },
+  { slug: "japan", label: "Japan (30d)" },
+  { slug: "singapore", label: "Singapore (30d treaty)" },
+  { slug: "india", label: "India (visa rules)" },
+];
+
+const FEATURED_HOME_PORTS = [
+  { slug: "shanghai-pvg", label: "Shanghai Pudong (PVG)" },
+  { slug: "beijing-pek", label: "Beijing Capital (PEK)" },
+  { slug: "beijing-pkx", label: "Beijing Daxing (PKX)" },
+  { slug: "guangzhou-can", label: "Guangzhou Baiyun (CAN)" },
+  { slug: "hong-kong-west-kowloon", label: "Hong Kong West Kowloon HSR" },
+  { slug: "chengdu-tfu", label: "Chengdu Tianfu (TFU)" },
+];
+
 export function HomePage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language || "en");
   const spec = config.toolSpecs?.find((tool) => tool.id === "visa-checker");
@@ -65,8 +87,43 @@ export function HomePage({ content, config }: NativeRouteProps) {
           <ContentSections
             sections={content.sections}
             language={config.language}
-            extras={{ "policy-summary": <p><a href="/itineraries/10-day-china-itinerary/#passport-reference">Compare entry routes across all passports</a></p> }}
+            extras={{ "policy-summary": <p><a href="/countries/#transit-zone-map">Explore the interactive 24-province transit map &amp; passport directory</a></p> }}
           />
+          {(config.language || "en") === "en" ? (
+            <section className="container page-section" aria-labelledby="home-guides-hub">
+              <h2 id="home-guides-hub">Popular passport rules, 240-hour open ports &amp; arrival tools</h2>
+              <p className="fine">
+                Jump straight to a dedicated passport guide, 240-hour transit port walkthrough, or essential pre-departure tool.
+              </p>
+              <ul className="pseo-chip-grid" style={{ marginTop: "12px" }}>
+                {FEATURED_HOME_PASSPORTS.map((item) => (
+                  <li key={item.slug}>
+                    <a href={`/visa-free/${item.slug}/`}>{item.label}</a>
+                  </li>
+                ))}
+                {FEATURED_HOME_PORTS.map((port) => (
+                  <li key={port.slug}>
+                    <a href={`/ports/${port.slug}/`}>{port.label}</a>
+                  </li>
+                ))}
+                <li>
+                  <a href="/before-you-go/">Alipay, WeChat Pay &amp; allergy cards</a>
+                </li>
+                <li>
+                  <a href="/arrival-card/">NIA Digital Arrival Card guide</a>
+                </li>
+                <li>
+                  <a href="/trains/">12306 high-speed rail calculator</a>
+                </li>
+                <li>
+                  <a href="/budget/">China trip budget calculator</a>
+                </li>
+                <li>
+                  <a href="/countries/#transit-zone-map">24-province transit map →</a>
+                </li>
+              </ul>
+            </section>
+          ) : null}
           {plannerSpec ? (
             <section className="page-section planner-home" aria-labelledby="plan-home-title">
               <div className="container">

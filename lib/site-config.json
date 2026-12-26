@@ -1,6 +1,6 @@
 {
-  "title": "Where to Go in China & Visa-Free Entry Checker — ChinaTips",
-  "description": "Decide where to go in China and check 30-day visa-free entry or 240-hour transit rules by passport and route. Independent, no popup ads, and dated to official notices.",
+  "title": "China Visa-Free Checker (2026–2027): 30-Day & 240h Transit",
+  "description": "Check China 30-day visa-free entry and 240-hour visa-free transit rules across 194 passports, 65 open ports, and 24 permitted provinces. Dated to official notices.",
   "brandName": "ChinaTips",
   "domain": "chinatips.app",
   "language": "en",
@@ -210,8 +210,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Where to Go in China & Visa-Free Entry Checker — ChinaTips",
-      "description": "Decide where to go in China and check 30-day visa-free entry or 240-hour transit rules by passport and route. Independent, no popup ads, and dated to official notices.",
+      "title": "China Visa-Free Checker (2026–2027): 30-Day & 240h Transit",
+      "description": "Check China 30-day visa-free entry and 240-hour visa-free transit rules across 194 passports, 65 open ports, and 24 permitted provinces. Dated to official notices.",
       "index": true,
       "canonical": "/",
       "navLabel": "Visa Checker",
@@ -243,7 +243,7 @@
       "copyContractRef": "copy:7dfe04a1ecb74b1d00b1f96ae264f5297b1fecc1dc3cb145b112ecc9b3f12053",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-08"
+      "lastModified": "2026-12-26"
     },
     {
       "path": "/trip-planner/",
