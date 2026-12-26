@@ -285,13 +285,11 @@ export function VisaChecker({
       ? t.visaTransitCondition
       : covered?.note === "hainan"
         ? t.visaHainanCondition
-        : covered?.note === "uk-temporary"
-          ? t.visaUkTemporaryNote
-          : covered?.note === "russia-2027"
-            ? t.visaRussiaNote
-            : covered?.note === "mutual"
-              ? t.visaMutualNote
-              : "";
+        : covered?.note === "uk-passport"
+          ? t.visaUkPassportNote
+          : covered?.note === "mutual"
+            ? t.visaMutualNote
+            : "";
 
   const plannerHub = mode === "transit-240" && entryPortId && PORT_TO_HUB[entryPortId]
     ? `&hub=${PORT_TO_HUB[entryPortId]}`

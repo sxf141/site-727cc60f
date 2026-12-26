@@ -94,11 +94,17 @@ const browser = browserKind === "webkit" ? await webkit.launch() : await chromiu
   await page.waitForTimeout(650);
   expectText(await output.textContent(), ["not on the visa-free list", "25 November 2026"], "india honest answer");
 
-  await country.selectOption("united-kingdom");
   await mode.selectOption("direct-30");
-  await check.click();
-  await page.waitForTimeout(650);
-  expectText(await output.textContent(), ["30-day unilateral visa-free entry", "30 days", "British citizens"], "uk direct-30 covered (temporary regime, British citizens only)");
+  for (const [passport, extra] of [
+    ["united-kingdom", ["British citizens"]],
+    ["russia", []],
+    ["canada", []],
+  ]) {
+    await country.selectOption(passport);
+    await check.click();
+    await page.waitForTimeout(650);
+    expectText(await output.textContent(), ["30-day unilateral visa-free entry", "30 days", "31 December 2028", ...extra], `${passport} direct-30 policy expiry`);
+  }
 
   await country.selectOption("india");
   await mode.selectOption("transit-240");

@@ -15,7 +15,7 @@ const cases = [
   { id: "germany", mode: "transit-240", exemption: "240-hour visa-free transit", days: "10 days" },
   { id: "japan", mode: "hainan", exemption: "Hainan visa-free entry", days: "30 days" },
   { id: "singapore", mode: "direct-30", exemption: "Mutual visa-exemption agreement", days: "30 days per visit" },
-  { id: "canada", mode: "direct-30", exemption: "30-day unilateral visa-free entry", days: "30 days" },
+  { id: "canada", mode: "direct-30", exemption: "30-day unilateral visa-free entry", days: "30 days", expiry: "31 December 2028" },
   { id: "united-kingdom", mode: "transit-240", exemption: "240-hour visa-free transit", days: "10 days" },
   { id: "brazil", mode: "direct-30", exemption: "30-day unilateral visa-free entry", days: "30 days" },
   { id: "australia", mode: "direct-30", exemption: "30-day unilateral visa-free entry", days: "30 days" },
@@ -28,8 +28,8 @@ const cases = [
   { id: "spain", mode: "direct-30", exemption: "30-day unilateral visa-free entry", days: "30 days" },
   { id: "new-zealand", mode: "direct-30", exemption: "30-day unilateral visa-free entry", days: "30 days" },
   { id: "united-arab-emirates", mode: "direct-30", exemption: "Mutual visa-exemption agreement", days: "30 days per visit" },
-  { id: "russia", mode: "direct-30", exemption: "30-day unilateral visa-free entry", days: "30 days", note: "russia-2027" },
-  { id: "united-kingdom", mode: "direct-30", exemption: "30-day unilateral visa-free entry", days: "30 days", note: "uk-temporary" },
+  { id: "russia", mode: "direct-30", exemption: "30-day unilateral visa-free entry", days: "30 days", note: null, expiry: "31 December 2028" },
+  { id: "united-kingdom", mode: "direct-30", exemption: "30-day unilateral visa-free entry", days: "30 days", note: "uk-passport", expiry: "31 December 2028" },
   { id: "vietnam", mode: "transit-240", exemption: "240-hour visa-free transit", days: "10 days" },
   { id: "kenya", mode: "direct-30", honest: "not on the visa-free list" },
   { id: "", mode: "direct-30", error: "missing-country" },
@@ -61,8 +61,9 @@ for (const testCase of cases) {
       ["unilateral30", "mutual", "transit", "hainan"].includes(result.result) &&
       result.exemption === testCase.exemption &&
       result.days === testCase.days &&
-      (testCase.note ? result.note === testCase.note : true);
-    detail = `exemption=${result.exemption ?? "-"} days=${result.days ?? "-"} note=${result.note ?? "-"}`;
+      (!("note" in testCase) || result.note === testCase.note) &&
+      (!testCase.expiry || (result.result === "unilateral30" && result.expiry === testCase.expiry));
+    detail = `exemption=${result.exemption ?? "-"} days=${result.days ?? "-"} note=${result.note ?? "-"} expiry=${result.expiry ?? "-"}`;
   }
   logMeasure(`policy ${testCase.id || "(empty)"} + ${testCase.mode || "(empty)"}`, ok, detail, "acceptance + global coverage");
 }

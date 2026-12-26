@@ -13,7 +13,7 @@ const primary = {
   headerAction: "Check your passport",
   contactNavLink: "Contact",
   footerCredit: "ChinaTips · chinatips.app",
-  footerCheckedLine: "Policy records last checked 22 December 2026; unilateral 30-day waiver runs through 31 December 2028 (UK temporary notice through 31 December 2026).",
+  footerCheckedLine: "Policy records last checked 22 December 2026; the unilateral 30-day waiver for 49 countries, including the UK and Russia, runs through 31 December 2028.",
 
   // Visa Checker
   visaCountryLabel: "Passport country",
@@ -37,8 +37,7 @@ const primary = {
   visaNotice: "Unilateral 30-day waiver extended through 31 December 2028 (verify your exact passport notice before booking).",
   visaTransitCondition: "Needs a confirmed onward ticket to a third country or region (Hong Kong, Macau, and Taiwan qualify), entering and exiting via China's 65 open ports across 24 permitted provinces.",
   visaHainanCondition: "Covers Hainan Island only, entered directly from abroad.",
-  visaUkTemporaryNote: "Temporary unilateral measure for British citizens through 31 December 2026 — other British national passports still need a visa.",
-  visaRussiaNote: "Unilateral 30-day notice for ordinary Russian passports runs through 31 December 2027.",
+  visaUkPassportNote: "For British citizens travelling on an ordinary UK passport. If you hold a different type of British passport, confirm eligibility with the Chinese embassy before travelling.",
   visaMutualNote: "Your passport enters under a bilateral mutual-exemption treaty — no onward third-country ticket is required.",
   visaNotCoveredTitle: "No visa-free route for this mode",
   visaDirectNotCoveredBody: "{country} is not on the visa-free list for direct entry as of {date}. Check an eligible alternative below, or prepare a standard Chinese L tourist visa.",
