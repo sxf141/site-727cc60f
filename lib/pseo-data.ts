@@ -522,7 +522,10 @@ export function buildPassportRouteAndContent(slug: string): {
               : `Because ${countryLabel} is not on China's current visa-free lists, plan ahead for a standard L tourist visa:`,
           items: directCovered
             ? [
-                {
+                slug === "canada" ? {
+                  title: "Round trip · Vancouver → Shanghai → Vancouver",
+                  body: "**You don’t need to buy a ticket to a third destination** if you travel on an ordinary Canadian passport and meet the [tourism waiver conditions](https://ca.china-embassy.gov.cn/eng/zytz_0/202612/t20261202_12072086.htm) while the policy is in force. You can fly nonstop from Vancouver to Shanghai, spend seven days sightseeing and fly nonstop back to Vancouver. The same ticket fails the [240-hour transit test](https://en.nia.gov.cn/n147418/n147463/c183412/content.html) because the country on both sides of mainland China is Canada, not a third country or region. That doesn’t mean you need a visa. In the [passport checker](#check), Canada is preselected. Use the country that issued your passport, not the country you fly from. Choose **Direct entry (30-day waiver)** and click **Check my passport**. The result shows a 30-day maximum for eligible visits, so seven days of tourism fits within the limit. The [Foreign Ministry’s extension](https://cs.mfa.gov.cn/zyxx/202612/t20261201_12070696.html) runs through December 31, 2028.",
+                } : {
                   title: `Round trip · ${sampleOrigin} → Beijing / Shanghai → ${sampleOrigin}`,
                   body: `Covered under your 30-day entry rule (${direct.expiry ?? "check current notice"}). No third-country onward ticket is required.`,
                 },

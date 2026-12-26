@@ -53,12 +53,14 @@ const PORT_TO_HUB: Record<string, string> = {
 export function VisaChecker({
   spec,
   strings: t,
+  headingAfterForm = false,
   initialCountry,
   initialMode,
   initialPortId,
 }: {
   spec: ToolSpec;
   strings: UiStrings;
+  headingAfterForm?: boolean;
   initialCountry?: string;
   initialMode?: string;
   initialPortId?: string;
@@ -298,6 +300,13 @@ export function VisaChecker({
   const originLabel = TRANSIT_REGIONS.find((r) => r.value === originRegion)?.label.replace(/\s*\(.*\)$/, "") ?? "";
   const onwardLabel = TRANSIT_REGIONS.find((r) => r.value === onwardRegion)?.label.replace(/\s*\(.*\)$/, "") ?? "";
 
+  const heading = (
+      <div className="tool-window-head">
+        <h2>{spec.title}</h2>
+        <span className="fine">{PASSPORT_COUNTRIES.length} passports · checked {CHECKED_AT_DISPLAY}</span>
+      </div>
+  );
+
   return (
     <section
       className="tool-card"
@@ -307,10 +316,7 @@ export function VisaChecker({
       data-state={state}
       aria-label={spec.title}
     >
-      <div className="tool-window-head">
-        <h2>{spec.title}</h2>
-        <span className="fine">{PASSPORT_COUNTRIES.length} passports · checked {CHECKED_AT_DISPLAY}</span>
-      </div>
+      {!headingAfterForm && heading}
       <form
         noValidate
         onSubmit={(event) => {
@@ -536,6 +542,7 @@ export function VisaChecker({
           </button>
         </div>
       </form>
+      {headingAfterForm && heading}
 
       <div data-tool-output id="cvf-output">
         {state === "idle" ? <p className="tool-hint">{t.visaEmptyHint}</p> : null}

@@ -16,7 +16,7 @@ import {
 const HOTEL_STORAGE_KEY = "chinatips.hotelCard.v1";
 
 type FullscreenCard = {
-  badge: string;
+  badge: React.ReactNode;
   zh: string;
   subZh?: string;
   pinyin?: string;
@@ -89,7 +89,7 @@ export function SurvivalCardsTool() {
       await navigator.clipboard.writeText(combinedDietary.plainText);
       setCopiedMsg("Copied Chinese + English dietary text.");
     } catch {
-      setCopiedMsg("Copy failed — tap Show Full-Screen instead.");
+      setCopiedMsg("Copy failed — try again or show Chinese full-screen instead.");
     }
   }
 
@@ -126,29 +126,26 @@ export function SurvivalCardsTool() {
 
           {combinedDietary ? (
             <div className="dietary-preview">
-              <div className="bilingual-zh" lang="zh-Hans">
-                {combinedDietary.headerZh}
-              </div>
-              <ul className="dietary-zh-list" lang="zh-Hans">
+              <p className="fine">{combinedDietary.headerEn}</p>
+              <ul>
                 {combinedDietary.items.map((item) => (
-                  <li key={item.id}>{item.zh}</li>
+                  <li key={item.id}>{item.en}</li>
                 ))}
               </ul>
-              <p className="fine">{combinedDietary.headerEn}</p>
               <div className="share-row">
                 <button
                   type="button"
                   className="btn btn-primary"
                   onClick={() =>
                     setFullscreen({
-                      badge: combinedDietary.hasAllergy ? "FOOD ALLERGY / 食物过敏" : "DIETARY / 饮食要求",
+                      badge: combinedDietary.hasAllergy ? <>FOOD ALLERGY / <span lang="zh">食物过敏</span></> : <>DIETARY / <span lang="zh">饮食要求</span></>,
                       zh: combinedDietary.headerZh,
                       en: combinedDietary.headerEn,
                       bullets: combinedDietary.items.map((i) => ({ zh: i.zh, en: i.en })),
                     })
                   }
                 >
-                  Show full-screen to waiter
+                  Show Chinese full-screen to waiter
                 </button>
                 <button type="button" className="btn-quiet" onClick={copyDietary}>
                   Copy bilingual text
@@ -176,7 +173,7 @@ export function SurvivalCardsTool() {
               <input
                 id="ct-hotel-name"
                 type="text"
-                placeholder="e.g. 北京王府井希尔顿酒店 / Hilton Beijing Wangfujing"
+                placeholder="e.g. Hilton Beijing Wangfujing"
                 value={hotelName}
                 onChange={(e) => saveHotel(e.target.value, hotelAddress)}
               />
@@ -188,7 +185,7 @@ export function SurvivalCardsTool() {
               <input
                 id="ct-hotel-addr"
                 type="text"
-                placeholder="e.g. 北京市东城区王府井东街8号"
+                placeholder="e.g. 8 Wangfujing East Street, Beijing"
                 value={hotelAddress}
                 onChange={(e) => saveHotel(hotelName, e.target.value)}
               />
@@ -196,20 +193,18 @@ export function SurvivalCardsTool() {
           </div>
           {customTaxi ? (
             <div className="dietary-preview">
-              <div className="bilingual-zh" lang="zh-Hans">
-                {customTaxi.headerZh}
-              </div>
-              <div className="bilingual-zh" style={{ fontSize: "1.45rem" }}>
+              <p className="fine">{customTaxi.headerEn}</p>
+              <div lang={/\p{Script=Han}/u.test(customTaxi.destination) ? "zh" : "en"} className="bilingual-zh" style={{ fontSize: "1.45rem" }}>
                 {customTaxi.destination}
               </div>
-              {customTaxi.address ? <div className="bilingual-en">{customTaxi.address}</div> : null}
+              {customTaxi.address ? <div lang={/\p{Script=Han}/u.test(customTaxi.address) ? "zh" : "en"} className="bilingual-en">{customTaxi.address}</div> : null}
               <div className="share-row">
                 <button
                   type="button"
                   className="btn btn-primary"
                   onClick={() =>
                     setFullscreen({
-                      badge: "TAXI CARD / 打车卡",
+                      badge: <>TAXI CARD / <span lang="zh">打车卡</span></>,
                       zh: customTaxi.headerZh,
                       subZh: [customTaxi.destination, customTaxi.address].filter(Boolean).join("\n"),
                       pinyin: customTaxi.headerPinyin,
@@ -217,7 +212,7 @@ export function SurvivalCardsTool() {
                     })
                   }
                 >
-                  Show full-screen to taxi driver
+                  Show Chinese full-screen to taxi driver
                 </button>
               </div>
             </div>
@@ -231,11 +226,7 @@ export function SurvivalCardsTool() {
             {QUICK_SURVIVAL_CARDS.map((card) => (
               <div className="bilingual-card" key={card.id}>
                 <span className="pseo-badge pseo-badge--transit">{card.category}</span>
-                <div className="bilingual-zh" lang="zh-Hans">
-                  {card.zh}
-                </div>
                 <div className="bilingual-en">{card.en}</div>
-                <div className="fine">{card.pinyin}</div>
                 <button
                   type="button"
                   className="btn-quiet"
@@ -249,7 +240,7 @@ export function SurvivalCardsTool() {
                     })
                   }
                 >
-                  Full-screen card
+                  Show Chinese full-screen
                 </button>
               </div>
             ))}
@@ -279,16 +270,16 @@ export function SurvivalCardsTool() {
                 Close (Esc)
               </button>
             </div>
-            <div className="flashcard-zh" lang="zh-Hans">
+            <div className="flashcard-zh" lang="zh">
               {fullscreen.zh}
             </div>
             {fullscreen.subZh ? (
-              <div className="flashcard-subzh" lang="zh-Hans">
+              <div className="flashcard-subzh" lang={/\p{Script=Han}/u.test(fullscreen.subZh) ? "zh" : "en"}>
                 {fullscreen.subZh}
               </div>
             ) : null}
             {fullscreen.bullets?.length ? (
-              <ul className="flashcard-bullets" lang="zh-Hans">
+              <ul className="flashcard-bullets" lang="zh">
                 {fullscreen.bullets.map((b) => (
                   <li key={b.zh}>{b.zh}</li>
                 ))}

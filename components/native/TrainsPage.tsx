@@ -25,7 +25,18 @@ export function TrainsPage({ content, config, route }: NativeRouteProps) {
             </div>
           </header>
           <TrainsTool />
-          <ContentSections sections={content.sections} language={config.language} />
+          <ContentSections
+            sections={content.sections}
+            language={config.language}
+            extras={{
+              "12306-foreigner-tips": (
+                <details>
+                  <summary className="btn-quiet">Show Chinese term for the 12306 waitlist</summary>
+                  <p>Look for <strong lang="zh">候补</strong> (hòubǔ) on 12306.</p>
+                </details>
+              ),
+            }}
+          />
           <FaqList faq={content.faq} language={config.language} centred />
         </main>
         <UpdatedLine config={config} />
