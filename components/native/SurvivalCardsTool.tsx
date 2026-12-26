@@ -173,7 +173,7 @@ export function SurvivalCardsTool() {
               <input
                 id="ct-hotel-name"
                 type="text"
-                placeholder="e.g. Hilton Beijing Wangfujing"
+                placeholder="e.g. Hilton Beijing"
                 value={hotelName}
                 onChange={(e) => saveHotel(e.target.value, hotelAddress)}
               />
@@ -185,7 +185,7 @@ export function SurvivalCardsTool() {
               <input
                 id="ct-hotel-addr"
                 type="text"
-                placeholder="e.g. 8 Wangfujing East Street, Beijing"
+                placeholder="e.g. 8 Wangfujing East St"
                 value={hotelAddress}
                 onChange={(e) => saveHotel(hotelName, e.target.value)}
               />

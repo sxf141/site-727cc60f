@@ -80,7 +80,7 @@ export function PolicyQuickTable({
             <input
               id="cvf-quick-country"
               type="text"
-              placeholder="Type a country name (e.g. Spain, South Korea, India…)"
+              placeholder="e.g. Spain or India"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
             />
