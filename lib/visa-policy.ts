@@ -10,6 +10,7 @@ import {
   UK_EXPIRY_DISPLAY,
   RUSSIA_EXPIRY_DISPLAY,
   PASSPORT_COUNTRIES,
+  TRANSIT_NIA_SOURCE,
   TRANSIT_REGIONS,
   TRANSIT_OPEN_PORTS,
   TRANSIT_PROVINCE_ZONES,
@@ -40,6 +41,7 @@ export type TransitProvinceZone = {
   label: string;
   allowed: boolean;
   note: string;
+  cities?: readonly string[];
 };
 
 export type TransitWindow = {
@@ -77,6 +79,7 @@ export function validateTransitRoute(input: {
   entryPortId: string;
   exitPortId?: string;
   plannedProvince?: string;
+  plannedCity?: string;
   onwardRegion: string;
   arrivalDate?: string;
 }): TransitRouteResult {
@@ -95,6 +98,7 @@ export {
   UK_EXPIRY_DISPLAY,
   RUSSIA_EXPIRY_DISPLAY,
   PASSPORT_COUNTRIES,
+  TRANSIT_NIA_SOURCE,
   TRANSIT_REGIONS,
   TRANSIT_OPEN_PORTS,
   TRANSIT_PROVINCE_ZONES,

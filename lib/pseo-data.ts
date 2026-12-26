@@ -675,7 +675,7 @@ export function buildPortRouteAndContent(slug: string): {
     title,
     description,
     h1: `${port.name} (${port.code}): 240-hour visa-free transit guide`,
-    heroText: `${port.name} is an official National Immigration Administration open port in ${port.province}. Eligible 57-country passport holders can stay up to 240 hours (10 days) and travel across China's 24 permitted provinces with a confirmed onward ticket to a third country or region.`,
+    heroText: `${port.name} is an official National Immigration Administration open port in ${port.province}. Eligible 57-country passport holders can stay up to 240 hours (10 days) and travel only within designated areas of China's 24 participating regions with a confirmed onward ticket to a third country or region.`,
     ctas: [
       { label: `Plan a trip starting in ${port.city}`, href: `/trip-planner/?days=10&hub=${port.plannerHub}`, primary: true },
       { label: "Arrival Readiness Kit", href: "/before-you-go/", primary: false },
@@ -722,7 +722,7 @@ export function buildPortRouteAndContent(slug: string): {
     faq: [
       {
         question: `Can I enter at ${port.name} (${port.code}) and depart from another Chinese city?`,
-        answer: "Yes. Under China's 240-hour visa-free transit rules, eligible travelers may cross provincial boundaries across the 24 permitted provinces and exit from any of the 65 open ports, provided their onward ticket goes to a third country or region within 240 hours.",
+        answer: "Yes. Under China's 240-hour visa-free transit rules, eligible travelers may cross provincial boundaries only within the designated stay areas and exit through a port permitted for their itinerary, provided their onward ticket goes to a third country or region within 240 hours.",
       },
       {
         question: `How long does the 240-hour transit counter take at ${port.code}?`,
