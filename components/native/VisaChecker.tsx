@@ -12,6 +12,7 @@ import {
   CHECKED_AT_DISPLAY,
   CHECKED_AT_ISO,
   PASSPORT_COUNTRIES,
+  TRANSIT_NIA_SOURCE,
   TRANSIT_OPEN_PORTS,
   TRANSIT_PROVINCE_ZONES,
   TRANSIT_REGIONS,
@@ -84,9 +85,10 @@ export function VisaChecker({
 
   // 240-hour transit route validator fields (revealed when mode === "transit-240")
   const [originRegion, setOriginRegion] = useState("");
-  const [entryPortId, setEntryPortId] = useState(initialPortId || "PVG");
+  const [entryPortId, setEntryPortId] = useState(initialPortId || "");
   const [exitPortId, setExitPortId] = useState("");
   const [plannedProvince, setPlannedProvince] = useState("");
+  const [plannedCity, setPlannedCity] = useState("");
   const [onwardRegion, setOnwardRegion] = useState("");
   const [arrivalDate, setArrivalDate] = useState("");
 
@@ -137,6 +139,9 @@ export function VisaChecker({
     const selected = TRANSIT_OPEN_PORTS.find((p) => p.id === exitPortId);
     return selected ? [selected] : [];
   }, [hydrated, exitPortId]);
+
+  const selectedProvince = TRANSIT_PROVINCE_ZONES.find((zone) => zone.value === plannedProvince);
+  const stayCities = selectedProvince && "cities" in selectedProvince ? selectedProvince.cities : null;
 
   const visibleProvinces = useMemo(() => {
     if (hydrated) return TRANSIT_PROVINCE_ZONES;
@@ -243,6 +248,7 @@ export function VisaChecker({
             entryPortId,
             exitPortId,
             plannedProvince,
+            plannedCity,
             onwardRegion,
             arrivalDate,
           })
@@ -278,7 +284,12 @@ export function VisaChecker({
 
   const covered = state === "success" && outcome?.kind === "covered" ? outcome : null;
   const noRoute = state === "success" && outcome?.kind === "no-route" ? outcome : null;
+  const transitReason = covered?.transitCheck?.reason;
   const transitInvalid = covered?.transitCheck?.status === "invalid";
+  const transitIncomplete = covered?.transitCheck?.status === "incomplete";
+  const transitInvalidTitle = transitReason === "province-outside-zone" || transitReason === "city-outside-zone"
+    ? "Planned stay outside the permitted area"
+    : transitReason === "entry-port-not-listed" ? "Entry port not on the 240-hour list" : t.transitRoundTripTitle;
   const daysNumber = covered ? (covered.days.match(/\d+/) ?? ["30"])[0] : "30";
   const perVisit = covered ? covered.days.includes("per visit") : false;
 
@@ -461,6 +472,7 @@ export function VisaChecker({
                     }}
                   >
                     <option value="">{t.transitPortPlaceholder}</option>
+                    <option value="other-entry">My entry port is not listed…</option>
                     {visibleEntryPorts.map((port) => (
                       <option key={port.id} value={port.id}>
                         {port.label}
@@ -482,7 +494,8 @@ export function VisaChecker({
                       resetAnswer();
                     }}
                   >
-                    <option value="">Same as entry or any open port…</option>
+                    <option value="">Not selected (exit won’t be checked)…</option>
+                    <option value="other-exit">My exit port is not listed…</option>
                     {visibleExitPorts.map((port) => (
                       <option key={port.id} value={port.id}>
                         {port.label}
@@ -501,6 +514,7 @@ export function VisaChecker({
                     value={plannedProvince}
                     onChange={(event) => {
                       setPlannedProvince(event.target.value);
+                      setPlannedCity("");
                       resetAnswer();
                     }}
                   >
@@ -513,6 +527,21 @@ export function VisaChecker({
                   </select>
                 </div>
               </div>
+              {stayCities ? (
+                <div>
+                  <label className="field-label" htmlFor="cvf-city">Planned city or prefecture</label>
+                  <div className="select-wrap">
+                    <select id="cvf-city" value={plannedCity} onChange={(event) => {
+                      setPlannedCity(event.target.value);
+                      resetAnswer();
+                    }}>
+                      <option value="">Choose the actual stay area…</option>
+                      {stayCities.map((city) => <option key={city} value={city}>{city}</option>)}
+                      <option value="not-listed">Not on this list</option>
+                    </select>
+                  </div>
+                </div>
+              ) : null}
               <div>
                 <label className="field-label" htmlFor="cvf-arrival-date">
                   {t.transitArrivalDateLabel}
@@ -528,6 +557,7 @@ export function VisaChecker({
                 />
               </div>
             </div>
+            <p className="fine">Check every stop against the <a href={TRANSIT_NIA_SOURCE}>official NIA port and stay-area list</a>. Some provinces allow only listed cities or prefectures.</p>
           </fieldset>
         ) : null}
 
@@ -559,7 +589,7 @@ export function VisaChecker({
               verdict="ROUTE"
               sub="INVALID"
               rim={`CHINATIPS · ${CHECKED_AT_DISPLAY.toUpperCase()}`}
-              label={`${countryLabel}: 240-hour transit route invalid (round trip)`}
+              label={`${countryLabel}: ${transitInvalidTitle}`}
             />
             <div className="answer-body">
               <p className="answer-lead">
@@ -567,16 +597,12 @@ export function VisaChecker({
                   ? covered.transitCheck.provinceZone?.label
                   : `${originLabel} → ${covered.transitCheck?.port?.city ?? "China"} → ${onwardLabel}`}
               </p>
-              <h3>
-                {covered.transitCheck?.reason === "province-outside-zone"
-                  ? "Province outside 240-hour permitted zone"
-                  : t.transitRoundTripTitle}
-              </h3>
+              <h3>{transitInvalidTitle}</h3>
               <p className="answer-note">{covered.transitCheck?.summary}</p>
               <p className="fine">
-                {covered.transitCheck?.reason === "province-outside-zone"
-                  ? "Stick to the 24 participating provinces under 240-hour transit, or apply for a standard Chinese L visa (or check 30-day direct visa-free eligibility)."
-                  : t.transitRoundTripFix}
+                {transitReason === "round-trip" ? t.transitRoundTripFix : (
+                  <a href={TRANSIT_NIA_SOURCE}>See officially listed ports and stay areas</a>
+                )}
               </p>
               <div className="answer-actions">
                 <a className="btn-quiet" href="/how-we-verify/#transit-ticket-check">
@@ -631,19 +657,21 @@ export function VisaChecker({
               </dl>
               {covered.transitCheck?.status === "valid" ? (
                 <p className="answer-note answer-note--ok">
-                  ✓ Route confirmed ({originLabel} → {covered.transitCheck.port?.city ?? "China"} → {onwardLabel}).{" "}
+                  ✓ Third-country route check passed ({originLabel} → {covered.transitCheck.port?.city ?? "China"} → {onwardLabel}).{" "}
                   {covered.transitCheck.summary}
                 </p>
               ) : null}
               {covered.transitCheck?.status === "incomplete" ? (
-                <p className="answer-note">{covered.transitCheck.summary}</p>
+                <p className="answer-note"><strong>Route not yet verified.</strong> {covered.transitCheck.summary}</p>
               ) : null}
               {noteText ? <p className="answer-note">{noteText}</p> : null}
               <p className="fine">{t.visaConditions}</p>
               <div className="answer-actions">
-                <a className="btn-quiet" href={`/trip-planner/?days=${daysNumber}${plannerHub}`}>
-                  {t.visaPlannerHandOff}
-                </a>
+                {!transitIncomplete ? (
+                  <a className="btn-quiet" href={`/trip-planner/?days=${daysNumber}${plannerHub}`}>
+                    {t.visaPlannerHandOff}
+                  </a>
+                ) : null}
                 <a className="btn-quiet" href="/before-you-go/">
                   Set up Alipay / WeChat Pay
                 </a>
