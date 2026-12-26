@@ -48,7 +48,7 @@ export function TripPlannerPage({ route, content, config }: NativeRouteProps) {
             <div className="hero-tool">{spec ? <TripPlannerTool spec={spec} strings={t} /> : null}</div>
             <div className="hero-lede">
               <p className="lede">{renderInline(content.heroText, "hero")}</p>
-              <p className="fine">{t.plannerPrivacyLine}</p>
+              <p className="fine">{(config.language || "en") === "en" ? "Drafted in your browser." : t.plannerPrivacyLine}</p>
             </div>
           </section>
           <ContentSections sections={content.sections} extras={extras} language={config.language} />

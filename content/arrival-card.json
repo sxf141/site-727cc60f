@@ -1,6 +1,6 @@
 {
   "title": "China Digital Arrival Card Guide for Foreigners (NIA Online & 240h Transit) — ChinaTips",
-  "description": "Free official NIA Digital Arrival Card links (s.nia.gov.cn & NIA 12367), 5-step passport OCR walkthrough, QR receipt screenshot guide, and all 8 official exemptions.",
+  "description": "Free official NIA Digital Arrival Card links (s.nia.gov.cn & NIA 12367), 5-step passport OCR walkthrough, QR receipt screenshot guide, and the seven official exemptions.",
   "h1": "China digital arrival card for foreigners: official online guide",
   "heroText": "China's National Immigration Administration (NIA) now provides a **100% free** national online Digital Arrival Card portal ahead of immigration. Pre-fill it before boarding, save the QR receipt screenshot offline, and never pay third-party lookalike websites.",
   "ctas": [
@@ -12,7 +12,7 @@
     {
       "id": "official-channels",
       "title": "Official free NIA channels (beware paid lookalike sites)",
-      "body": "The China Digital Arrival Card is an **entry declaration form, not a visa**, and is **100% free** on official National Immigration Administration channels. Ignore third-party commercial sites charging service fees.\n\n- **Official Mobile Web Portal:** [s.nia.gov.cn/ArrivalCardFillingPhone/](https://s.nia.gov.cn/ArrivalCardFillingPhone/)\n- **Official Desktop Web Portal:** [s.nia.gov.cn/ArrivalCardFillingPC/](https://s.nia.gov.cn/ArrivalCardFillingPC/)\n- **Official Mobile App & Mini-Programs:** Search **NIA 12367** on iOS/Android app stores or inside **WeChat** and **Alipay**.\n- **On-site fallback:** If you cannot pre-file before flying, scan the NIA QR posters in the arrival hall, use a self-service kiosk, or complete a traditional paper card at the desk.",
+      "body": "The China Digital Arrival Card is an **entry declaration form, not a visa**, and is **100% free** on official National Immigration Administration channels. Ignore third-party commercial sites charging service fees.\n\n- **Official web portal:** Open the form on [mobile](https://s.nia.gov.cn/ArrivalCardFillingPhone/) or [desktop](https://s.nia.gov.cn/ArrivalCardFillingPC/).\n- **Official Mobile App & Mini-Programs:** Search **NIA 12367** on iOS/Android app stores or inside **WeChat** and **Alipay**.\n- **On-site fallback:** If you cannot pre-file before flying, scan the NIA QR posters in the arrival hall, use a self-service kiosk, or complete a traditional paper card at the desk.",
       "table": {
         "caption": "Match the arrival form to your entry route",
         "columns": ["Entry route", "Form required", "Where to submit"],
@@ -66,7 +66,7 @@
     },
     {
       "id": "exemptions",
-      "title": "Who is exempt from filling out the Digital Arrival Card? (8 official NIA categories)",
+      "title": "Who is exempt from filling out the Digital Arrival Card?",
       "body": "Most short-term foreign tourists, business visitors, and 240-hour transit travelers leaving the airport must complete the declaration. The [National Immigration Administration notice](https://www.nia.gov.cn/n794014/n1050181/n1050489/c1751080/content.html) lists seven situations in which foreign travelers do not need to complete the arrival card:",
       "table": {
         "caption": "Official NIA Digital Arrival Card exemption categories",

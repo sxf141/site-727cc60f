@@ -31,7 +31,7 @@
         },
         {
           "title": "Share the draft as a link",
-          "body": "The link can include your start date and custom city order. Use the no-date option if you do not want to share your start date."
+          "body": "Use the no-date option if you do not want to share your start date."
         }
       ]
     },
@@ -144,11 +144,11 @@
     },
     {
       "question": "Who made this planner?",
-      "answer": "ChinaTips is an independent, ad-free site run by its owner. The planner exists because the visa-free check already knows your days, so drafting the trip should cost one click more, not a tour quote. If a draft looks wrong, tell us on the [contact page](/contact/)."
+      "answer": "ChinaTips is an independent site run by its owner with zero popup ads. The planner exists because the visa-free check already knows your days, so drafting the trip should cost one click more, not a tour quote. If a draft looks wrong, tell us on the [contact page](/contact/)."
     },
     {
       "question": "What does the share link carry?",
-      "answer": "The link includes trip length, entry hub and focus (or your custom city order), and the start date if you entered one. The full link appears under the draft. Choose Copy without start date to share the route without the exact date."
+      "answer": "The full link and a summary of what it includes appear under the draft. Choose Copy without start date to share the route without the exact date."
     }
   ],
   "schema": {

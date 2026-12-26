@@ -41,7 +41,10 @@ measure(
   "arrival-card official channels, paper fallback and seven exemption categories",
   Boolean(hasMobilePortal && hasPcPortal && hasMiniProgram && hasPaperFallback && hasOfficialNotice
     && JSON.stringify(actualCategories) === JSON.stringify(officialCategories)
-    && exemptionSection.body.includes("seven situations")),
+    && exemptionSection.body.includes("seven situations")
+    && exemptionSection.title === "Who is exempt from filling out the Digital Arrival Card?"
+    && arrivalCard.description.includes("the seven official exemptions")
+    && !/\b8 official\b/i.test(arrivalRaw)),
   `exemptions=${actualCategories.length}, paper fallback=${hasPaperFallback}`,
   "P4-1 official source and exact category identities",
 );
