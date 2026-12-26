@@ -1,8 +1,8 @@
 {
   "title": "Privacy Policy — ChinaTips",
-  "description": "ChinaTips runs without accounts or sign-in. This page explains what the site keeps: your contact form message, and nothing else.",
+  "description": "ChinaTips runs without accounts or sign-in. This page explains what data the site keeps, how browser storage works, and how Google AdSense and analytics use cookies.",
   "h1": "Privacy policy",
-  "heroText": "ChinaTips has no accounts and no sign-in. Using the eligibility checker and the trip planner sends nothing about you to a server profile: you pick a passport country and an entry mode, and the answer and your day-by-day draft are built for you on the spot. Google sign-in is not set up yet on this site, and nothing on it depends on it.",
+  "heroText": "ChinaTips has no accounts and no sign-in. Using the eligibility checker and the trip planner sends nothing about you to a server profile: you pick a passport country and an entry mode, and the answer and your day-by-day draft are built for you in your browser.",
   "ctas": [
     {
       "label": "Send a privacy request",
@@ -14,28 +14,31 @@
     {
       "id": "what-we-keep",
       "title": "What the site keeps",
-      "body": "The only personal data this site holds is a message you choose to send through the contact form. It is kept so the owner can read and answer it.",
+      "body": "ChinaTips does not require registration. Personal details are stored on our server only when you explicitly submit a form.",
       "items": [
         {
           "title": "Contact form messages",
           "body": "Your message text and reply address are kept only to answer you. Ask for deletion in the same form and the message is removed and confirmed by reply."
         },
         {
-          "title": "Everything else",
-          "body": "The checker and trip planner do not ask for your name, email or passport number. If you enter an optional start date or custom cities, those details are included in the full share link and can be read by anyone who receives it. You can copy a link without the start date."
+          "title": "Optional policy-change email alerts",
+          "body": "If you opt into a passport policy alert, your email address and selected country are stored solely to send a notice if official China entry rules change. Request removal anytime via the contact form."
+        },
+        {
+          "title": "Local browser storage only",
+          "body": "Your Arrival Readiness checklist progress and custom hotel taxi card are stored privately in your own browser's localStorage so they work offline. They are never uploaded to ChinaTips servers. If you share a Trip Planner link with an optional start date or custom cities, those parameters appear in the URL you share."
         }
       ]
     },
     {
+      "id": "advertising-and-cookies",
+      "title": "Advertising (Google AdSense) and cookies",
+      "body": "To keep ChinaTips free without paywalls or intrusive popups, this site may display restrained ads served by Google AdSense.\n\n- Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites.\n- Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to ChinaTips and/or other sites on the Internet.\n- You may opt out of personalized advertising at any time by visiting [Google Ads Settings](https://adssettings.google.com/) or learn more at [How Google uses information from sites that use our services](https://policies.google.com/technologies/partner-sites).\n- Visitors in the European Economic Area (EEA), the UK, and Switzerland can manage advertising consent preferences directly through our consent prompt."
+    },
+    {
       "id": "third-parties",
-      "title": "Third parties",
-      "body": "This site sells nothing, so it runs no payment processor and no advertising or analytics scripts beyond what serving the pages needs. Policy records come from published official sources; checking them sends no personal data.",
-      "items": [
-        {
-          "title": "Your travel plans stay yours",
-          "body": "We never sell, rent, or share contact messages. There is no mailing list and no newsletter to unsubscribe from, because the site never asks for an address outside the contact form."
-        }
-      ]
+      "title": "Analytics and external links",
+      "body": "ChinaTips uses privacy-conscious measurement tools (Google Analytics, Microsoft Clarity, Cloudflare Web Analytics, and Plausible) to understand page performance and fix broken tools. We never sell or rent contact messages or alert emails. Official embassy and NIA links open external government websites governed by their own privacy policies."
     },
     {
       "id": "changes",

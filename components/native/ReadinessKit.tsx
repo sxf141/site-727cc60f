@@ -157,7 +157,7 @@ export function ReadinessKit() {
         <div className="tool-card">
           <div className="tool-window-head">
             <h2 id="conn-title">eSIM vs. VPN for China: 3-question recommender</h2>
-            <span className="fine">Runs in your browser · ad-free</span>
+            <span className="fine">Runs in your browser · no popup ads</span>
           </div>
           <p className="fine">
             Standard Google, WhatsApp, Instagram, and Gmail connections are blocked on mainland Chinese networks. Answer three questions to see the cleanest setup for your phone.
@@ -277,7 +277,7 @@ export function ReadinessKit() {
               </table>
             </figure>
             <p className="fine" style={{ marginTop: "8px" }}>
-              Independent editorial reference — ChinaTips never runs display or popup ads. Always confirm your phone is carrier-unlocked before buying an eSIM.
+              Independent editorial reference — ChinaTips never runs popup or intrusive interstitial ads. Always confirm your phone is carrier-unlocked before buying an eSIM.
             </p>
           </details>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-// The site's measurement. Reads lib/site-config.json (key analyticsTags) and
+// AdSense reads the page's publisher meta. Measurement reads lib/site-config.json (key analyticsTags) and
 // appends each connected vendor's tag to document.head on the production
 // build only — a preview never carries the tags.
 //
@@ -50,6 +50,12 @@ export default function AnalyticsTags() {
   useEffect(() => {
     // Only the production build carries the vendor tags.
     if (isPreviewDeployment()) return;
+
+    const publisher = document.querySelector<HTMLMetaElement>('meta[name="google-adsense-account"]')?.content;
+    const loader = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js";
+    if (publisher && !document.querySelector(`script[src^="${loader}"]`)) {
+      appendScript("adsense", `${loader}?client=${encodeURIComponent(publisher)}`, { crossorigin: "anonymous" }, false);
+    }
 
     const tags = (siteConfig.analyticsTags ?? {}) as AnalyticsTags;
 
