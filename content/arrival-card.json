@@ -12,7 +12,7 @@
     {
       "id": "official-channels",
       "title": "Official free NIA channels (beware paid lookalike sites)",
-      "body": "The China Digital Arrival Card is an **entry declaration form, not a visa**, and is **100% free** on official National Immigration Administration channels. Ignore third-party commercial sites charging service fees.\n\n- **Official Mobile Web Portal:** [s.nia.gov.cn/ArrivalCardFillingPhone/](https://s.nia.gov.cn/ArrivalCardFillingPhone/)\n- **Official Desktop Web Portal:** [s.nia.gov.cn/ArrivalCardFillingPC/](https://s.nia.gov.cn/ArrivalCardFillingPC/)\n- **Official Mobile App & Mini-Programs:** Search **NIA 12367** on iOS/Android app stores or inside **WeChat** and **Alipay**.\n- **On-site fallback:** If you cannot pre-file before flying, scan the NIA QR posters in the arrival hall, use a self-service kiosk, or complete a traditional paper card at the desk.",
+      "body": "The China Digital Arrival Card is an **entry declaration form, not a visa**, and is **100% free** on official National Immigration Administration channels. Ignore third-party commercial sites charging service fees.\n\n- **Official web portal:** Open the form on [mobile](https://s.nia.gov.cn/ArrivalCardFillingPhone/) or [desktop](https://s.nia.gov.cn/ArrivalCardFillingPC/).\n- **Official Mobile App & Mini-Programs:** Search **NIA 12367** on iOS/Android app stores or inside **WeChat** and **Alipay**.\n- **On-site fallback:** If you cannot pre-file before flying, scan the NIA QR posters in the arrival hall, use a self-service kiosk, or complete a traditional paper card at the desk.",
       "table": {
         "caption": "Match the arrival form to your entry route",
         "columns": ["Entry route", "Form required", "Where to submit"],
