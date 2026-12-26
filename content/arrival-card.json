@@ -67,7 +67,7 @@
     {
       "id": "exemptions",
       "title": "Who is exempt from filling out the Digital Arrival Card? (8 official NIA categories)",
-      "body": "Most short-term foreign tourists, business visitors, and 240-hour transit travelers leaving the airport must complete the declaration. Under official NIA rules, you are exempt only if you fall into one of these 8 categories:",
+      "body": "Most short-term foreign tourists, business visitors, and 240-hour transit travelers leaving the airport must complete the declaration. The [National Immigration Administration notice](https://www.nia.gov.cn/n794014/n1050181/n1050489/c1751080/content.html) lists seven situations in which foreign travelers do not need to complete the arrival card:",
       "table": {
         "caption": "Official NIA Digital Arrival Card exemption categories",
         "columns": ["Category", "Who qualifies for exemption"],
@@ -75,11 +75,10 @@
           { "cells": ["1. Permanent Residents", "Holders of a valid Foreign Permanent Resident ID Card of the PRC."] },
           { "cells": ["2. HK/Macau Non-Chinese Permit", "Holders of a valid Mainland Travel Permit for Hong Kong and Macao Residents (Non-Chinese Citizens)."] },
           { "cells": ["3. Group Visa / Group Visa-Free", "Foreign tour group members entering under group visas or group visa-free policies."] },
-          { "cells": ["4. 24h Airside Direct Transit", "Transit passengers staying strictly inside the port's restricted airside transit zone without clearing immigration."] },
+          { "cells": ["4. 24h Direct Transit", "Passengers on 24-hour direct transit who do not leave the port’s restricted area."] },
           { "cells": ["5. Same-Ship Cruise Passengers", "Cruise visitors who enter and exit mainland China aboard the same cruise vessel."] },
           { "cells": ["6. E-Channel Users", "Eligible travelers cleared to use automated E-channel fast-track immigration lanes."] },
-          { "cells": ["7. Cross-Border Crew", "Foreign crew members, drivers, and staff operating cross-border transport vehicles."] },
-          { "cells": ["8. Centralized Submission", "Individuals covered by approved centralized entry/exit document submission."] }
+          { "cells": ["7. Cross-Border Crew", "Foreign crew or employees of transport services entering or leaving China."] }
         ]
       }
     },

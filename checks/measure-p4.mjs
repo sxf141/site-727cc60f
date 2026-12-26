@@ -1,5 +1,5 @@
 // Verifies P4-1 & P4-2 deliverables:
-// 1) Official NIA Digital Arrival Card portal URLs & 8 exemption categories in content/arrival-card.json.
+// 1) Official NIA Digital Arrival Card portal URLs & seven official exemption categories in content/arrival-card.json.
 // 2) All 31 mainland regions (24 permitted + 7 restricted) present in TRANSIT_PROVINCE_ZONES.
 // 3) Bilingual allergy/dietary & custom taxi card builders in lib/survival-cards.mjs.
 import assert from "node:assert/strict";
@@ -24,13 +24,26 @@ const hasMobilePortal = arrivalRaw.includes("https://s.nia.gov.cn/ArrivalCardFil
 const hasPcPortal = arrivalRaw.includes("https://s.nia.gov.cn/ArrivalCardFillingPC/");
 const hasMiniProgram = arrivalRaw.includes("NIA 12367");
 const exemptionSection = arrivalCard.sections.find((s) => s.id === "exemptions");
-const exemptionCount = exemptionSection?.table?.rows?.length ?? 0;
-
+const actualCategories = exemptionSection?.table?.rows?.map((row) => row.cells[0]) ?? [];
+// NIA rollout notice, item 10: compare categories, not only the number of rows.
+const officialCategories = [
+  "1. Permanent Residents",
+  "2. HK/Macau Non-Chinese Permit",
+  "3. Group Visa / Group Visa-Free",
+  "4. 24h Direct Transit",
+  "5. Same-Ship Cruise Passengers",
+  "6. E-Channel Users",
+  "7. Cross-Border Crew",
+];
+const hasOfficialNotice = exemptionSection?.body.includes("https://www.nia.gov.cn/n794014/n1050181/n1050489/c1751080/content.html");
+const hasPaperFallback = arrivalCard.faq.some((entry) => entry.answer.includes("paper arrival card"));
 measure(
-  "arrival-card official NIA portals & 8 exemptions",
-  hasMobilePortal && hasPcPortal && hasMiniProgram && exemptionCount === 8,
-  `portals=ok, exemptions=${exemptionCount}`,
-  "P4-1 NIA factual freshness",
+  "arrival-card official channels, paper fallback and seven exemption categories",
+  Boolean(hasMobilePortal && hasPcPortal && hasMiniProgram && hasPaperFallback && hasOfficialNotice
+    && JSON.stringify(actualCategories) === JSON.stringify(officialCategories)
+    && exemptionSection.body.includes("seven situations")),
+  `exemptions=${actualCategories.length}, paper fallback=${hasPaperFallback}`,
+  "P4-1 official source and exact category identities",
 );
 
 // 2. 24 permitted + 7 restricted provinces = 31 mainland regions & 65 ports
