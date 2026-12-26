@@ -83,6 +83,7 @@ export function TransitZoneMap() {
 
   const selectedTile = MAP_TILES.find((t) => t.id === selectedId) ?? MAP_TILES[0];
   const selectedZone = zoneById.get(selectedTile.id);
+  const selectedCities = selectedZone && "cities" in selectedZone ? selectedZone.cities : null;
   const selectedPorts = useMemo(
     () => TRANSIT_OPEN_PORTS.filter((p) => p.province.toLowerCase() === selectedTile.provinceName.toLowerCase()),
     [selectedTile.provinceName],
@@ -95,11 +96,11 @@ export function TransitZoneMap() {
     <section className="container page-section" id="transit-zone-map" aria-labelledby="transit-map-title">
       <div className="tool-card">
         <div className="tool-window-head">
-          <h2 id="transit-map-title">Interactive 240-hour transit map: 24 permitted vs. 7 restricted regions</h2>
+          <h2 id="transit-map-title">Interactive 240-hour transit map: full, limited and outside areas</h2>
           <span className="fine">65 NIA open ports · checked {CHECKED_AT_DISPLAY}</span>
         </div>
         <p className="fine">
-          Under China&apos;s 240-hour visa-free transit policy, eligible 57-country travelers may cross provincial borders across <strong>24 permitted regions</strong>, but must NOT enter the <strong>7 restricted regions</strong> (Tibet, Xinjiang, Qinghai, Gansu, Inner Mongolia, Ningxia, Jilin). Tap any province below to inspect its open ports and rules.
+          Travelers may cross provincial borders only within designated stay areas. Of the 24 participating regions, six allow stays only in listed cities or prefectures. Select a region to view its area rules and listed entry ports.
         </p>
 
         <div className="map-toolbar">
@@ -116,7 +117,7 @@ export function TransitZoneMap() {
               className={filter === "allowed" ? "day-pill day-pill--active" : "day-pill"}
               onClick={() => setFilter("allowed")}
             >
-              24 permitted (240h OK)
+              24 participating
             </button>
             <button
               type="button"
@@ -147,26 +148,27 @@ export function TransitZoneMap() {
             <svg
               viewBox={`0 0 ${svgWidth} ${svgHeight}`}
               role="img"
-              aria-label="Interactive tile map of China showing 24 permitted provinces and 7 restricted provinces for 240-hour visa-free transit"
+              aria-label="Interactive tile map of China showing full, limited and outside areas for 240-hour visa-free transit"
               className="transit-map-svg"
             >
               {MAP_TILES.map((tile) => {
                 const zone = zoneById.get(tile.id);
                 const allowed = zone?.allowed ?? false;
+                const limited = Boolean(zone && "cities" in zone && zone.cities);
                 const dimmed =
                   (filter === "allowed" && !allowed) || (filter === "restricted" && allowed);
                 const isSelected = tile.id === selectedTile.id;
                 const x = PAD_X + tile.col * (TILE_W + GAP);
                 const y = PAD_Y + tile.row * (TILE_H + GAP);
-                const fill = allowed
+                const fill = limited ? (isSelected ? "#795216" : "#fff2d4") : allowed
                   ? isSelected
                     ? "#17685a"
                     : "#e3f1ee"
                   : isSelected
                     ? "#a82a26"
                     : "#f8e7e6";
-                const stroke = allowed ? "#17685a" : "#a82a26";
-                const textFill = isSelected ? "#ffffff" : allowed ? "#0f4c41" : "#7c1d1a";
+                const stroke = limited ? "#795216" : allowed ? "#17685a" : "#a82a26";
+                const textFill = isSelected ? "#ffffff" : limited ? "#65450d" : allowed ? "#0f4c41" : "#7c1d1a";
 
                 return (
                   <g
@@ -174,7 +176,7 @@ export function TransitZoneMap() {
                     role="button"
                     tabIndex={0}
                     aria-pressed={isSelected}
-                    aria-label={`${tile.provinceName}: ${allowed ? "Permitted in 240-hour transit zone" : "Outside 240-hour transit zone"}`}
+                    aria-label={`${tile.provinceName}: ${limited ? "Listed cities or prefectures only" : allowed ? "Entire region within the stay area" : "Outside 240-hour transit zone"}`}
                     className="map-tile"
                     opacity={dimmed ? 0.28 : 1}
                     onClick={() => setSelectedId(tile.id)}
@@ -212,9 +214,9 @@ export function TransitZoneMap() {
                       textAnchor="middle"
                       fontSize="8.8"
                       fontWeight="600"
-                      fill={isSelected ? "#eef5f4" : allowed ? "#17685a" : "#a82a26"}
+                      fill={isSelected ? "#ffffff" : stroke}
                     >
-                      {allowed ? "240h OK" : "✕ Outside"}
+                      {limited ? "Listed areas" : allowed ? "Full region" : "✕ Outside"}
                     </text>
                   </g>
                 );
@@ -253,16 +255,16 @@ export function TransitZoneMap() {
           </div>
 
           <div className="map-inspector" role="region" aria-live="polite">
-            <span className={selectedZone?.allowed ? "pseo-badge pseo-badge--ok" : "pseo-badge pseo-badge--ink"}>
-              {selectedZone?.allowed ? "✓ Permitted in 240h zone" : "✕ Outside 240h transit zone"}
+            <span className={selectedZone?.allowed && !selectedCities ? "pseo-badge pseo-badge--ok" : "pseo-badge pseo-badge--ink"}>
+              {selectedCities ? "Listed cities or prefectures only" : selectedZone?.allowed ? "✓ Entire region within the stay area" : "✕ Outside 240h transit zone"}
             </span>
             <h3>{selectedZone?.label.replace(/\s*—.*/, "") ?? selectedTile.provinceName}</h3>
-            <p className="section-body">{selectedZone?.note}</p>
+            <p className="section-body">{selectedCities ? selectedCities.join(", ") : selectedZone?.note}</p>
 
             {selectedZone?.allowed ? (
               <div className="map-ports-list">
                 <p className="field-label">
-                  Eligible NIA open ports in {selectedTile.provinceName} ({selectedPorts.length}):
+                  Listed NIA entry ports in {selectedTile.provinceName} ({selectedPorts.length}):
                 </p>
                 <ul>
                   {selectedPorts.map((port) => {

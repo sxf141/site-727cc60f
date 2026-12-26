@@ -35,7 +35,7 @@ const primary = {
   visaQuickSourceNia: "official NIA site",
   visaConditions: "Ordinary passports, for tourism, business, family visits, exchange or transit. Work, study and news reporting still need a visa.",
   visaNotice: "Unilateral 30-day waiver extended through 31 December 2028 (verify your exact passport notice before booking).",
-  visaTransitCondition: "Needs a confirmed onward ticket to a third country or region (Hong Kong, Macau, and Taiwan qualify), entering and exiting via China's 65 open ports across 24 permitted provinces.",
+  visaTransitCondition: "You need a confirmed onward ticket to a different country or region (Hong Kong, Macau, and Taiwan may qualify), a listed entry port and a permitted exit port. Stay only in the officially designated areas.",
   visaHainanCondition: "Covers Hainan Island only, entered directly from abroad.",
   visaUkPassportNote: "For British citizens travelling on an ordinary UK passport. If you hold a different type of British passport, confirm eligibility with the Chinese embassy before travelling.",
   visaMutualNote: "Your passport enters under a bilateral mutual-exemption treaty — no onward third-country ticket is required.",

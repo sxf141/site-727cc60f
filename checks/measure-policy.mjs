@@ -135,15 +135,56 @@ logMeasure(
 const datedOk = CHECKED_AT_DISPLAY === "22 December 2026" && CHECKED_AT_ISO === "2026-12-22";
 logMeasure("policy record date", datedOk, `${CHECKED_AT_DISPLAY} / ${CHECKED_AT_ISO}`, "unified dated answer");
 
-// P3-1: 65 open ports + West Kowloon / HZMB + 24-province compliance blocker
+// Independently transcribed in official row order (NIA, 20 August 2026):
+// https://www.nia.gov.cn/n741440/n741577/c1731205/part/1751559.png
+// Short IDs for sea/rail/land ports are internal labels, not IATA codes.
+const officialPortIds = `
+  PEK PKX TSN TJP SJW SHP SHE DLC DLP SHA PVG SHW NKG WUX YTY LYG
+  HGH NGB WNZ YIW WZP ZSP HFE TXN FOC XMN JJN WUS XMP
+  TNA TAO YNT WEH QDP CGO WUH CSX DYG CAN SZX SWA NANSHA SHEKOU PAZHOU ZHONGSHAN
+  HENGQIN HZMB WESTKOWLOON HAK SYX CKG KWE XIY TYN HRB KHN NNG KWL BHY BHP
+  CTU TFU KMG LJG MOHAN
+`.trim().split(/\s+/);
+const actualPortIds = TRANSIT_OPEN_PORTS.map((port) => port.id).sort();
 logMeasure(
-  "65 open ports catalog",
-  TRANSIT_OPEN_PORTS.length === 65 &&
-    TRANSIT_OPEN_PORTS.some((p) => p.id === "WESTKOWLOON") &&
-    TRANSIT_OPEN_PORTS.some((p) => p.id === "HZMB"),
-  `${TRANSIT_OPEN_PORTS.length} ports (West Kowloon + HZMB included)`,
-  "NIA 65-port coverage",
+  "official 65 entry-port identities",
+  officialPortIds.length === 65 && actualPortIds.join() === officialPortIds.sort().join(),
+  `${actualPortIds.length} catalog rows`,
+  "Exact membership, not only count",
 );
+
+const transit = { countryId: "united-states", originRegion: "japan", entryPortId: "TFU", onwardRegion: "singapore" };
+for (const [name, input, status, reason] of [
+  ["Datong airport is not an entry port", { entryPortId: "DAT" }, "invalid", "entry-port-not-listed"],
+  ["unlisted entry selection is not accepted", { entryPortId: "other-entry" }, "invalid", "entry-port-not-listed"],
+  ["Weihai Dashuibo is an entry port", { entryPortId: "WEH" }, "valid", "third-country-confirmed"],
+  ["both Zhejiang seaports are listed", { entryPortId: "WZP", exitPortId: "ZSP" }, "valid", "third-country-confirmed"],
+  ["missing entry port requires verification", { entryPortId: "" }, "incomplete", "entry-port-missing"],
+  ["unlisted exit is not confirmed", { exitPortId: "DAT" }, "incomplete", "exit-port-unverified"],
+  ["Taiyuan entry with an eligible stay in Datong", { entryPortId: "TYN", plannedProvince: "shanxi", plannedCity: "Datong" }, "valid", "third-country-confirmed"],
+  ["Sichuan alone does not confirm the stay area", { plannedProvince: "sichuan" }, "incomplete", "city-unverified"],
+  ["Chengdu qualifies", { plannedProvince: "sichuan", plannedCity: "Chengdu" }, "valid", "third-country-confirmed"],
+  ["Leshan qualifies", { plannedProvince: "sichuan", plannedCity: "Leshan" }, "valid", "third-country-confirmed"],
+  ["Jiuzhaigou is outside the listed Sichuan cities", { plannedProvince: "sichuan", plannedCity: "Jiuzhaigou" }, "invalid", "city-outside-zone"],
+  ["Mianyang is outside the listed Sichuan cities", { plannedProvince: "sichuan", plannedCity: "Mianyang" }, "invalid", "city-outside-zone"],
+  ["Other destinations cannot confirm the third-country rule", { originRegion: "other-origin", onwardRegion: "other-onward" }, "incomplete", "route-unverified"],
+]) {
+  const found = checkTransitRoute({ ...transit, ...input });
+  logMeasure(name, found.status === status && found.reason === reason, `${found.status}:${found.reason}`, "Transit route result");
+}
+
+const designated = {
+  heilongjiang: ["Harbin"],
+  jiangxi: ["Jingdezhen", "Nanchang"],
+  guangxi: ["Beihai", "Fangchenggang", "Guigang", "Guilin", "Hechi", "Hezhou", "Laibin", "Liuzhou", "Nanning", "Qinzhou", "Wuzhou", "Yulin"],
+  sichuan: ["Chengdu", "Deyang", "Leshan", "Luzhou", "Meishan", "Neijiang", "Suining", "Ya’an", "Yibin", "Zigong", "Ziyang"],
+  yunnan: ["Chuxiong", "Dali", "Honghe", "Kunming", "Lijiang", "Pu’er", "Wenshan", "Xishuangbanna", "Yuxi"],
+  shanxi: ["Datong", "Taiyuan"],
+};
+for (const [region, places] of Object.entries(designated)) {
+  const zone = TRANSIT_PROVINCE_ZONES.find((z) => z.value === region);
+  logMeasure(`official designated stay areas for ${region}`, [...(zone?.cities ?? [])].sort().join() === [...places].sort().join(), zone?.cities?.length ?? 0, "Exact membership");
+}
 
 const allowedProvinces = TRANSIT_PROVINCE_ZONES.filter((z) => z.allowed).length;
 const restrictedProvinces = TRANSIT_PROVINCE_ZONES.filter((z) => !z.allowed).length;
