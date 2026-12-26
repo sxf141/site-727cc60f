@@ -392,14 +392,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="theme-color" content={v?.colors?.background ?? "#0f141a"} />
         {!isPreviewDeployment() ? (
-          <>
-            <meta name="google-adsense-account" content="ca-pub-9909743991299990" />
-            <script
-              async
-              src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9909743991299990"
-              crossOrigin="anonymous"
-            />
-          </>
+          <meta name="google-adsense-account" content="ca-pub-9909743991299990" />
         ) : null}
         {fontLinks.length ? <link rel="preconnect" href="https://fonts.googleapis.com" /> : null}
         {fontLinks.length ? <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /> : null}
