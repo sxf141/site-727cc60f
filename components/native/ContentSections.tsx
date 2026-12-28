@@ -364,7 +364,7 @@ export function FaqList({ faq, language = "en", closing, centred = false, tabula
     <section className="page-section">
       <div className="container">
         <div className={tabular ? "ss-flow" : centred ? "reading-col reading-col-faq" : "reading-col"}>
-          <div className={tabular ? "reading-col reading-col-faq" : undefined}><h2 id="common-questions">{t.faqHeading}</h2></div>
+          <h2 id="common-questions">{t.faqHeading}</h2>
           {tabular ? (
             <div className="ss-scroll">
               <table className="guidance" aria-labelledby="common-questions">

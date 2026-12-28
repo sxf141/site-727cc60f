@@ -126,10 +126,8 @@ export function HomePage({ content, config }: NativeRouteProps) {
           ) : null}
           {plannerSpec ? (
             <section className="page-section planner-home" aria-labelledby="plan-home-title">
-              <div className="container">
-                <div className="ss-lines"><h2 id="plan-home-title">{plannerSpec.title}</h2></div>
-                <TripPlannerTool spec={plannerSpec} strings={(config.language || "en") === "en" ? { ...t, plannerDaysLabel: "Trip length in days (2–30)" } : t} heading={false} />
-              </div>
+              <h2 id="plan-home-title">{plannerSpec.title}</h2>
+              <TripPlannerTool spec={plannerSpec} strings={(config.language || "en") === "en" ? { ...t, plannerDaysLabel: "Trip length in days (2–30)" } : t} heading={false} />
             </section>
           ) : null}
           <div className="home-faq">

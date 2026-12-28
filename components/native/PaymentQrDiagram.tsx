@@ -35,7 +35,7 @@ export function PaymentQrDiagram() {
           • Screen shows shop / brand name
         </text>
         <text x="96" y="143" fontSize="12.5" fill="#465661">
-          • 0% platform fee on bills ≤ ¥200
+          • Check the fee before tapping Pay
         </text>
         <text x="96" y="164" fontSize="12.5" fill="#465661">
           • Or tap &quot;Pay&quot; so cashier scans you

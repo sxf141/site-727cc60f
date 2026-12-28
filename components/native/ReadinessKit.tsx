@@ -83,7 +83,7 @@ export function ReadinessKit() {
           <div className="tool-window-head">
             <h2 id="checklist-title">Pre-departure arrival checklist</h2>
             <span className="readiness-score" role="status">
-              {completedCount} / {totalCount} ready ({percent}%)
+              {completedCount} / {totalCount} ready{completedCount > 0 ? ` (${percent}%)` : ""}
             </span>
           </div>
           <div className="progress-track" aria-hidden="true">
