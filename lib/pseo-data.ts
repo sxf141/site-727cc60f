@@ -507,6 +507,28 @@ export function buildPassportRouteAndContent(slug: string): {
           body: "**Can meet the transit route test.** You arrive from the United States and fly next to Japan. The later flight home from Tokyo doesn’t change that comparison. Meeting the route test does not guarantee admission.",
         },
         {
+          id: "exit-airport",
+          title: "Did you check the airport you’re leaving from?",
+          body: "**A blank exit port leaves your departure airport out of the check.** Selecting an entry airport doesn’t check it for both directions. Even if you’re flying out of the same building, the checker won’t copy your arrival airport into the exit field.\n\nTake the Los Angeles → Shanghai → Tokyo → Los Angeles trip above with an ordinary US passport. Assume the Los Angeles–Shanghai ticket says you land at Shanghai Pudong and the Shanghai–Tokyo ticket says you depart from Shanghai Pudong. We know that from two separate lines on the tickets, not from the city name.\n\n[Edit this trip in the 240-hour transit checker](#cvf-country). Keep United States as the passport country and the transit option under How you arrive. Open the route check and use these details to try the example, then replace them with your own.",
+          table: {
+            caption: "How to read the tickets for the Shanghai stop",
+            columns: ["Where to look", "What to enter"],
+            rows: [
+              { cells: ["Los Angeles–Shanghai: From", "Choose United States for Arriving from. This field describes the flight into mainland China, even though the answer here also happens to match your passport."] },
+              { cells: ["Los Angeles–Shanghai: To", "Select Shanghai Pudong Airport (PVG) as the mainland entry port. Match the airport code, not the terminal number."] },
+              { cells: ["Shanghai–Tokyo: To", "Choose Japan as the next destination. Leave the Tokyo–Los Angeles ticket aside for this check."] },
+              { cells: ["Plans between flights", "Choose Shanghai Municipality for a stay entirely in Shanghai. Leave the arrival date blank to compare ports without calculating a deadline."] },
+              { cells: ["Shanghai–Tokyo: From", "Leave Exit port blank for the first run. For the second, select Shanghai Pudong Airport (PVG) from this ticket and run the check again."] },
+            ],
+            lastCheckedAt: CHECKED_AT_ISO,
+          },
+        },
+        {
+          id: "exit-port-results",
+          title: "What changed on the second check?",
+          body: "**With the exit blank**, the third-country route passed, but the result said: “No exit port was checked.” If you’re comparing flights before buying, that’s a useful place to pause. You can see how the route works while the departure airport is still undecided.\n\n**With Pudong selected**, the same route passed. This time the result also said: “Exit via Shanghai Pudong Airport (PVG) is on the 65-port list.” Only the scope of the port check changed. The checker compared the airport you selected with its list. It didn’t read your booking or approve admission.\n\nFor your own trip, open the flight details if the booking summary just says “Shanghai.” The [official NIA port list](https://en.nia.gov.cn/n147418/n147463/c183412/content.html) names Shanghai Hongqiao and Shanghai Pudong separately. If the departure airport is unclear, ask the airline which airport the flight leaves from before choosing one.\n\nIf the airline changes your booking, compare the new flight segments with the ones you checked. A new terminal at Pudong still means PVG. A different airport calls for a new port selection. An added connection before Tokyo could also change which flight actually takes you out of mainland China. Find that flight first, then use its departure airport and next destination together.",
+        },
+        {
           id: "before-booking",
           title: "What to check before booking",
           body: "Use the [passport checker above](#cvf-country) with United States selected to compare entry options and stay limits for an ordinary US passport. Check your actual connections, confirmed onward ticket, eligible ports and permitted travel areas against the official rules for your dates.",
