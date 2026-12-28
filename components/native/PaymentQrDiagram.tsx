@@ -8,7 +8,7 @@ export function PaymentQrDiagram() {
       <svg
         viewBox="0 0 760 230"
         role="img"
-        aria-label="Comparison diagram: Merchant Checkout QR works with foreign cards (0% fee under 200 RMB), whereas Personal Transfer QR blocks foreign cards"
+        aria-label="Comparison diagram: Merchant Checkout QR works with foreign cards, whereas Personal Transfer QR blocks foreign cards"
         className="qr-diagram-svg"
       >
         <rect x="2" y="2" width="360" height="226" rx="10" fill="#ffffff" stroke="#17685a" strokeWidth="2" />

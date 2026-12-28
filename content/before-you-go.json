@@ -34,8 +34,8 @@
     {
       "id": "fees-limits",
       "preserveParagraphs": true,
-      "title": "Foreign card fees: the ¥200 single-transaction fee waiver rule",
-      "body": "Both Alipay and WeChat Pay waive their international card processing fee on **single merchant payments of ¥200 RMB (~$28 USD) or less**. On single transactions above ¥200, a **3% platform fee** generally applies (shown transparently on the confirmation screen before you tap Pay), on top of whatever foreign-transaction rate your home card issuer charges.\n\nFor everyday coffees, metro rides, street food, and Didi trips under ¥200, you pay 0% platform fee. For larger hotel deposits or shopping bills over ¥200, ask whether the merchant accepts a physical Visa/Mastercard directly, split eligible separate items cleanly, or budget the 3% fee in our [China Budget Calculator](/budget/)."
+      "title": "Foreign card fees: the single-transaction fee waiver rule",
+      "body": "Both Alipay and WeChat Pay waive their international card processing fee on **single merchant payments of ¥200 RMB (~$28 USD) or less**. Above that amount, a **3% platform fee** generally applies (shown transparently on the confirmation screen before you tap Pay), on top of whatever foreign-transaction rate your home card issuer charges.\n\nFor everyday coffees, metro rides, street food, and Didi trips within the limit, you pay 0% platform fee. For larger hotel deposits or shopping bills above the limit, ask whether the merchant accepts a physical Visa/Mastercard directly, split eligible separate items cleanly, or budget the 3% fee in our [China Budget Calculator](/budget/)."
     },
     {
       "id": "cards",
