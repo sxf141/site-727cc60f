@@ -12,6 +12,10 @@
     {
       "label": "Draft my ten days",
       "href": "/trip-planner/"
+    },
+    {
+      "href": "#beijing-only",
+      "label": "10 days in Beijing without changing hotels"
     }
   ],
   "sections": [
@@ -109,6 +113,56 @@
               "Last day",
               "Departure",
               "Your last day is inside your visa-free window until you are through the gate: a calm morning and an airport-aligned exit."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "beijing-only",
+      "title": "10 days in Beijing without changing hotels",
+      "body": "Book one hotel near a subway station. Follow [days 1–5](#day-by-day) above, but give the Temple of Heaven day 4 and the Summer Palace the morning of day 5 to avoid crossing town. Skip the Shanghai train.\n\nIf rain threatens the lake walk, swap days 6 and 7 before booking. Check the [National Museum’s reservation rules](https://en.chnmuseum.cn/visit_692/admission_695/202508/t20250807_272333.html) first.\n\nBeijing visitor guides: [Yinding Bridge](https://english.beijing.gov.cn/foreignersinbeijing/beijingthroughforeignerslens/202201/t20220113_2590521.html), [798 Art Zone](https://english.beijing.gov.cn/forum/citytour/citytourright/202410/t20241009_3912436.html) and [Olympic Park](https://english.beijing.gov.cn/consuminginbeijing/news/202410/t20241022_3925536.html).\n\nFor a separate draft, set 10 days in the [trip planner](/trip-planner/), open More options and select only Beijing under Custom cities.",
+      "table": {
+        "caption": "Beijing outings from the same hotel",
+        "columns": [
+          "Day",
+          "Area",
+          "The plan"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "6",
+              "Shichahai",
+              "Walk along Qianhai to Yinding Bridge. Cross to Houhai and stop for lunch by the lake."
+            ]
+          },
+          {
+            "cells": [
+              "7",
+              "Tiananmen Square",
+              "Reserve the National Museum of China. Choose one history gallery, then explore a second if you still have energy."
+            ]
+          },
+          {
+            "cells": [
+              "8",
+              "Dashanzi",
+              "Spend the morning in the galleries at 798 Art Zone. After lunch, walk the old factory lanes."
+            ]
+          },
+          {
+            "cells": [
+              "9",
+              "Olympic Park",
+              "Walk between the Bird’s Nest and the Water Cube for exterior views. Head back early to pack."
+            ]
+          },
+          {
+            "cells": [
+              "10",
+              "Departure",
+              "Keep the day free. Confirm your airport and terminal, then allow extra time for traffic, check-in and security."
             ]
           }
         ]
