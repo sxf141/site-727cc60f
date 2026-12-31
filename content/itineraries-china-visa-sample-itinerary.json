@@ -58,6 +58,25 @@
       }
     },
     {
+      "id": "later-train",
+      "title": "What if you move the train one day later?",
+      "body": "Suppose you move the train from day 3 to day 4 and your flight to day 5. Keep the first two rows and update the rest as shown below. Match the actual dates to both hotel bookings and your train and flight tickets.\n\nIf your flight is fixed on day 4, don’t copy this revision. Check that you can get from the station to the airport in time for check-in, or keep the day 3 train.",
+      "items": [
+        {
+          "title": "Day 3: Beijing",
+          "body": "Stay in Beijing and extend your hotel booking by one night."
+        },
+        {
+          "title": "Day 4: Beijing to Shanghai",
+          "body": "Check out in Beijing and take the train to Shanghai. Check in at your Shanghai hotel and spend the night there."
+        },
+        {
+          "title": "Day 5: Shanghai",
+          "body": "Check out and fly out of Shanghai only if you’ve also moved your flight to day 5."
+        }
+      ]
+    },
+    {
       "id": "blank-template",
       "headingId": "blank-table",
       "title": "Fill in your own itinerary",
